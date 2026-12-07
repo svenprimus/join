@@ -36,7 +36,6 @@ button {
     position: absolute;
     top: 0;
     left: 0;
-    z-index: 109;
     height: 56px;
     width: 100%;
     background-color: #4f4e4e99;
@@ -49,9 +48,30 @@ button {
         padding: 3px;
         background-color: transparent;
     }
+}
 
-    &:hover img {
+@media screen and (hover: hover) {
+    button:hover img {
         background-color: $color-high-2;
         border-radius: 50%;
+    }
+}
+
+@media screen and not (hover: hover) {
+    button {
+        opacity: 1;
+        background-color: transparent;
+        width: fit-content;
+        height: fit-content;
+        left: calc(100% + 1px);
+        top: -1px;
+        transform: translateX(-100%);
+
+        img {
+            background-color: $color-high-2;
+            border-radius: 50%;
+            border-top-right-radius: 10px;
+            border: 1px solid $color-high-2;
+        }
     }
 }
