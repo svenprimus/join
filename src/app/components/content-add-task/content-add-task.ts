@@ -15,6 +15,7 @@ import { Priority, Status } from '../../interfaces/enums';
 import { TasksService } from '../../services/tasks-service';
 import { ContactDialog } from '../../services/contact-dialog';
 import { Router } from '@angular/router';
+import { FilePreview } from '../elements/file-preview/file-preview';
 
 @Component({
     imports: [
@@ -25,6 +26,7 @@ import { Router } from '@angular/router';
         Subtask,
         ReactiveFormsModule,
         ButtonPrimary,
+        FilePreview
     ],
     selector: 'app-content-add-task',
     styleUrl: './content-add-task.scss',

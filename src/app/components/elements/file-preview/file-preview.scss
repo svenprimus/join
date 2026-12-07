@@ -1,0 +1,27 @@
+@use '../../../../../public/styles/abstract/variables.scss' as *;
+
+figure {
+    border: 1px solid $color-icon2;
+    border-radius: 10px;
+    width: 112px;
+    height: 83px;
+    overflow: hidden;
+}
+
+img {
+    height: 56px;
+    width: 110px;
+    object-fit: cover;
+    object-position: top;
+    background-color: $color-nav;
+}
+
+figcaption {
+    text-align: center;
+    color: $color-icon2;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    width: 112px;
+    white-space: nowrap;
+    padding-inline: 5px;
+}
