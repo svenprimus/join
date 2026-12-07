@@ -5,7 +5,8 @@
 @use '../../../../public/styles/abstract/helpers.scss' as *;
 
 :host {
-    padding-inline: clamp-px(15, 50, 1440, 850);
+    padding-right: clamp-px(15, 50, 1440, 850);
+    padding-left: $width-board-padding-outer;
     padding-block: clamp(24px, calc((100svh - 650px) * 56 / 200 + 24px), 80px);
     max-width: calc(1440px - $width-nav-desktop);
     margin-right: 5px;
@@ -58,7 +59,7 @@ section {
     max-height: 168px;
     transition: 0.2s ease;
     cursor: pointer;
-    
+
     &:hover {
         background-color: $color-base;
         h5,

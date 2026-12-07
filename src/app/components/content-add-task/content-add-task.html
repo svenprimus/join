@@ -36,8 +36,11 @@
                         formControlName="description"
                     ></textarea>
                 </div>
-
-                <div class="input-container">
+                <div class="input-container m20">
+                    <p>Priority</p>
+                    <app-button-priority (priorityOutput)="importPriority($event)" />
+                </div>
+                <div class="input-container m20">
                     <p>Date<span class="mandatory-color">*</span></p>
                     <input
                         name="addTaskDate"
@@ -68,11 +71,6 @@
 
             <div class="right-wrapper">
                 <div class="input-container">
-                    <p>Priority</p>
-                    <app-button-priority (priorityOutput)="importPriority($event)" />
-                </div>
-
-                <div class="input-container">
                     <p>Assigned to</p>
                     <app-combobox-assign-user (selectedUser)="assignedUsers($event)"></app-combobox-assign-user>
                     <div class="userIconContainer">
@@ -98,8 +96,22 @@
                         }
                     </div>
                 </div>
-
                 <div class="input-container">
+                    <p>Attachments</p>
+                    <div class="attachment-container">
+                        <p class="hint">Allowed files: JPEG, PNG and WebP</p>
+                        <button class="btn-delete">
+                            <img src="./assets/icons/delete.svg" alt="" aria-hidden="true" />
+                            <span class="hint cb">Delete all</span>
+                        </button>
+                    </div>
+                    <div class="drag-field">
+                        <p>Drag a browse a file</p>
+                        <img src="./assets/icons/add-file.svg" alt="" aria-hidden="true" />
+                    </div>
+                </div>
+
+                <div class="input-container m20">
                     <p>Subtasks</p>
                     <app-subtask (subtaskOutput)="importSubtasks($event)"></app-subtask>
                     <p class="desktop-d-none"><span class="mandatory-color">*</span> This field is required</p>
