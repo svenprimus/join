@@ -66,10 +66,6 @@
                         }
                     </div>
                 </div>
-            </div>
-            <hr class="breakline" />
-
-            <div class="right-wrapper">
                 <div class="input-container">
                     <p>Assigned to</p>
                     <app-combobox-assign-user (selectedUser)="assignedUsers($event)"></app-combobox-assign-user>
@@ -82,6 +78,9 @@
                         }
                     </div>
                 </div>
+            </div>
+            <hr class="breakline" />
+            <div class="right-wrapper">
                 <div class="category-input-container fixed-height">
                     <p>Category<span class="mandatory-color">*</span></p>
                     <app-combobox-category
@@ -106,10 +105,18 @@
                         </button>
                     </div>
                     <div class="drag-field">
-                        <p>Drag a browse a file</p>
+                        <p>Drag or browse a file</p>
                         <img src="./assets/icons/add-file.svg" alt="" aria-hidden="true" />
                     </div>
-                    <app-file-preview></app-file-preview>
+                    <div class="file-preview-scroll-wrapper">
+                        <div class="file-preview-wrapper">
+                            <app-file-preview [deletable]="true"></app-file-preview>
+                            <app-file-preview [downloadable]="true"></app-file-preview>
+                            <app-file-preview></app-file-preview>
+                            <app-file-preview></app-file-preview>
+                            <app-file-preview></app-file-preview>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="input-container m20">

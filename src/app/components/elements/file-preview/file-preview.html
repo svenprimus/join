@@ -1,4 +1,14 @@
 <figure>
     <img src="./assets/icons/delete.svg" alt="" />
     <figcaption>Test Caption</figcaption>
+    @if (downloadable()) {
+        <button (click)="$event.stopPropagation(); downloadFile()">
+            <img src="./assets/icons/download.svg" alt="" />
+        </button>
+    }
+    @if (deletable() && !downloadable()) {
+        <button (click)="$event.stopPropagation(); deleteFile()">
+            <img src="./assets/icons/delete-white.svg" alt="" />
+        </button>
+    }
 </figure>

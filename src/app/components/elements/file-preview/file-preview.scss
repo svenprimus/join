@@ -1,11 +1,17 @@
 @use '../../../../../public/styles/abstract/variables.scss' as *;
 
 figure {
+    position: relative;
     border: 1px solid $color-icon2;
     border-radius: 10px;
     width: 112px;
     height: 83px;
     overflow: hidden;
+    cursor: pointer;
+
+    &:hover button {
+        opacity: 1;
+    }
 }
 
 img {
@@ -24,4 +30,28 @@ figcaption {
     width: 112px;
     white-space: nowrap;
     padding-inline: 5px;
+}
+
+button {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 109;
+    height: 56px;
+    width: 100%;
+    background-color: #4f4e4e99;
+    opacity: 0;
+    transition: all 0.2s ease;
+
+    img {
+        width: 30px;
+        height: 30px;
+        padding: 3px;
+        background-color: transparent;
+    }
+
+    &:hover img {
+        background-color: $color-high-2;
+        border-radius: 50%;
+    }
 }

@@ -1,9 +1,20 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
 
 @Component({
-  imports: [],
-  selector: 'app-file-preview',
-  styleUrl: './file-preview.scss',
-  templateUrl: './file-preview.html',
+    imports: [],
+    selector: 'app-file-preview',
+    styleUrl: './file-preview.scss',
+    templateUrl: './file-preview.html',
 })
-export class FilePreview {}
+export class FilePreview {
+    deletable = input<boolean>(false);
+    downloadable = input<boolean>(false);
+
+    downloadFile() {
+        // TODO
+    }
+
+    deleteFile() {
+        // TODO
+    }
+}
