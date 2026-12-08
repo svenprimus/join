@@ -144,7 +144,7 @@
                 class="create-btn"
                 [buttonType]="'submit'"
                 [typeStr]="'createTask'"
-                [isDisabled]="!isTaskValid()"
+                [isDisabled]="!isTaskValid() || isWaiting()"
                 >Create Task</app-button-primary
             >
         </div>

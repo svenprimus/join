@@ -64,7 +64,7 @@ export class TaskListService {
      */
     addTask(id: number, status: Status) {
         const newList = this.taskMap().get(status);
-        if (newList) {
+        if (newList && !newList.includes(id)) {
             newList.push(id);
             const newTaskList: ITaskList = { status: status, order: newList };
             this.editApiTaskList(newTaskList);

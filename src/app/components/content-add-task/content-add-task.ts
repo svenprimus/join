@@ -47,6 +47,7 @@ export class ContentAddTask {
     IncomingCategory = signal<string>('');
     IncomingPriority = signal<string>('');
     isCategoryTouched = signal<boolean>(false);
+    isWaiting = signal<boolean>(false);
     readonly categoryComp = viewChild(ComboboxCategory);
     readonly assignUserComp = viewChild(ComboboxAssignUser);
     readonly subtaskComp = viewChild(Subtask);
@@ -126,6 +127,20 @@ export class ContentAddTask {
      * and closes the task dialog.
      */
     async submitForm() {
+        const newTask = this.constructTask();
+        
+        this.isWaiting.set(true);
+        
+        try {
+            await this.tasksService.addApiTask(newTask);
+            this.router.navigate(['/board']);
+            this.contactDialog.close();
+        } finally {
+            this.isWaiting.set(false);
+        }
+    }
+
+    constructTask(): Task {
         const formValues = this.addTaskForm.value;
 
         const newTask = new Task({
@@ -138,10 +153,7 @@ export class ContentAddTask {
             user_ids: this.selectedUserIds(),
             subtasks: this.IncomingSubtasks(),
         });
-        await this.tasksService.addApiTask(newTask);
-        this.router.navigate(['/board']);
-
-        this.contactDialog.close();
+        return newTask;
     }
 
     /**
