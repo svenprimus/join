@@ -74,10 +74,16 @@
     </div>
     @if (authService.isSignedIn()) {
         <div class="legal-links-desktop">
-            <a (click)="navigateService.goTo('privacy-policy')" [class.active]="activeUrl() === '/privacy-policy'"
+            <a
+                (click)="navigateService.goTo('privacy-policy')"
+                [class.active]="activeUrl() === '/privacy-policy'"
+                tabindex="0"
                 >Privacy Policy</a
             >
-            <a (click)="navigateService.goTo('legal-notice')" [class.active]="activeUrl() === '/legal-notice'"
+            <a
+                (click)="navigateService.goTo('legal-notice')"
+                [class.active]="activeUrl() === '/legal-notice'"
+                tabindex="0"
                 >Legal notice</a
             >
         </div>
