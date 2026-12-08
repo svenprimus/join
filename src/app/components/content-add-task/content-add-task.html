@@ -41,6 +41,36 @@
                     <app-button-priority (priorityOutput)="importPriority($event)" />
                 </div>
                 <div class="input-container m20">
+                    <p>Attachments</p>
+                    <div class="attachment-container">
+                        <p class="hint">Allowed files: JPEG, PNG and WebP</p>
+                        <button class="btn-delete">
+                            <img src="./assets/icons/delete.svg" alt="" aria-hidden="true" />
+                            <span class="hint cb">Delete all</span>
+                        </button>
+                    </div>
+                    <div class="drag-field">
+                        @if (hoverable) {
+                            <p>Drag or browse a file</p>
+                        } @else {
+                            <p>Browse a file</p>
+                        }
+                        <img src="./assets/icons/add-file.svg" alt="" aria-hidden="true" />
+                    </div>
+                    <!-- <div class="file-preview-scroll-wrapper">
+                        <div class="file-preview-wrapper">
+                            <app-file-preview [deletable]="true"></app-file-preview>
+                            <app-file-preview [downloadable]="true"></app-file-preview>
+                            <app-file-preview></app-file-preview>
+                            <app-file-preview></app-file-preview>
+                            <app-file-preview></app-file-preview>
+                        </div>
+                    </div> -->
+                </div>
+            </div>
+            <hr class="breakline" />
+            <div class="right-wrapper">
+                <div class="input-container">
                     <p>Date<span class="mandatory-color">*</span></p>
                     <input
                         name="addTaskDate"
@@ -78,9 +108,6 @@
                         }
                     </div>
                 </div>
-            </div>
-            <hr class="breakline" />
-            <div class="right-wrapper">
                 <div class="category-input-container fixed-height">
                     <p>Category<span class="mandatory-color">*</span></p>
                     <app-combobox-category
@@ -93,29 +120,6 @@
                         @if (IncomingCategory() == '' && isCategoryTouched() && !isPopupOpen()) {
                             <p class="form-check">Please select a category.</p>
                         }
-                    </div>
-                </div>
-                <div class="input-container">
-                    <p>Attachments</p>
-                    <div class="attachment-container">
-                        <p class="hint">Allowed files: JPEG, PNG and WebP</p>
-                        <button class="btn-delete">
-                            <img src="./assets/icons/delete.svg" alt="" aria-hidden="true" />
-                            <span class="hint cb">Delete all</span>
-                        </button>
-                    </div>
-                    <div class="drag-field">
-                        <p>Drag or browse a file</p>
-                        <img src="./assets/icons/add-file.svg" alt="" aria-hidden="true" />
-                    </div>
-                    <div class="file-preview-scroll-wrapper">
-                        <div class="file-preview-wrapper">
-                            <app-file-preview [deletable]="true"></app-file-preview>
-                            <app-file-preview [downloadable]="true"></app-file-preview>
-                            <app-file-preview></app-file-preview>
-                            <app-file-preview></app-file-preview>
-                            <app-file-preview></app-file-preview>
-                        </div>
                     </div>
                 </div>
 

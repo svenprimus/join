@@ -28,6 +28,7 @@ export class TasksService {
             const newTask = new Task(payload.new);
             this.tasklist.update((list) => [...list, newTask]);
             this.taskSortService.addTask(newTask.id, newTask.status);
+            this.toastService.showIcon.set(true);
             this.toastService.showToast('Task added to board', ToastType.insertTask);
         })
         .subscribe();

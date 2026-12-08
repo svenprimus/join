@@ -16,6 +16,7 @@ import { TasksService } from '../../services/tasks-service';
 import { ContactDialog } from '../../services/contact-dialog';
 import { Router } from '@angular/router';
 import { FilePreview } from '../elements/file-preview/file-preview';
+import { ErrorService } from '../../services/error-service';
 
 @Component({
     imports: [
@@ -26,7 +27,7 @@ import { FilePreview } from '../elements/file-preview/file-preview';
         Subtask,
         ReactiveFormsModule,
         ButtonPrimary,
-        FilePreview
+        FilePreview,
     ],
     selector: 'app-content-add-task',
     styleUrl: './content-add-task.scss',
@@ -35,6 +36,7 @@ import { FilePreview } from '../elements/file-preview/file-preview';
 export class ContentAddTask {
     contactService = inject(ContactService);
     tasksService = inject(TasksService);
+    errorService = inject(ErrorService);
     customValidator = inject(CustomValidators);
     contactDialog = inject(ContactDialog);
     router = inject(Router);
@@ -51,6 +53,8 @@ export class ContentAddTask {
     readonly priorityBtnComp = viewChild(ButtonPriority);
 
     readonly isPopupOpen = computed(() => this.categoryComp()?.popupExpanded() ?? false);
+
+    hoverable: boolean = window.matchMedia('(hover: hover)').matches;
 
     /**
      * Reactive form for creating a task.
@@ -153,4 +157,7 @@ export class ContentAddTask {
         this.isCategoryTouched.set(false);
         this.priorityBtnComp()?.toggleActiveState('medium');
     }
+
+    // TODO USE:
+    // this.errorService.showError('This file format is not allowed!', 'Allowed files: JPEG, PNG and WebP');
 }

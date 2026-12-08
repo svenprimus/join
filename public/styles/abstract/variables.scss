@@ -12,6 +12,7 @@ $color-nav-active-bg: #091931;
 $color-input-border: #6b6b6bb6;
 $color-input-border-2: #d1d1d1;
 $color-form-check: #e60026;
+$color-error: #ed2f2f;
 $color-popup: #cdcdcd;
 $color-icon: #a8a8a8;
 $color-icon2: #686868;
@@ -54,3 +55,4 @@ $width-task-card: clamp(
     244px
 );
 $width-task-section: calc($width-task-card + 2 * $size-task-card-shadow + $width-board-scrollbar-max * 1px);
+$padding-heading: clamp(16px, calc((100svw - 800px) * (40 - 16) / 600 + 16px), 40px);

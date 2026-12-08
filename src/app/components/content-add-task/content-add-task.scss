@@ -15,8 +15,8 @@
     gap: 0px;
 
     h3 {
-        padding-block: clamp-px(16, 40, 1400, 800);
-        height: calc(80px + 2 * clamp-px(16, 40, 1400, 800));
+        padding-block: $padding-heading;
+        height: calc(80px + 2 * $padding-heading);
         display: flex;
         align-items: center;
     }
@@ -32,7 +32,7 @@
 .wrapper {
     display: flex;
     gap: 20px;
-    width: 97%;
+    width: 100%;
     justify-content: flex-start;
     font-family: 'Inter';
     position: relative;
@@ -101,10 +101,13 @@
 .add-task-footer {
     display: flex;
     justify-content: flex-start;
-    width: 97%;
-    max-width: 880px;
+    padding-right: 10px;
+    padding-bottom: 6px;
+    padding-top: 1px;
     align-items: center;
     margin-top: 15px;
+    scrollbar-gutter: stable;
+    overflow-y: auto;
 }
 
 .m20 {
@@ -239,6 +242,14 @@ app-button-priority {
     .component-container {
         padding-bottom: 15px;
     }
+
+    .add-task-footer {
+        padding-right: 0;
+    }
+
+    .finalize-btn-container {
+        padding-right: 0;
+    }
 }
 
 @media screen and (max-width: $media-sm) {
@@ -284,11 +295,12 @@ app-button-priority {
         width: 100%;
         box-shadow: 0px -4px 10px -6px rgba(0, 0, 0, 0.47);
         z-index: 999999;
+        padding-right: 10px;
+        scrollbar-gutter: unset;
     }
 
     .finalize-btn-container {
         gap: 10px;
-        padding-right: 10px;
         padding-top: 10px;
         justify-content: flex-end;
         align-items: flex-end;
@@ -305,16 +317,18 @@ app-button-priority {
 
 @media screen and (max-width: 380px) {
     .add-task-footer {
-        width: 100%;
         justify-content: center;
         align-items: center;
+        scrollbar-gutter: unset;
     }
 
     .finalize-btn-container {
         gap: 10px;
+        width: 100%;
         justify-content: flex-end;
         align-items: flex-end;
         margin-left: 0;
+        padding-right: 0;
     }
 }
 

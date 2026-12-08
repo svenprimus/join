@@ -1,0 +1,7 @@
+<div class="wrapper" [class.is-visible]="errorService.isVisible()">
+    <p>{{ errorService.message() }}</p>
+    <p>{{ errorService.submsg() }}</p>
+    <button (click)="$event.stopPropagation(); errorService.hide()">
+        <img src="./assets/icons/close-white.svg" alt="" aria-hidden="true"/>
+    </button>
+</div>

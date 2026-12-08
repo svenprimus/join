@@ -15,6 +15,7 @@ export enum ToastType {
 export class Toast {
     isVisible = signal(false);
     message = signal('');
+    showIcon = signal(false);
 
     typeMatch: Map<ToastType, boolean> = new Map<ToastType, boolean>([
         [ToastType.none, true],
@@ -28,7 +29,7 @@ export class Toast {
     ]);
 
     /**
-     * Register upcoming toast by specific type. E.g. we delete a task, register this event here, so on next 
+     * Register upcoming toast by specific type. E.g. we delete a task, register this event here, so on next
      * channel update the toast will show.
      * @param type {ToastType} - type of toast to register
      */
@@ -50,6 +51,7 @@ export class Toast {
      */
     hide() {
         this.isVisible.set(false);
+        this.showIcon.set(false);
     }
 
     /**

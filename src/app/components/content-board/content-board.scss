@@ -77,7 +77,7 @@
 .header-wrapper {
     width: 100%;
     padding-inline: $width-board-padding-outer;
-    padding-block: clamp-px(16, 40, 1400, 800);
+    padding-block: $padding-heading;
     max-width: calc($content-limitation - $width-nav-desktop);
 }
 

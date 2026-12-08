@@ -1,3 +1,6 @@
 <div class="toast-added" [class.is-visible]="toastService.isVisible()">
     <p>{{ toastService.message() }}</p>
+    @if (toastService.showIcon()) {
+        <img src="./assets/icons/board-active.svg" alt="" aria-hidden="true" />
+    }
 </div>
