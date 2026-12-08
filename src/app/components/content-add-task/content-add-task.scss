@@ -1,6 +1,7 @@
 @use '../../../../public/styles/abstract/variables.scss' as *;
 @use '../../../../public/styles/abstract/mixin.scss' as *;
 @use '../../../../public/styles/abstract/functions.scss' as *;
+@use '../../../../public/styles/abstract/helpers.scss' as *;
 
 .component-container {
     display: flex;
@@ -50,7 +51,7 @@
     }
 
     input.error-input {
-        border: 1px solid red;
+        border: 1px solid $color-form-check;
     }
 
     textarea {
@@ -97,12 +98,12 @@
 }
 
 .error-input {
-    border: 1px solid red;
+    border: 1px solid $color-form-check;
     border-radius: 10px;
 }
 
 .mandatory-color {
-    color: red;
+    color: $color-form-check;
 }
 
 .add-task-footer {
@@ -140,7 +141,7 @@
     .form-check {
         font-size: 14px;
         padding-left: 1px;
-        color: red;
+        color: $color-form-check;
     }
 }
 
@@ -208,7 +209,8 @@ app-button-priority {
     background-position: calc(100% - 16px) center;
 }
 
-.drag-field {
+// #region filepicker
+.dropzone {
     @include flex-center;
     height: 48px;
     background-color: $color-nav;
@@ -218,12 +220,39 @@ app-button-priority {
     cursor: pointer;
     gap: 10px;
 
+    &.drag-error {
+        border: 1px dashed $color-error;
+    }
+
     p {
         font-size: clamp-px(14, 16, 1400, $media-m-raw);
         text-align: center;
         color: $color-icon2;
+        width: 20ch;
+
+        &.drag-error {
+            color: $color-error;
+        }
+    }
+
+    img {
+        width: 30px;
+        height: 30px;
+    }
+
+    transition: all 150ms ease;
+}
+
+.drag-over {
+    border: 1px solid $color-high-2;
+    box-shadow: inset 0 0 4px $color-high-2;
+    background-color: #e7e7e75b;
+
+    p {
+        color: $color-high-2;
     }
 }
+// #endregion filepicker
 
 .file-preview-scroll-wrapper {
     overflow-x: auto;
