@@ -15,20 +15,22 @@ import { Priority, Status } from '../../interfaces/enums';
 import { TasksService } from '../../services/tasks-service';
 import { ContactDialog } from '../../services/contact-dialog';
 import { Router } from '@angular/router';
-import { FilePreview } from '../elements/file-preview/file-preview';
-import { ErrorService } from '../../services/error-service';
+import { Filepicker } from '../elements/filepicker/filepicker';
+import { Filepreview } from '../elements/filepreview/filepreview';
+import { IImageAttachment } from '../../interfaces/iattachement';
 
 @Component({
     imports: [
-        ButtonPriority,
-        ComboboxCategory,
-        ComboboxAssignUser,
-        IcContact,
-        Subtask,
-        ReactiveFormsModule,
-        ButtonPrimary,
-        FilePreview,
-    ],
+    ButtonPriority,
+    ComboboxCategory,
+    ComboboxAssignUser,
+    IcContact,
+    Subtask,
+    ReactiveFormsModule,
+    ButtonPrimary,
+    Filepicker,
+    Filepreview
+],
     selector: 'app-content-add-task',
     styleUrl: './content-add-task.scss',
     templateUrl: './content-add-task.html',
@@ -47,6 +49,7 @@ export class ContentAddTask {
     IncomingPriority = signal<string>('');
     isCategoryTouched = signal<boolean>(false);
     isWaiting = signal<boolean>(false);
+    images = signal<IImageAttachment[]>([]);
 
     readonly categoryComp = viewChild(ComboboxCategory);
     readonly assignUserComp = viewChild(ComboboxAssignUser);
@@ -165,91 +168,5 @@ export class ContentAddTask {
         this.categoryComp()?.requestReset();
         this.isCategoryTouched.set(false);
         this.priorityBtnComp()?.toggleActiveState('medium');
-    }
-
-    // TODO make own component from following
-    errorService = inject(ErrorService);
-    isDragover = signal<'idle' | 'valid' | 'invalid'>('idle');
-    hoverable: boolean = window.matchMedia('(hover: hover)').matches;
-    private allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
-    private maxSize = 1 * 1024 * 1024;
-
-    onDragOver(event: DragEvent) {
-        event.preventDefault();
-        event.stopPropagation();
-        // this.isDragover.set('true');
-        const items = Array.from(event.dataTransfer?.items ?? []);
-        const allValid = items.every((item) => item.kind === 'file' && this.allowedTypes.includes(item.type));
-
-        this.isDragover.set(allValid ? 'valid' : 'invalid');
-    }
-
-    onDragLeave(event: DragEvent) {
-        event.preventDefault();
-        event.stopPropagation();
-        const dropzone = event.currentTarget as HTMLElement;
-        const relatedTarget = event.relatedTarget as Node | null;
-
-        if (relatedTarget && dropzone.contains(relatedTarget)) {
-            return;
-        }
-        this.isDragover.set('idle');
-    }
-
-    onDrop(event: DragEvent) {
-        event.preventDefault();
-        event.stopPropagation();
-        this.isDragover.set('idle');
-
-        const files = event.dataTransfer?.files;
-        if (files) {
-            this.processFiles(files);
-        }
-    }
-
-    onFilesSelected(event: Event) {
-        const input = event.target as HTMLInputElement;
-        if (input.files) {
-            this.processFiles(input.files);
-        }
-    }
-
-    private processFiles(files: FileList): void {
-        const error = this.checkFileErrors(files);
-        this.showFileError(error);
-        if (error !== 'none') return;
-
-        let totalSize = 0;
-        for (const file of Array.from(files)) {
-            console.log(file); // TODO - finally process
-            totalSize += file.size;
-        }
-
-        if (totalSize > this.maxSize) {
-            console.log('too large', totalSize); // TODO
-        }
-    }
-
-    private checkFileErrors(files: FileList): 'type' | 'size' | 'none' {
-        let error: 'type' | 'size' | 'none' = 'none';
-        for (const file of Array.from(files)) {
-            if (!this.allowedTypes.includes(file.type)) {
-                error = 'type';
-                break;
-            }
-            if (file.size > this.maxSize) {
-                error = 'size';
-                break;
-            }
-        }
-        return error;
-    }
-
-    private showFileError(error: 'type' | 'size' | 'none' = 'none') {
-        if (error === 'type') {
-            this.errorService.showError('This file format is not allowed!', 'Allowed files: JPEG, PNG and WebP');
-        } else if (error == 'size') {
-            this.errorService.showError('One or more files are too large!', 'File size must not exceed 10 MB');
-        }
     }
 }

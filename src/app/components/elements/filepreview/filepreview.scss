@@ -1,0 +1,17 @@
+@use '../../../../../public/styles/abstract/mixin.scss' as *;
+@use '../../../../../public/styles/abstract/variables.scss' as *;
+@use '../../../../../public/styles/abstract/helpers.scss' as *;
+
+.file-preview-scroll-wrapper {
+    overflow-x: auto;
+    height: 96px;
+    min-width: 0;
+    width: 100%;
+    @include scrollbar-light(4, 8);
+}
+
+.file-preview-wrapper {
+    display: flex;
+    gap: 8px;
+    min-width: 0;
+}

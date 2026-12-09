@@ -209,65 +209,6 @@ app-button-priority {
     background-position: calc(100% - 16px) center;
 }
 
-// #region filepicker
-.dropzone {
-    @include flex-center;
-    height: 48px;
-    background-color: $color-nav;
-    margin-block: 10px;
-    border: 1px dashed $color-icon2;
-    border-radius: 10px;
-    cursor: pointer;
-    gap: 10px;
-
-    &.drag-error {
-        border: 1px dashed $color-error;
-    }
-
-    p {
-        font-size: clamp-px(14, 16, 1400, $media-m-raw);
-        text-align: center;
-        color: $color-icon2;
-        width: 20ch;
-
-        &.drag-error {
-            color: $color-error;
-        }
-    }
-
-    img {
-        width: 30px;
-        height: 30px;
-    }
-
-    transition: all 150ms ease;
-}
-
-.drag-over {
-    border: 1px solid $color-high-2;
-    box-shadow: inset 0 0 4px $color-high-2;
-    background-color: #e7e7e75b;
-
-    p {
-        color: $color-high-2;
-    }
-}
-// #endregion filepicker
-
-.file-preview-scroll-wrapper {
-    overflow-x: auto;
-    height: 96px;
-    min-width: 0;
-    width: 100%;
-    @include scrollbar-light(4, 8);
-}
-
-.file-preview-wrapper {
-    display: flex;
-    gap: 8px;
-    min-width: 0;
-}
-
 @media screen and (min-width: 1440px) {
     .component-container {
         max-width: 1440px;

@@ -1,6 +1,6 @@
 <figure>
-    <img src="./assets/icons/delete.svg" alt="" />
-    <figcaption>Test Caption</figcaption>
+    <img [src]="src()" [alt]="alt()" />
+    <figcaption>{{ alt() }}</figcaption>
     @if (downloadable()) {
         <button (click)="$event.stopPropagation(); downloadFile()">
             <img src="./assets/icons/download.svg" alt="" />

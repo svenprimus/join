@@ -9,6 +9,8 @@ import { Component, input } from '@angular/core';
 export class FilePreview {
     deletable = input<boolean>(false);
     downloadable = input<boolean>(false);
+    src = input<string>('');
+    alt = input<string>('');
 
     downloadFile() {
         // TODO
