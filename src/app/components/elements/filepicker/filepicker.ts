@@ -21,7 +21,7 @@ export class Filepicker {
     images = model<IImageAttachment[]>([]);
 
     /**
-     * Process all given files, which includes: 
+     * Process all given files, which includes:
      * - check if every single file is valid (single size and type)
      * - compress each file
      * - check total attachement size to not exceed maxSizeTotal
@@ -58,7 +58,7 @@ export class Filepicker {
             ...current,
             {
                 id: this.idService.get(),
-                name: name,
+                name: `${name.split('.').slice(0, -1).join('.')}.webp`,
                 blob,
                 previewUrl,
                 size: blob.size,

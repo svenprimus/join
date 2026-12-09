@@ -189,7 +189,14 @@ export class ContentAddTask {
         this.images.set([]);
     }
 
-    downloadFile(id: number) {
-        // TODO
+    downloadFile(id: number): void {
+        const image = this.images().find((image) => image.id === id);
+        if (!image) return;
+        const url = URL.createObjectURL(image.blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = image.name;
+        link.click();
+        URL.revokeObjectURL(url);
     }
 }
