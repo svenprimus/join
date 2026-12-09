@@ -102,7 +102,7 @@ li {
                 display: block;
             }
 
-            &:not(:focus) {
+            &:not(:focus-visible) {
                 outline: 3px solid $color-nav-active-bg;
             }
         }
@@ -146,7 +146,7 @@ li {
             border-radius: 0;
             cursor: default;
 
-            &:not(:focus) {
+            &:not(:focus-visible) {
                 outline: 3px solid $color-nav-active-bg;
             }
         }
@@ -202,7 +202,7 @@ li {
                         height: clamp(20px, calc(-1.333px + 6.667vw), 24px);
                     }
 
-                    &.active:not(:focus) {
+                    &.active:not(:focus-visible) {
                         outline: 3px solid transparent;
                     }
                 }
