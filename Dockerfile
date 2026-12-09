@@ -23,7 +23,7 @@ RUN npm run build
 # =========================================
 # Stage 2: Prepare Nginx to Serve Static Files
 # =========================================
-FROM dhi.io/nginx:1.30-alpine3.24-dev AS runner
+FROM dhi.io/nginx:1.30-alpine3.24 AS runner
 
 # Copy custom Nginx config
 COPY nginx.conf /etc/nginx/nginx.conf
