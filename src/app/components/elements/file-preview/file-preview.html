@@ -2,12 +2,12 @@
     <img [src]="src()" [alt]="alt()" />
     <figcaption>{{ alt() }}</figcaption>
     @if (downloadable()) {
-        <button (click)="$event.stopPropagation(); downloadFile()">
+        <button (click)="$event.stopPropagation(); delegateDownloadFile()">
             <img src="./assets/icons/download.svg" alt="" />
         </button>
     }
     @if (deletable() && !downloadable()) {
-        <button (click)="$event.stopPropagation(); deleteFile()">
+        <button (click)="$event.stopPropagation(); delegateDeleteFile()">
             <img src="./assets/icons/delete-white.svg" alt="" />
         </button>
     }

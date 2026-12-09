@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { FilePreview } from '../file-preview/file-preview';
 import { IImageAttachment } from '../../../interfaces/iattachement';
 
@@ -12,4 +12,15 @@ export class Filepreview {
     images = input<IImageAttachment[]>([]);
     deletable = input<boolean>(false);
     downloadable = input<boolean>(false);
+
+    clickedDelete = output<number>();
+    clickedDownload = output<number>();
+
+    delegateDownloadFile(id: number) {
+        this.clickedDownload.emit(id);
+    }
+
+    delegateDeleteFile(id: number) {
+        this.clickedDelete.emit(id);
+    }
 }

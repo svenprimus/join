@@ -44,13 +44,18 @@
                     <p>Attachments</p>
                     <div class="attachment-container">
                         <p class="hint">Allowed files: JPEG, PNG and WebP</p>
-                        <button class="btn-delete">
+                        <button class="btn-delete" (click)="deleteAllFiles()">
                             <img src="./assets/icons/delete.svg" alt="" aria-hidden="true" />
                             <span class="hint cb">Delete all</span>
                         </button>
                     </div>
                     <app-filepicker [(images)]="images"></app-filepicker>
-                    <app-filepreview [images]="images()" [deletable]="true"></app-filepreview>
+                    <app-filepreview
+                        [images]="images()"
+                        [deletable]="true"
+                        (clickedDelete)="deleteFile($event)"
+                        (clickedDownload)="downloadFile($event)"
+                    ></app-filepreview>
                 </div>
             </div>
             <hr class="breakline" />

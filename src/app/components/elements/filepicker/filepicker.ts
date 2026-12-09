@@ -1,6 +1,7 @@
 import { Component, inject, model, signal } from '@angular/core';
 import { ErrorService } from '../../../services/error-service';
 import { IImageAttachment } from '../../../interfaces/iattachement';
+import { IdGenerator } from '../../../services/id-generator';
 
 @Component({
     imports: [],
@@ -10,6 +11,7 @@ import { IImageAttachment } from '../../../interfaces/iattachement';
 })
 export class Filepicker {
     errorService = inject(ErrorService);
+    idService = inject(IdGenerator);
     isDragover = signal<'idle' | 'valid' | 'invalid'>('idle');
     hoverable: boolean = window.matchMedia('(hover: hover)').matches;
     private allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
@@ -55,6 +57,7 @@ export class Filepicker {
         this.images.update((current) => [
             ...current,
             {
+                id: this.idService.get(),
                 name: name,
                 blob,
                 previewUrl,

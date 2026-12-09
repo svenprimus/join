@@ -6,6 +6,9 @@
                 [alt]="image.name"
                 [deletable]="deletable()"
                 [downloadable]="downloadable()"
+                [id]="image.id"
+                (clickedDelete)="delegateDeleteFile($event)"
+                (clickedDownload)="delegateDownloadFile($event)"
             ></app-file-preview>
         }
     </div>

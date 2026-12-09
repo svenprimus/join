@@ -21,16 +21,16 @@ import { IImageAttachment } from '../../interfaces/iattachement';
 
 @Component({
     imports: [
-    ButtonPriority,
-    ComboboxCategory,
-    ComboboxAssignUser,
-    IcContact,
-    Subtask,
-    ReactiveFormsModule,
-    ButtonPrimary,
-    Filepicker,
-    Filepreview
-],
+        ButtonPriority,
+        ComboboxCategory,
+        ComboboxAssignUser,
+        IcContact,
+        Subtask,
+        ReactiveFormsModule,
+        ButtonPrimary,
+        Filepicker,
+        Filepreview,
+    ],
     selector: 'app-content-add-task',
     styleUrl: './content-add-task.scss',
     templateUrl: './content-add-task.html',
@@ -168,5 +168,28 @@ export class ContentAddTask {
         this.categoryComp()?.requestReset();
         this.isCategoryTouched.set(false);
         this.priorityBtnComp()?.toggleActiveState('medium');
+    }
+
+    deleteFile(id: number) {
+        this.images.update((images) => {
+            const image = images.find((image) => image.id === id);
+
+            if (image) {
+                URL.revokeObjectURL(image.previewUrl);
+            }
+
+            return images.filter((image) => image.id !== id);
+        });
+    }
+
+    deleteAllFiles() {
+        this.images().forEach((image) => {
+            URL.revokeObjectURL(image.previewUrl);
+        });
+        this.images.set([]);
+    }
+
+    downloadFile(id: number) {
+        // TODO
     }
 }
