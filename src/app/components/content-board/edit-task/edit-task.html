@@ -128,13 +128,15 @@
                             </button>
                         </div>
                         <app-filepicker [(images)]="attachements" [useIdBaseFromExisting]="false"></app-filepicker>
-                        <app-filepreview
-                            [images]="attachements()"
-                            [deletable]="true"
-                            (clickedDelete)="attachementsChanged = true"
-                        ></app-filepreview>
+                        @if (attachements().length > 0) {
+                            <app-filepreview
+                                [(images)]="attachements"
+                                [deletable]="true"
+                                (clickedDelete)="attachementsChanged = true"
+                            ></app-filepreview>
+                        }
                     </div>
-                    <div class="input-container">
+                    <div class="input-container m20">
                         <p>Subtasks</p>
                         <app-subtask
                             [initialSubtasks]="IncomingSubtasks()"

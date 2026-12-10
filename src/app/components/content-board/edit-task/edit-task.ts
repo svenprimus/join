@@ -224,7 +224,8 @@ export class EditTask {
             this.IncomingPriority() !== task.priority ||
             this.IncomingCategory() !== task.category ||
             !this.sameValues(this.selectedUserIds(), task.user_ids) ||
-            !this.sameValues(this.IncomingSubtasks(), task.subtasks)
+            !this.sameValues(this.IncomingSubtasks(), task.subtasks) ||
+            this.attachementsChanged
         );
     }
 
@@ -243,13 +244,13 @@ export class EditTask {
      * Validates the form and saves the updated task if changes have been made.
      * Closes the dialog after processing.
      */
-    async saveTask() {
+    saveTask() {
         const currentTask = this.dialogService.selectedTask();
         if (!currentTask || this.addTaskForm.invalid) {
             return;
         }
-        await this.onChangedAttachment(currentTask);
-        await this.onChangedTasks(currentTask);
+        this.onChangedAttachment(currentTask);
+        this.onChangedTasks(currentTask);
         this.dialogService.close();
     }
 
@@ -267,8 +268,6 @@ export class EditTask {
                 subtasks: this.IncomingSubtasks(),
                 attachments: this.getMetaData(),
             });
-            // TODO: wird nicht aktualisiert, weil ja kein this.hasChanged activ ist, bezieht sich nur auf form elemente
-            console.log("new meta", this.getMetaData());
             await this.tasksService.editApiTask(updatedTask, true);
         }
     }
@@ -278,8 +277,6 @@ export class EditTask {
             // as max attachements size is 1 MB we can afford to delete and upload all again
             await this.storageService.deleteAttachments(currentTask.id);
             await this.storageService.uploadFiles(currentTask.id, this.attachements());
-            console.log("new attachments", this.attachements());
-            // TODO auch nach löschen weiterhin alle drin - wieso?
         }
     }
 
