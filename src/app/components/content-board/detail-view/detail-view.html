@@ -74,6 +74,12 @@
                             }
                         </div>
                     </div>
+                    @if (attachements().length > 0) {
+                        <div class="attachments">
+                            <p class="attachment-title detail-attribute">Attachments</p>
+                            <app-filepreview [(images)]="attachements" [downloadable]="true"></app-filepreview>
+                        </div>
+                    }
                     <div class="subtasks">
                         <p class="sub-title detail-attribute">Subtasks</p>
                         <div class="sub-body">
@@ -94,14 +100,13 @@
                         </div>
                     </div>
                 </div>
-
                 <div class="buttons">
                     <button class="delete btn-bot" (click)="deleteApiTask(currentTask.id)">
                         <img src="./assets/icons/delete.svg" aria-hidden="true" />
                         <p>Delete</p>
                     </button>
                     <hr />
-                    <button class="edit btn-bot" (click)="dialogService.switchToEditTask()">
+                    <button class="edit btn-bot" (click)="dialogService.switchToEditTask()" [disabled]="disable()">
                         <img src="./assets/icons/edit.svg" aria-hidden="true" />
                         <p>Edit</p>
                     </button>

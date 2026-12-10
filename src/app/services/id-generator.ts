@@ -1,4 +1,5 @@
 import { Service } from '@angular/core';
+import { IImageAttachment } from '../interfaces/iattachement';
 
 @Service()
 export class IdGenerator {
@@ -10,5 +11,17 @@ export class IdGenerator {
      */
     get(): number {
         return IdGenerator.id++;
+    }
+
+    getNextFrom(images: IImageAttachment[]): number {
+        let highestId = 0;
+
+        for (const image of images) {
+            if (image.id > highestId) {
+                highestId = image.id;
+            }
+        }
+
+        return highestId + 1;
     }
 }

@@ -1,4 +1,4 @@
-import { Component, inject, model, signal } from '@angular/core';
+import { Component, inject, input, model, signal } from '@angular/core';
 import { ErrorService } from '../../../services/error-service';
 import { IImageAttachment } from '../../../interfaces/iattachement';
 import { IdGenerator } from '../../../services/id-generator';
@@ -15,6 +15,7 @@ export class Filepicker {
     compressService = inject(CompressService);
     idService = inject(IdGenerator);
     isDragover = signal<'idle' | 'valid' | 'invalid'>('idle');
+    useIdBaseFromExisting = input<boolean>(false);
     hoverable: boolean = window.matchMedia('(hover: hover)').matches;
     private allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
     private maxSizeTotal = 1 * 1024 * 1024;
@@ -58,7 +59,7 @@ export class Filepicker {
         this.images.update((current) => [
             ...current,
             {
-                id: this.idService.get(),
+                id: this.useIdBaseFromExisting() ? this.idService.getNextFrom(this.images()) : this.idService.get(),
                 name: `${name.split('.').slice(0, -1).join('.')}.webp`,
                 blob,
                 previewUrl,

@@ -1,4 +1,4 @@
-import { Component, computed, effect, ElementRef, inject, input, viewChild } from '@angular/core';
+import { Component, computed, effect, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { ContactDialog } from '../../../services/contact-dialog';
 import { Tasklabel } from '../../elements/task-label/task-label';
 import { ITask } from '../../../interfaces/itask';
@@ -9,9 +9,12 @@ import { TasksService } from '../../../services/tasks-service';
 import { Task } from '../../models/task';
 import { TitleCasePipe } from '@angular/common';
 import { Toast, ToastType } from '../../../services/toast';
+import { Filepreview } from '../../elements/filepreview/filepreview';
+import { StorageService } from '../../../services/storage-service';
+import { IImageAttachment } from '../../../interfaces/iattachement';
 
 @Component({
-    imports: [Tasklabel, IcContact, TitleCasePipe],
+    imports: [Tasklabel, IcContact, TitleCasePipe, Filepreview],
     selector: 'app-detail-view',
     styleUrl: './detail-view.scss',
     templateUrl: './detail-view.html',
@@ -24,6 +27,8 @@ export class DetailView {
     subtaskUpdateQueue: Promise<void> = Promise.resolve();
     readonly task = computed(() => this.dialogService.selectedTask());
     toastService = inject(Toast);
+    storageService = inject(StorageService);
+    disable = signal<boolean>(false);
 
     /**
      * Returns all users assigned to the currently selected task.
@@ -37,6 +42,8 @@ export class DetailView {
         const users = this.contactService.users();
         return task.user_ids.map((id) => users.find((user) => user.id === id)).filter((user) => user !== undefined);
     });
+
+    attachements = signal<IImageAttachment[]>([]);
 
     /**
      * Creates an effect that reacts to changes in the dialog state
@@ -60,6 +67,7 @@ export class DetailView {
         }
         const element = dialogRef.nativeElement;
         if (isOpen && !element.open) {
+            this.loadThumbnails();
             element.showModal();
         }
         if (!isOpen && element.open) {
@@ -67,6 +75,19 @@ export class DetailView {
                 element.close();
             }, 300);
         }
+    }
+
+    loadThumbnails() {
+        const task = this.task();
+
+        this.attachements.set([]);
+        if (!task) {
+            return;
+        }
+
+        this.storageService.loadThumbnails(task.id, task.attachments).then((attachments) => {
+            this.attachements.set(attachments);
+        });
     }
 
     /**
@@ -86,9 +107,11 @@ export class DetailView {
      * @param id - ID of the task to be deleted.
      */
     async deleteApiTask(id: number) {
+        this.disable.set(true);
         this.toastService.setTypeMatch(ToastType.deleteTask);
         await this.taskService.deleteApiTask(id);
         this.dialogService.close();
+        this.disable.set(false);
     }
 
     /**

@@ -2,13 +2,10 @@
     <div class="file-preview-wrapper">
         @for (image of images(); track image.previewUrl) {
             <app-file-preview
-                [src]="image.previewUrl"
-                [alt]="image.name"
+                [image]="image"
                 [deletable]="deletable()"
                 [downloadable]="downloadable()"
-                [id]="image.id"
-                (clickedDelete)="delegateDeleteFile($event)"
-                (clickedDownload)="delegateDownloadFile($event)"
+                (clickedDelete)="deleteFile($event)"
             ></app-file-preview>
         }
     </div>

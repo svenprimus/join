@@ -1,6 +1,6 @@
 import { inject, Service } from '@angular/core';
 import { SupabaseService } from './supabase';
-import { IImageAttachment } from '../interfaces/iattachement';
+import { IImageAttachment, IImageMetadata } from '../interfaces/iattachement';
 import { CompressService } from './compress-service';
 import { ErrorService } from './error-service';
 
@@ -103,24 +103,19 @@ export class StorageService {
         return data;
     }
 
-    // seperate meta data and images
-    // async loadTaskImages(attachments: IImageMetadata[]): Promise<IImageAttachment[]> {
-    //     return Promise.all(
-    //         attachments.map(async (attachment) => {
-    //             const { data, error } = await supabase.storage
-    //                 .from('task-attachments')
-    //                 .download(attachment.storagePath);
+    async loadThumbnails(taskId: number, attachments: IImageMetadata[]): Promise<IImageAttachment[]> {
+        const thumbnails = await Promise.all(
+            attachments.map(async (attachment): Promise<IImageAttachment | null> => {
+                const data = await this.download(`thmb/${taskId}/${attachment.id}/${attachment.name}`);
+                if (!data) return null;
+                return {
+                    ...attachment,
+                    blob: data,
+                    previewUrl: URL.createObjectURL(data),
+                };
+            })
+        );
 
-    //             if (error || !data) {
-    //                 throw error;
-    //             }
-
-    //             return {
-    //                 ...attachment,
-    //                 blob: data,
-    //                 previewUrl: URL.createObjectURL(data),
-    //             };
-    //         })
-    //     );
-    // }
+        return thumbnails.filter((thumbnail): thumbnail is IImageAttachment => thumbnail !== null);
+    }
 }

@@ -113,6 +113,36 @@ dialog {
     background-position: calc(100% - 16px) center;
 }
 
+.attachment-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    button {
+        align-self: flex-start;
+        margin-left: 4px;
+
+        img {
+            width: 24px;
+            height: 24px;
+        }
+
+        span {
+            -webkit-text-stroke-color: transparent;
+            text-stroke-color: transparent;
+            -webkit-text-stroke-width: 0.5px;
+            text-stroke-width: 0.5px;
+            white-space: nowrap;
+            line-height: 100%;
+        }
+
+        &:hover span {
+            -webkit-text-stroke-color: $color-base;
+            text-stroke-color: $color-base;
+        }
+    }
+}
+
 .assigned-user {
     width: 100%;
     margin-bottom: 8px;

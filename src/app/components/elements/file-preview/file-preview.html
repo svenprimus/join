@@ -1,13 +1,13 @@
 <figure>
-    <img [src]="src()" [alt]="alt()" />
-    <figcaption>{{ alt() }}</figcaption>
+    <img [src]="image().previewUrl" [alt]="image().name" />
+    <figcaption>{{ image().name }}</figcaption>
     @if (downloadable()) {
-        <button (click)="$event.stopPropagation(); delegateDownloadFile()">
+        <button (click)="$event.stopPropagation(); downloadFile()">
             <img src="./assets/icons/download.svg" alt="" />
         </button>
     }
     @if (deletable() && !downloadable()) {
-        <button (click)="$event.stopPropagation(); delegateDeleteFile()">
+        <button (click)="$event.stopPropagation(); deleteFile()">
             <img src="./assets/icons/delete-white.svg" alt="" />
         </button>
     }

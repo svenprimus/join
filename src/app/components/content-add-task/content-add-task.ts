@@ -173,18 +173,7 @@ export class ContentAddTask {
         this.categoryComp()?.requestReset();
         this.isCategoryTouched.set(false);
         this.priorityBtnComp()?.toggleActiveState('medium');
-    }
-
-    deleteFile(id: number) {
-        this.images.update((images) => {
-            const image = images.find((image) => image.id === id);
-
-            if (image) {
-                URL.revokeObjectURL(image.previewUrl);
-            }
-
-            return images.filter((image) => image.id !== id);
-        });
+        this.deleteAllFiles();
     }
 
     deleteAllFiles() {
@@ -192,16 +181,5 @@ export class ContentAddTask {
             URL.revokeObjectURL(image.previewUrl);
         });
         this.images.set([]);
-    }
-
-    downloadFile(id: number): void {
-        const image = this.images().find((image) => image.id === id);
-        if (!image) return;
-        const url = URL.createObjectURL(image.blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = image.name;
-        link.click();
-        URL.revokeObjectURL(url);
     }
 }

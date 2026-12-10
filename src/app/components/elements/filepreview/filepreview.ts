@@ -1,4 +1,4 @@
-import { Component, input, output } from '@angular/core';
+import { Component, input, model, output } from '@angular/core';
 import { FilePreview } from '../file-preview/file-preview';
 import { IImageAttachment } from '../../../interfaces/iattachement';
 
@@ -9,18 +9,21 @@ import { IImageAttachment } from '../../../interfaces/iattachement';
     templateUrl: './filepreview.html',
 })
 export class Filepreview {
-    images = input<IImageAttachment[]>([]);
+    images = model<IImageAttachment[]>([]);
     deletable = input<boolean>(false);
     downloadable = input<boolean>(false);
+    clickedDelete = output<boolean>();
 
-    clickedDelete = output<number>();
-    clickedDownload = output<number>();
+    deleteFile(id: number) {
+        this.images.update((images) => {
+            const image = images.find((image) => image.id === id);
 
-    delegateDownloadFile(id: number) {
-        this.clickedDownload.emit(id);
-    }
+            if (image) {
+                URL.revokeObjectURL(image.previewUrl);
+            }
 
-    delegateDeleteFile(id: number) {
-        this.clickedDelete.emit(id);
+            return images.filter((image) => image.id !== id);
+        });
+        this.clickedDelete.emit(true);
     }
 }

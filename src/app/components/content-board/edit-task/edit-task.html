@@ -118,7 +118,22 @@
                             }
                         </div>
                     </div>
-
+                    <div class="input-container m20">
+                        <p>Attachments</p>
+                        <div class="attachment-container">
+                            <p class="hint">Allowed files: JPEG, PNG and WebP</p>
+                            <button class="btn-delete" (click)="deleteAllFiles()">
+                                <img src="./assets/icons/delete.svg" alt="" aria-hidden="true" />
+                                <span class="hint cb">Delete all</span>
+                            </button>
+                        </div>
+                        <app-filepicker [(images)]="attachements" [useIdBaseFromExisting]="false"></app-filepicker>
+                        <app-filepreview
+                            [images]="attachements()"
+                            [deletable]="true"
+                            (clickedDelete)="attachementsChanged = true"
+                        ></app-filepreview>
+                    </div>
                     <div class="input-container">
                         <p>Subtasks</p>
                         <app-subtask

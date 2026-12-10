@@ -14,6 +14,11 @@ import { Subtask } from '../../elements/subtask/subtask';
 import { TasksService } from '../../../services/tasks-service';
 import { Task } from '../../models/task';
 import { ComboboxCategory } from '../../elements/combobox-category/combobox-category';
+import { Filepicker } from '../../elements/filepicker/filepicker';
+import { Filepreview } from '../../elements/filepreview/filepreview';
+import { IImageAttachment, IImageMetadata } from '../../../interfaces/iattachement';
+import { StorageService } from '../../../services/storage-service';
+import { ITask } from '../../../interfaces/itask';
 
 @Component({
     imports: [
@@ -24,6 +29,8 @@ import { ComboboxCategory } from '../../elements/combobox-category/combobox-cate
         Subtask,
         ButtonPrimary,
         ReactiveFormsModule,
+        Filepicker,
+        Filepreview,
     ],
     selector: 'app-edit-task',
     styleUrl: './edit-task.scss',
@@ -34,6 +41,7 @@ export class EditTask {
     dialogService = inject(ContactDialog);
     dialog = viewChild<ElementRef<HTMLDialogElement>>('edittask');
     customValidator = inject(CustomValidators);
+    storageService = inject(StorageService);
     comboboxUsers = signal<IUser[]>([]);
     selectedUserIds = signal<number[]>([]);
     IncomingSubtasks = signal<ISubtask[]>([]);
@@ -42,6 +50,8 @@ export class EditTask {
     IncomingStatus = signal<string>(Status.todo);
     tasksService = inject(TasksService);
     isCategoryTouched = signal<boolean>(false);
+    attachements = signal<IImageAttachment[]>([]);
+    attachementsChanged: boolean = false;
     readonly categoryComp = viewChild(ComboboxCategory);
     readonly isPopupOpen = computed(() => this.categoryComp()?.popupExpanded() ?? false);
 
@@ -71,6 +81,28 @@ export class EditTask {
         });
     }
 
+    loadThumbnails() {
+        this.attachementsChanged = false;
+        const task = this.dialogService.selectedTask();
+
+        this.attachements.set([]);
+        if (!task) {
+            return;
+        }
+
+        this.storageService.loadThumbnails(task.id, task.attachments).then((attachments) => {
+            this.attachements.set(attachments);
+        });
+    }
+
+    deleteAllFiles() {
+        this.attachements().forEach((image) => {
+            URL.revokeObjectURL(image.previewUrl);
+        });
+        this.attachements.set([]);
+        this.attachementsChanged = true;
+    }
+
     /**
      * Opens or closes the edit-task dialog depending on its current state
      * and the active dialog mode.
@@ -83,6 +115,7 @@ export class EditTask {
         }
         const element = dialogRef.nativeElement;
         if (isOpen && !element.open) {
+            this.loadThumbnails();
             element.showModal();
         }
         if (!isOpen && element.open) {
@@ -210,11 +243,17 @@ export class EditTask {
      * Validates the form and saves the updated task if changes have been made.
      * Closes the dialog after processing.
      */
-    saveTask() {
+    async saveTask() {
         const currentTask = this.dialogService.selectedTask();
         if (!currentTask || this.addTaskForm.invalid) {
             return;
         }
+        await this.onChangedAttachment(currentTask);
+        await this.onChangedTasks(currentTask);
+        this.dialogService.close();
+    }
+
+    async onChangedTasks(currentTask: ITask) {
         if (this.hasChanges()) {
             const formValues = this.addTaskForm.getRawValue();
             const updatedTask = new Task({
@@ -226,9 +265,25 @@ export class EditTask {
                 user_ids: this.selectedUserIds(),
                 category: this.IncomingCategory() as Task['category'],
                 subtasks: this.IncomingSubtasks(),
+                attachments: this.getMetaData(),
             });
-            this.tasksService.editApiTask(updatedTask, true);
+            // TODO: wird nicht aktualisiert, weil ja kein this.hasChanged activ ist, bezieht sich nur auf form elemente
+            console.log("new meta", this.getMetaData());
+            await this.tasksService.editApiTask(updatedTask, true);
         }
-        this.dialogService.close();
+    }
+
+    async onChangedAttachment(currentTask: ITask) {
+        if (this.attachementsChanged) {
+            // as max attachements size is 1 MB we can afford to delete and upload all again
+            await this.storageService.deleteAttachments(currentTask.id);
+            await this.storageService.uploadFiles(currentTask.id, this.attachements());
+            console.log("new attachments", this.attachements());
+            // TODO auch nach löschen weiterhin alle drin - wieso?
+        }
+    }
+
+    getMetaData(): IImageMetadata[] {
+        return this.attachements().map(({ blob, previewUrl, ...metadata }) => metadata);
     }
 }
