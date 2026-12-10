@@ -5,6 +5,8 @@ import { Task } from '../components/models/task';
 import { Status } from '../interfaces/enums';
 import { Toast, ToastType } from './toast';
 import { TaskListService } from './tasklist-service';
+import { IImageAttachment } from '../interfaces/iattachement';
+import { StorageService } from './storage-service';
 
 @Service()
 export class TasksService {
@@ -12,6 +14,7 @@ export class TasksService {
     tasklist = signal<ITask[]>([]);
     toastService = inject(Toast);
     taskSortService = inject(TaskListService);
+    storage = inject(StorageService);
 
     /**
      * remove channel subscription
@@ -68,10 +71,13 @@ export class TasksService {
      * Upload new task to database.
      * @param task {Task} - to add
      */
-    async addApiTask(task: Task) {
+    async addApiTask(task: Task, attachements: IImageAttachment[] = []) {
         this.toastService.setTypeMatch(ToastType.insertTask);
         const taskData = task.getCleanAddJson();
         const { data, error } = await this.supabase.from('tasks').insert([taskData]).select();
+        if (data && !error) {
+            await this.storage.uploadFiles(data.at(0).id, attachements);
+        }
     }
 
     /**
@@ -106,6 +112,9 @@ export class TasksService {
     async deleteApiTask(id: number) {
         this.toastService.setTypeMatch(ToastType.deleteTask);
         const { error } = await this.supabase.from('tasks').delete().eq('id', id);
+        if (!error) {
+            await this.storage.deleteAttachments(id);
+        }
     }
 
     /**

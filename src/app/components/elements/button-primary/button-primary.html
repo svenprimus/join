@@ -14,5 +14,9 @@
     [class.small]="small()"
 >
     <p class="btn-primary__p"><ng-content></ng-content></p>
-    <img class="btn-primary__img" src="{{ btnSrc.get(typeStr()) }}" aria-hidden="true" />
+    @if (!spin()) {
+        <img class="btn-primary__img" src="{{ btnSrc.get(typeStr()) }}" aria-hidden="true" />
+    } @else {
+        <span class="spinner"></span>
+    }
 </button>

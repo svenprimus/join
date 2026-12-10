@@ -1,8 +1,11 @@
-export interface IImageAttachment {
+export interface IImageMetadata {
     id: number;
     name: string;
-    blob: Blob;
-    previewUrl: string;
     size: number;
     type: string;
+}
+
+export interface IImageAttachment extends IImageMetadata {
+    blob: Blob;
+    previewUrl: string;
 }

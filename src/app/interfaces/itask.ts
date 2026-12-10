@@ -1,4 +1,5 @@
 import { Status, Priority } from './enums';
+import { IImageMetadata } from './iattachement';
 
 export interface ITask {
     id: number;
@@ -11,6 +12,7 @@ export interface ITask {
     status: Status;
     user_ids: number[];
     subtasks: ISubtask[];
+    attachments: IImageMetadata[];
 }
 
 export interface ITaskUser {

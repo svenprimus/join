@@ -135,6 +135,7 @@
                 [buttonType]="'submit'"
                 [typeStr]="'createTask'"
                 [isDisabled]="!isTaskValid() || isWaiting()"
+                [spin]="isWaiting()"
                 >Create Task</app-button-primary
             >
         </div>

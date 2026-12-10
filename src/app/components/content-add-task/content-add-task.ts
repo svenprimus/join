@@ -17,7 +17,7 @@ import { ContactDialog } from '../../services/contact-dialog';
 import { Router } from '@angular/router';
 import { Filepicker } from '../elements/filepicker/filepicker';
 import { Filepreview } from '../elements/filepreview/filepreview';
-import { IImageAttachment } from '../../interfaces/iattachement';
+import { IImageAttachment, IImageMetadata } from '../../interfaces/iattachement';
 
 @Component({
     imports: [
@@ -128,11 +128,10 @@ export class ContentAddTask {
      */
     async submitForm() {
         const newTask = this.constructTask();
-
         this.isWaiting.set(true);
 
         try {
-            await this.tasksService.addApiTask(newTask);
+            await this.tasksService.addApiTask(newTask, this.images());
             this.router.navigate(['/board']);
             this.contactDialog.close();
         } finally {
@@ -152,8 +151,14 @@ export class ContentAddTask {
             status: this.requestedStatus() as Status,
             user_ids: this.selectedUserIds(),
             subtasks: this.IncomingSubtasks(),
+            attachments: this.getMetaData(),
         });
         return newTask;
+    }
+
+    
+    getMetaData(): IImageMetadata[] {
+        return this.images().map(({ blob, previewUrl, ...metadata }) => metadata);
     }
 
     /**
