@@ -114,16 +114,13 @@ button {
     width: 32px;
     height: 32px;
     border-radius: 50%;
+    
     img {
         width: 24px;
         height: 24px;
     }
 
     &:hover {
-        background-color: $color-high-1;
-    }
-
-    &.bright-hover:hover {
         background-color: $color-high-2;
     }
 
@@ -174,10 +171,6 @@ button {
 
     .mobile {
         display: inherit;
-    }
-
-    button:hover {
-        background-color: $color-high-2;
     }
 }
 
