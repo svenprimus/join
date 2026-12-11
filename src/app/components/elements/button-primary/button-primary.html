@@ -17,6 +17,6 @@
     @if (!spin()) {
         <img class="btn-primary__img" src="{{ btnSrc.get(typeStr()) }}" aria-hidden="true" />
     } @else {
-        <span class="spinner"></span>
+        <app-spinner></app-spinner>
     }
 </button>

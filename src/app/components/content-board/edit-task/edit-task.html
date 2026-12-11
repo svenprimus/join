@@ -49,7 +49,7 @@
                         ></textarea>
                     </div>
 
-                    <div class="input-container input-date">
+                    <div class="input-container input-date m20">
                         <p>Date</p>
                         <input
                             name="editTaskDate"
@@ -85,7 +85,7 @@
                         }
                     </div>
 
-                    <div class="input-container assigned-user">
+                    <div class="input-container assigned-user m20">
                         <p>Assigned to</p>
                         @if (dialogService.isOpen() && dialogService.mode() === 'edit-task') {
                             <app-combobox-assign-user
@@ -103,7 +103,7 @@
                         }
                     </div>
 
-                    <div class="input-container">
+                    <div class="input-container m20">
                         <p>Category</p>
                         <app-combobox-category
                             [initialCategory]="IncomingCategory()"
@@ -127,13 +127,17 @@
                                 <span class="hint cb">Delete all</span>
                             </button>
                         </div>
-                        <app-filepicker [(images)]="attachements" [useIdBaseFromExisting]="false"></app-filepicker>
-                        @if (attachements().length > 0) {
+                        <app-filepicker [(images)]="attachments" [useIdBaseFromExisting]="true"></app-filepicker>
+                        @if (attachments().length > 0) {
                             <app-filepreview
-                                [(images)]="attachements"
+                                [(images)]="attachments"
                                 [deletable]="true"
-                                (clickedDelete)="attachementsChanged = true"
+                                (clickedDelete)="onAttachmentDelete()"
                             ></app-filepreview>
+                        } @else if (IncomingAttachments() && !isAttachmentsDeleted()) {
+                            <div class="spinn-wrapper">
+                                <app-spinner></app-spinner>
+                            </div>
                         }
                     </div>
                     <div class="input-container m20">
@@ -147,7 +151,14 @@
                 </div>
 
                 <div class="buttons">
-                    <app-button-primary [typeStr]="'createTask'" (click)="saveTask()"> Ok</app-button-primary>
+                    <app-button-primary
+                        [typeStr]="'createTask'"
+                        (click)="saveTask()"
+                        [isDisabled]="isApplying()"
+                        [spin]="isApplying()"
+                    >
+                        Ok</app-button-primary
+                    >
                 </div>
             </form>
         </div>

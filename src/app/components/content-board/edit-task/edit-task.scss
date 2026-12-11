@@ -59,13 +59,18 @@ dialog {
 }
 
 .input-container {
-    margin-bottom: 32px;
     font-family: 'Inter';
 
     p {
         font-size: 20px;
         color: $color-base;
         margin-bottom: 8px;
+    }
+
+    .hint {
+        font-size: 16px;
+        color: $color-icon2;
+        margin-bottom: 0;
     }
 
     .check-wrapper {
@@ -93,11 +98,6 @@ dialog {
         min-height: 120px;
         max-width: 100%;
     }
-}
-
-.input-title,
-.input-date {
-    margin-bottom: 12px;
 }
 
 .date-input {
@@ -152,7 +152,6 @@ dialog {
     width: 100%;
     min-height: 35px;
     display: flex;
-    margin-bottom: 24px;
 }
 
 .user-ic {
@@ -166,6 +165,16 @@ dialog {
     display: flex;
     justify-content: end;
     padding: 24px 40px 48px 40px;
+}
+
+.spinn-wrapper {
+    height: $height-file-preview;
+    
+    app-spinner {
+        width: 32px;
+        height: 32px;
+        opacity: 0.5;
+    }
 }
 
 @media screen and (max-width: $media-sm) {

@@ -42,6 +42,7 @@ $height-footer: 80px;
 $height-content-desktop: calc(100svh - $height-header);
 $height-content-mobile: calc(100svh - $height-header - $height-footer);
 $height-contact-dialog-title: 40%;
+$height-file-preview: 96px;
 
 $width-nav-desktop: clamp(180px, calc((100svw - 950px) * 52 / 450 + 180px), 232px);
 $width-user-list-icon: 42px;

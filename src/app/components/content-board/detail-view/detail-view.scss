@@ -255,6 +255,16 @@ dialog {
     text-align: start;
 }
 
+.spinn-wrapper {
+    height: $height-file-preview;
+
+    app-spinner {
+        width: 32px;
+        height: 32px;
+        opacity: 0.5;
+    }
+}
+
 @media screen and (max-width: $media-sm) {
     .dialog_wrapper {
         width: 100%;

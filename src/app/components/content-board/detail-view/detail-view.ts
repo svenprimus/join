@@ -12,9 +12,10 @@ import { Toast, ToastType } from '../../../services/toast';
 import { Filepreview } from '../../elements/filepreview/filepreview';
 import { StorageService } from '../../../services/storage-service';
 import { IImageAttachment } from '../../../interfaces/iattachement';
+import { Spinner } from '../../elements/spinner/spinner';
 
 @Component({
-    imports: [Tasklabel, IcContact, TitleCasePipe, Filepreview],
+    imports: [Tasklabel, IcContact, TitleCasePipe, Filepreview, Spinner],
     selector: 'app-detail-view',
     styleUrl: './detail-view.scss',
     templateUrl: './detail-view.html',

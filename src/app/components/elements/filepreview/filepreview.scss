@@ -4,7 +4,7 @@
 
 .file-preview-scroll-wrapper {
     overflow-x: auto;
-    height: 96px;
+    height: $height-file-preview;
     min-width: 0;
     width: 100%;
     @include scrollbar-light(4, 8);

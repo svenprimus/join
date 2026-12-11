@@ -1,4 +1,5 @@
 import { Component, input } from '@angular/core';
+import { Spinner } from '../spinner/spinner';
 
 enum BtnType {
     Dark = 'dark',
@@ -10,7 +11,7 @@ enum BtnType {
 }
 
 @Component({
-    imports: [],
+    imports: [Spinner],
     selector: 'app-button-primary',
     styleUrl: './button-primary.scss',
     templateUrl: './button-primary.html',

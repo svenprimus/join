@@ -19,6 +19,7 @@ import { Filepreview } from '../../elements/filepreview/filepreview';
 import { IImageAttachment, IImageMetadata } from '../../../interfaces/iattachement';
 import { StorageService } from '../../../services/storage-service';
 import { ITask } from '../../../interfaces/itask';
+import { Spinner } from '../../elements/spinner/spinner';
 
 @Component({
     imports: [
@@ -31,6 +32,7 @@ import { ITask } from '../../../interfaces/itask';
         ReactiveFormsModule,
         Filepicker,
         Filepreview,
+        Spinner,
     ],
     selector: 'app-edit-task',
     styleUrl: './edit-task.scss',
@@ -48,10 +50,13 @@ export class EditTask {
     IncomingCategory = signal<string>('');
     IncomingPriority = signal<string>('');
     IncomingStatus = signal<string>(Status.todo);
+    IncomingAttachments = signal<boolean>(false);
     tasksService = inject(TasksService);
     isCategoryTouched = signal<boolean>(false);
-    attachements = signal<IImageAttachment[]>([]);
-    attachementsChanged: boolean = false;
+    isApplying = signal<boolean>(false);
+    isAttachmentsDeleted = signal<boolean>(false);
+    attachments = signal<IImageAttachment[]>([]);
+    attachmentsChanged = signal<boolean>(false);
     readonly categoryComp = viewChild(ComboboxCategory);
     readonly isPopupOpen = computed(() => this.categoryComp()?.popupExpanded() ?? false);
 
@@ -77,30 +82,37 @@ export class EditTask {
                 this.IncomingCategory.set(task.category);
                 this.assignedUsers(task.user_ids);
                 this.IncomingSubtasks.set(task.subtasks.map((subtask) => ({ ...subtask })));
+                this.IncomingAttachments.set(task.attachments.length > 0);
             }
+        });
+
+        effect(() => {
+            this.attachments();
+            this.attachmentsChanged.set(true);
         });
     }
 
     loadThumbnails() {
-        this.attachementsChanged = false;
+        this.attachmentsChanged.set(false);
         const task = this.dialogService.selectedTask();
 
-        this.attachements.set([]);
+        this.attachments.set([]);
         if (!task) {
             return;
         }
 
         this.storageService.loadThumbnails(task.id, task.attachments).then((attachments) => {
-            this.attachements.set(attachments);
+            this.attachments.set(attachments);
         });
     }
 
     deleteAllFiles() {
-        this.attachements().forEach((image) => {
+        this.attachments().forEach((image) => {
             URL.revokeObjectURL(image.previewUrl);
         });
-        this.attachements.set([]);
-        this.attachementsChanged = true;
+        this.attachments.set([]);
+        this.attachmentsChanged.set(true);
+        this.isAttachmentsDeleted.set(true);
     }
 
     /**
@@ -116,6 +128,7 @@ export class EditTask {
         const element = dialogRef.nativeElement;
         if (isOpen && !element.open) {
             this.loadThumbnails();
+            this.isAttachmentsDeleted.set(false);
             element.showModal();
         }
         if (!isOpen && element.open) {
@@ -225,7 +238,7 @@ export class EditTask {
             this.IncomingCategory() !== task.category ||
             !this.sameValues(this.selectedUserIds(), task.user_ids) ||
             !this.sameValues(this.IncomingSubtasks(), task.subtasks) ||
-            this.attachementsChanged
+            this.attachmentsChanged()
         );
     }
 
@@ -244,14 +257,16 @@ export class EditTask {
      * Validates the form and saves the updated task if changes have been made.
      * Closes the dialog after processing.
      */
-    saveTask() {
+    async saveTask() {
         const currentTask = this.dialogService.selectedTask();
         if (!currentTask || this.addTaskForm.invalid) {
             return;
         }
-        this.onChangedAttachment(currentTask);
+        this.isApplying.set(true);
+        await this.onChangedAttachment(currentTask);
         this.onChangedTasks(currentTask);
         this.dialogService.close();
+        this.isApplying.set(false);
     }
 
     async onChangedTasks(currentTask: ITask) {
@@ -273,14 +288,19 @@ export class EditTask {
     }
 
     async onChangedAttachment(currentTask: ITask) {
-        if (this.attachementsChanged) {
-            // as max attachements size is 1 MB we can afford to delete and upload all again
+        if (this.attachmentsChanged()) {
+            // as max attachments size is 1 MB we can afford to delete and upload all again
             await this.storageService.deleteAttachments(currentTask.id);
-            await this.storageService.uploadFiles(currentTask.id, this.attachements());
+            await this.storageService.uploadFiles(currentTask.id, this.attachments());
         }
     }
 
     getMetaData(): IImageMetadata[] {
-        return this.attachements().map(({ blob, previewUrl, ...metadata }) => metadata);
+        return this.attachments().map(({ blob, previewUrl, ...metadata }) => metadata);
+    }
+
+    onAttachmentDelete() {
+        this.attachmentsChanged.set(true);
+        this.isAttachmentsDeleted.set(true);
     }
 }
