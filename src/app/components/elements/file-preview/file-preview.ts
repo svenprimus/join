@@ -48,4 +48,8 @@ export class FilePreview {
         link.click();
         URL.revokeObjectURL(url);
     }
+
+    openViewer() {
+        // TODO
+    }
 }

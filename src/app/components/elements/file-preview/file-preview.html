@@ -1,14 +1,21 @@
-<figure>
+<figure role="button" (click)="openViewer()" aria-label="open image">
     <img [src]="image().previewUrl" [alt]="image().name" />
-    <figcaption>{{ image().name }}</figcaption>
+    <figcaption>
+        <span class="filename">{{ image().name }}</span>
+    </figcaption>
     @if (downloadable()) {
-        <button (click)="$event.stopPropagation(); downloadFile()">
-            <img src="./assets/icons/download.svg" alt="" />
-        </button>
+        <div class="button-wrapper">
+            <button (click)="$event.stopPropagation(); downloadFile()" [attr.aria-label]="'Download ' + image().name">
+                <img src="./assets/icons/download.svg" alt="" />
+            </button>
+        </div>
     }
     @if (deletable() && !downloadable()) {
-        <button (click)="$event.stopPropagation(); deleteFile()">
-            <img src="./assets/icons/delete-white.svg" alt="" />
-        </button>
+        <div class="button-wrapper">
+            <button (click)="$event.stopPropagation(); deleteFile()" [attr.aria-label]="'Delete ' + image().name">
+                <img src="./assets/icons/delete-white.svg" alt="" />
+            </button>
+        </div>
     }
 </figure>
+<span class="on-hover" aria-hidden="true">{{ image().name }}</span>

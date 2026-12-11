@@ -1,4 +1,5 @@
 @use '../../../../../public/styles/abstract/variables.scss' as *;
+@use '../../../../../public/styles/abstract/keyframes.scss' as *;
 
 figure {
     position: relative;
@@ -9,7 +10,7 @@ figure {
     overflow: hidden;
     cursor: pointer;
 
-    &:hover button {
+    &:hover .button-wrapper {
         opacity: 1;
     }
 }
@@ -23,16 +24,55 @@ img {
 }
 
 figcaption {
-    text-align: center;
+    position: relative;
     color: $color-icon2;
-    text-overflow: ellipsis;
-    overflow: hidden;
     width: 112px;
     white-space: nowrap;
-    padding-inline: 5px;
+    padding-left: 10px;
+    padding-right: 5px;
+
+    .filename {
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
 }
 
-button {
+.on-hover {
+    display: none;
+    opacity: 0;
+    position: absolute;
+    left: 0;
+    top: 57px;
+    transform: translateY(-100%);
+    padding-block: 2px;
+    padding-left: 9px;
+    padding-right: 5px;
+    margin-left: 1px;
+
+    z-index: 1;
+    background-color: rgba(246, 247, 248, 0.6);
+
+    color: $color-icon2;
+    border-radius: 6px;
+    white-space: nowrap;
+    width: fit-content;
+}
+
+:host {
+    position: relative;
+    height: fit-content;
+}
+
+:host:has(figcaption:hover) .on-hover {
+    display: block;
+    animation: fade-in 150ms 300ms ease-in forwards;
+}
+
+.button-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
     position: absolute;
     top: 0;
     left: 0;
@@ -51,14 +91,14 @@ button {
 }
 
 @media screen and (hover: hover) {
-    button:hover img {
+    .button-wrapper img:hover {
         background-color: $color-high-2;
         border-radius: 50%;
     }
 }
 
 @media screen and not (hover: hover) {
-    button {
+    .button-wrapper {
         opacity: 1;
         background-color: transparent;
         width: fit-content;
