@@ -31,8 +31,7 @@ export class TasksService {
             const newTask = new Task(payload.new);
             this.tasklist.update((list) => [...list, newTask]);
             this.taskSortService.addTask(newTask.id, newTask.status);
-            this.toastService.showIcon.set(true);
-            this.toastService.showToast('Task added to board', ToastType.insertTask);
+            // Toast is shown in insert method after uploading attachments
         })
         .subscribe();
 
@@ -53,7 +52,7 @@ export class TasksService {
         .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'tasks' }, (payload) => {
             this.tasklist.update((list) => list.filter((task) => task.id !== payload.old['id']));
             this.taskSortService.deleteTask(payload.old['id']);
-            this.toastService.showToast('Task removed from board', ToastType.deleteTask);
+            // Toast is shown in delete method after deleting attachments
         })
         .subscribe();
 
@@ -77,6 +76,8 @@ export class TasksService {
         const { data, error } = await this.supabase.from('tasks').insert([taskData]).select();
         if (data && !error) {
             await this.storage.uploadFiles(data.at(0).id, attachements);
+            this.toastService.showIcon.set(true);
+            this.toastService.showToast('Task added to board', ToastType.insertTask);
         }
     }
 
@@ -111,9 +112,10 @@ export class TasksService {
      */
     async deleteApiTask(id: number) {
         this.toastService.setTypeMatch(ToastType.deleteTask);
-        const { error } = await this.supabase.from('tasks').delete().eq('id', id);
+        const { error } = await this.storage.deleteAttachments(id);
         if (!error) {
-            await this.storage.deleteAttachments(id);
+            await this.supabase.from('tasks').delete().eq('id', id);
+            this.toastService.showToast('Task removed from board', ToastType.deleteTask);
         }
     }
 

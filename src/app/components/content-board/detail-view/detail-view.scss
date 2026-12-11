@@ -265,6 +265,19 @@ dialog {
     }
 }
 
+.spinn-wrapper-delete {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: auto;
+    width: 54px;
+
+    app-spinner {
+        width: 24px;
+        height: 24px;
+    }
+}
+
 @media screen and (max-width: $media-sm) {
     .dialog_wrapper {
         width: 100%;

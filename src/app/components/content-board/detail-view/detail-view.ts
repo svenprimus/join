@@ -29,7 +29,7 @@ export class DetailView {
     readonly task = computed(() => this.dialogService.selectedTask());
     toastService = inject(Toast);
     storageService = inject(StorageService);
-    disable = signal<boolean>(false);
+    isDeleting = signal<boolean>(false);
 
     /**
      * Returns all users assigned to the currently selected task.
@@ -108,11 +108,11 @@ export class DetailView {
      * @param id - ID of the task to be deleted.
      */
     async deleteApiTask(id: number) {
-        this.disable.set(true);
+        this.isDeleting.set(true);
         this.toastService.setTypeMatch(ToastType.deleteTask);
         await this.taskService.deleteApiTask(id);
         this.dialogService.close();
-        this.disable.set(false);
+        this.isDeleting.set(false);
     }
 
     /**

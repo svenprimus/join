@@ -107,14 +107,20 @@
                     </div>
                 </div>
                 <div class="buttons">
-                    <button class="delete btn-bot" (click)="deleteApiTask(currentTask.id)">
+                    <button class="delete btn-bot" (click)="deleteApiTask(currentTask.id)" [disabled]="isDeleting()">
                         <img src="./assets/icons/delete.svg" aria-hidden="true" />
                         <p>Delete</p>
                     </button>
                     <hr />
-                    <button class="edit btn-bot" (click)="dialogService.switchToEditTask()" [disabled]="disable()">
-                        <img src="./assets/icons/edit.svg" aria-hidden="true" />
-                        <p>Edit</p>
+                    <button class="edit btn-bot" (click)="dialogService.switchToEditTask()" [disabled]="isDeleting()">
+                        @if (!isDeleting()) {
+                            <img src="./assets/icons/edit.svg" aria-hidden="true" />
+                            <p>Edit</p>
+                        } @else {
+                            <div class="spinn-wrapper-delete">
+                                <app-spinner></app-spinner>
+                            </div>
+                        }
                     </button>
                 </div>
             </div>

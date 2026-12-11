@@ -42,31 +42,35 @@ export class StorageService {
      * Delete ALL attachments of given task
      * @param taskId uuid of task
      */
-    async deleteAttachments(taskId: number): Promise<void> {
-        await Promise.all([this.deleteFolder(`blob/${taskId}`), this.deleteFolder(`thmb/${taskId}`)]);
+    async deleteAttachments(taskId: number): Promise<{ error: Error | null }> {
+        const results = await Promise.all([this.deleteFolder(`blob/${taskId}`), this.deleteFolder(`thmb/${taskId}`)]);
+        return results.find(({ error }) => error !== null) ?? { error: null };
     }
 
     /**
      * Recursivly check folders and subfolders under given path to delete all files within
      * @param folderPath folder to delete
      */
-    async deleteFolder(folderPath: string): Promise<void> {
+    async deleteFolder(folderPath: string): Promise<{ error: Error | null }> {
         const { data, error } = await this.supabase.storage.from('task-attachments').list(folderPath);
-        if (!data || data.length === 0) return;
+        if (error) return { error };
+        if (!data || data.length === 0) return { error: null };
 
         const files: string[] = [];
         for (const item of data) {
             const path = `${folderPath}/${item.name}`;
             if (item.id === null) {
-                await this.deleteFolder(path);
+                const result = await this.deleteFolder(path);
+                if (result.error) return result;
             } else {
                 files.push(path);
             }
         }
 
         if (files.length > 0) {
-            await this.delete(files);
+            return this.delete(files);
         }
+        return { error: null };
     }
 
     /**
@@ -91,8 +95,9 @@ export class StorageService {
      * Calls supabase delete API
      * @param paths paths to delete
      */
-    async delete(paths: string[]): Promise<void> {
-        const { data, error } = await this.supabase.storage.from('task-attachments').remove(paths);
+    async delete(paths: string[]): Promise<{ error: Error | null }> {
+        const { error } = await this.supabase.storage.from('task-attachments').remove(paths);
+        return { error };
     }
 
     async download(path: string): Promise<Blob | null> {
