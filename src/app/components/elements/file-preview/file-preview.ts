@@ -2,6 +2,7 @@ import { Component, inject, input, output } from '@angular/core';
 import { IImageAttachment } from '../../../interfaces/iattachement';
 import { StorageService } from '../../../services/storage-service';
 import { ContactDialog } from '../../../services/contact-dialog';
+import { ViewerService } from '../../../services/viewer-service';
 
 @Component({
     imports: [],
@@ -18,6 +19,7 @@ export class FilePreview {
 
     storageService = inject(StorageService);
     dialogService = inject(ContactDialog);
+    viewerService = inject(ViewerService);
 
     deleteFile() {
         this.clickedDelete.emit(this.image().id);

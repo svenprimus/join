@@ -1,0 +1,61 @@
+@if (viewerService.render()) {
+    <dialog
+        #viewer
+        closedby="any"
+        (close)="viewerService.onDialogClose()"
+        (pointerdown)="viewerService.onDialogClose()"
+    >
+        <div
+            class="animation-wrapper"
+            (click)="$event.stopPropagation()"
+            (pointerdown)="$event.stopPropagation()"
+            [class.move-in-up-visible]="viewerService.isOpen()"
+            [class.move-out-down-visible]="!viewerService.isOpen()"
+        >
+            <header>
+                <span class="menu-group ellipsis">
+                    <p>
+                        ein erh seröslaerkewh rsdfse erh seröslaerkewh rsdfse erh seröslaerkewh rsdfse erh seröslaerkewh
+                        rsdfseerh seröslaerkewh rsdfse erh seröslaerkewh rsdfse sehr erh seröslaerkewh rsdfsef.opng /
+                        xxxx kB
+                    </p>
+                </span>
+                <span class="menu-group center">
+                    <button>
+                        <img src="./assets/icons/zoom-out.svg" alt="" aria-hidden="true" />
+                    </button>
+                    <button>
+                        <img src="./assets/icons/zoom-in.svg" alt="" aria-hidden="true" />
+                    </button>
+                </span>
+                <span class="menu-group">
+                    <button class="bright-hover">
+                        <img src="./assets/icons/download.svg" alt="" aria-hidden="true" />
+                    </button>
+                    <button>
+                        <img src="./assets/icons/close-white.svg" alt="" aria-hidden="true" />
+                    </button>
+                </span>
+            </header>
+            <figure>
+                <img src="./assets/icons/DEBUGGING.png" />
+            </figure>
+            <nav>
+                <button class="nav-arrow" role="navigation">
+                    <img src="./assets/icons/arrow-left.svg" alt="" aria-hidden="true" />
+                </button>
+                <span class="menu-group center mobile">
+                    <button>
+                        <img src="./assets/icons/zoom-out.svg" alt="" aria-hidden="true" />
+                    </button>
+                    <button>
+                        <img src="./assets/icons/zoom-in.svg" alt="" aria-hidden="true" />
+                    </button>
+                </span>
+                <button class="nav-arrow nav-arrow--right" role="navigation">
+                    <img src="./assets/icons/arrow-left.svg" alt="" aria-hidden="true" />
+                </button>
+            </nav>
+        </div>
+    </dialog>
+}

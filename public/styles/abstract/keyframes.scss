@@ -40,6 +40,26 @@
     }
 }
 
+@keyframes moveInUpVisible {
+    0% {
+        transform: translateY(100svw);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes moveOutDownVisible {
+    0% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    100% {
+        transform: translateY(100svw);
+    }
+}
+
 @keyframes grow-animation {
     0% {
         height: 0;

@@ -2,7 +2,6 @@ import { Component, computed, effect, ElementRef, inject, signal, viewChild } fr
 import { ContactDialog } from '../../../services/contact-dialog';
 import { Tasklabel } from '../../elements/task-label/task-label';
 import { ITask } from '../../../interfaces/itask';
-import { Status } from '../../../interfaces/enums';
 import { IcContact } from '../../elements/ic-contact/ic-contact';
 import { ContactService } from '../../../services/contact-service';
 import { TasksService } from '../../../services/tasks-service';

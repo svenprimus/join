@@ -26,6 +26,14 @@
     animation: moveOutRightVisible 300ms ease-out forwards;
 }
 
+.move-in-up-visible {
+    animation: moveInUpVisible 300ms ease-out forwards;
+}
+
+.move-out-down-visible {
+    animation: moveOutDownVisible 300ms ease-out forwards;
+}
+
 .cb {
     color: #2a3647;
 }
