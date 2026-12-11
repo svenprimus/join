@@ -37,7 +37,7 @@
 }
 
 .attachment-marker {
-    height: calc(clamp-px(14, 16, 1400, $media-m-raw) * 5 / 5);
+    height: clamp-px(14, 16, 1400, $media-m-raw);
     width: auto;
 }
 

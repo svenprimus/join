@@ -1,4 +1,4 @@
-<figure role="button" (click)="openViewer()" aria-label="open image">
+<figure tabindex="0" role="button" (click)="openViewer()" aria-label="open image">
     <img [src]="image().previewUrl" [alt]="image().name" />
     <figcaption>
         <span class="filename">{{ image().name }}</span>

@@ -10,8 +10,15 @@ figure {
     overflow: hidden;
     cursor: pointer;
 
+    .button-wrapper:has(button:focus-visible),
+    &:focus-visible .button-wrapper,
     &:hover .button-wrapper {
         opacity: 1;
+    }
+
+    &:focus-visible {
+        outline: none;
+        border: 1px solid $color-high-2;
     }
 }
 
@@ -91,7 +98,9 @@ figcaption {
 }
 
 @media screen and (hover: hover) {
-    .button-wrapper img:hover {
+    .button-wrapper button:focus,
+    .button-wrapper button:hover {
+        outline: none;
         background-color: $color-high-2;
         border-radius: 50%;
     }
