@@ -1,17 +1,18 @@
-@if (viewerService.render()) {
-    <dialog
-        #viewer
-        closedby="any"
-        (close)="viewerService.onDialogClose()"
-        (pointerdown)="viewerService.onDialogClose()"
+<dialog
+    #viewer
+    closedby="any"
+    (close)="viewerService.onDialogClose()"
+    (pointerdown)="viewerService.onDialogClose()"
+    [class.d-none]="!viewerService.render()"
+>
+    <div
+        class="animation-wrapper"
+        (click)="$event.stopPropagation()"
+        (pointerdown)="$event.stopPropagation()"
+        [class.move-in-up-visible]="viewerService.isOpen()"
+        [class.move-out-down-visible]="!viewerService.isOpen()"
     >
-        <div
-            class="animation-wrapper"
-            (click)="$event.stopPropagation()"
-            (pointerdown)="$event.stopPropagation()"
-            [class.move-in-up-visible]="viewerService.isOpen()"
-            [class.move-out-down-visible]="!viewerService.isOpen()"
-        >
+        @if (viewerService.render()) {
             <header>
                 <span class="menu-group ellipsis">
                     <p>
@@ -32,7 +33,7 @@
                     <button class="bright-hover">
                         <img src="./assets/icons/download.svg" alt="" aria-hidden="true" />
                     </button>
-                    <button>
+                    <button (click)="viewerService.onDialogClose()" aria-label="close dialog">
                         <img src="./assets/icons/close-white.svg" alt="" aria-hidden="true" />
                     </button>
                 </span>
@@ -56,6 +57,6 @@
                     <img src="./assets/icons/arrow-left.svg" alt="" aria-hidden="true" />
                 </button>
             </nav>
-        </div>
-    </dialog>
-}
+        }
+    </div>
+</dialog>

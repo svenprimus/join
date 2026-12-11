@@ -20,9 +20,6 @@ export class ViewerService {
 
             setTimeout(() => {
                 this.render.set(false);
-                // this.mode.set(null);
-                // this.selectedUser.set(null);
-                // this.selectedTask.set(null);
             }, 300);
         }
     }

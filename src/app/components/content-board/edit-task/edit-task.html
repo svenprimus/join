@@ -11,156 +11,157 @@
         (pointerdown)="dialogService.stopPropagation($event)"
         [class.move-out-visible]="!dialogService.isOpen()"
     >
-        <div class="dialog-wrapper">
-            <form [formGroup]="addTaskForm">
-                <div class="dialog-header">
-                    <button class="close" (click)="dialogService.close()">
-                        <img src="./assets/icons/close.svg" aria-hidden="true" />
-                    </button>
-                </div>
+        @if (dialogService.mode() === 'edit-task') {
+            <div class="dialog-wrapper">
+                <form [formGroup]="addTaskForm">
+                    <div class="dialog-header">
+                        <button class="close" (click)="dialogService.close()">
+                            <img src="./assets/icons/close.svg" aria-hidden="true" />
+                        </button>
+                    </div>
+                    <div class="dialog-content">
+                        <div class="input-container input-title">
+                            <p>Title</p>
+                            <input
+                                name="editTaskTitle"
+                                type="text"
+                                placeholder="Enter a title"
+                                formControlName="title"
+                                (keydown.enter)="$event.preventDefault()"
+                            />
+                            <div class="check-wrapper">
+                                @if (
+                                    addTaskForm.controls.title.hasError('required') &&
+                                    (addTaskForm.controls.title.touched || addTaskForm.controls.title.dirty)
+                                ) {
+                                    <p class="form-check">Please enter a title.</p>
+                                }
+                            </div>
+                        </div>
 
-                <div class="dialog-content">
-                    <div class="input-container input-title">
-                        <p>Title</p>
-                        <input
-                            name="editTaskTitle"
-                            type="text"
-                            placeholder="Enter a title"
-                            formControlName="title"
-                            (keydown.enter)="$event.preventDefault()"
-                        />
-                        <div class="check-wrapper">
-                            @if (
-                                addTaskForm.controls.title.hasError('required') &&
-                                (addTaskForm.controls.title.touched || addTaskForm.controls.title.dirty)
-                            ) {
-                                <p class="form-check">Please enter a title.</p>
+                        <div class="input-container">
+                            <p>Description</p>
+                            <textarea
+                                name="descriptionText"
+                                type="text"
+                                placeholder="Enter a description"
+                                formControlName="description"
+                            ></textarea>
+                        </div>
+
+                        <div class="input-container input-date m20">
+                            <p>Date</p>
+                            <input
+                                name="editTaskDate"
+                                type="date"
+                                placeholder="Enter a date"
+                                formControlName="date"
+                                class="date-input"
+                                (keydown.enter)="$event.preventDefault()"
+                            />
+                            <div class="check-wrapper">
+                                @if (
+                                    addTaskForm.controls.date.hasError('required') &&
+                                    (addTaskForm.controls.date.touched || addTaskForm.controls.date.dirty)
+                                ) {
+                                    <p class="form-check">Please enter a date.</p>
+                                }
+                                @if (addTaskForm.controls.date.hasError('date in past')) {
+                                    <p class="form-check">Date cannot be in the past.</p>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="input-container priority">
+                            <p>Priority</p>
+                            @if (dialogService.isOpen() && dialogService.mode() === 'edit-task') {
+                                @if (dialogService.selectedTask(); as task) {
+                                    <app-button-priority
+                                        [useInEditTask]="true"
+                                        [existingPriority]="task.priority"
+                                        (priorityOutput)="importPriority($event)"
+                                    />
+                                }
                             }
                         </div>
-                    </div>
 
-                    <div class="input-container">
-                        <p>Description</p>
-                        <textarea
-                            name="descriptionText"
-                            type="text"
-                            placeholder="Enter a description"
-                            formControlName="description"
-                        ></textarea>
-                    </div>
-
-                    <div class="input-container input-date m20">
-                        <p>Date</p>
-                        <input
-                            name="editTaskDate"
-                            type="date"
-                            placeholder="Enter a date"
-                            formControlName="date"
-                            class="date-input"
-                            (keydown.enter)="$event.preventDefault()"
-                        />
-                        <div class="check-wrapper">
-                            @if (
-                                addTaskForm.controls.date.hasError('required') &&
-                                (addTaskForm.controls.date.touched || addTaskForm.controls.date.dirty)
-                            ) {
-                                <p class="form-check">Please enter a date.</p>
-                            }
-                            @if (addTaskForm.controls.date.hasError('date in past')) {
-                                <p class="form-check">Date cannot be in the past.</p>
-                            }
-                        </div>
-                    </div>
-
-                    <div class="input-container priority">
-                        <p>Priority</p>
-                        @if (dialogService.isOpen() && dialogService.mode() === 'edit-task') {
-                            @if (dialogService.selectedTask(); as task) {
-                                <app-button-priority
-                                    [useInEditTask]="true"
-                                    [existingPriority]="task.priority"
-                                    (priorityOutput)="importPriority($event)"
+                        <div class="input-container assigned-user m20">
+                            <p>Assigned to</p>
+                            @if (dialogService.isOpen() && dialogService.mode() === 'edit-task') {
+                                <app-combobox-assign-user
+                                    [initialSelectedUsers]="selectedUserIds()"
+                                    (selectedUser)="assignedUsers($event)"
                                 />
                             }
-                        }
-                    </div>
-
-                    <div class="input-container assigned-user m20">
-                        <p>Assigned to</p>
-                        @if (dialogService.isOpen() && dialogService.mode() === 'edit-task') {
-                            <app-combobox-assign-user
-                                [initialSelectedUsers]="selectedUserIds()"
-                                (selectedUser)="assignedUsers($event)"
-                            />
-                        }
-                    </div>
-                    <div class="userIconContainer">
-                        @for (user of comboboxUsers().slice(0, 3); track $index) {
-                            <app-ic-contact class="user-ic" [name]="user.name"></app-ic-contact>
-                        }
-                        @if (comboboxUsers().length > 3) {
-                            <app-ic-contact class="user-ic" [name]="trimmedUserIc()"></app-ic-contact>
-                        }
-                    </div>
-
-                    <div class="input-container m20">
-                        <p>Category</p>
-                        <app-combobox-category
-                            [initialCategory]="IncomingCategory()"
-                            (categoryOutput)="importCategory($event)"
-                            (touched)="isCategoryTouched.set(true)"
-                            [class.error-input]="IncomingCategory() == '' && isCategoryTouched() && !isPopupOpen()"
-                        >
-                        </app-combobox-category>
-                        <div class="check-wrapper">
-                            @if (IncomingCategory() == '' && isCategoryTouched() && !isPopupOpen()) {
-                                <p class="form-check">Please select a category.</p>
+                        </div>
+                        <div class="userIconContainer">
+                            @for (user of comboboxUsers().slice(0, 3); track $index) {
+                                <app-ic-contact class="user-ic" [name]="user.name"></app-ic-contact>
+                            }
+                            @if (comboboxUsers().length > 3) {
+                                <app-ic-contact class="user-ic" [name]="trimmedUserIc()"></app-ic-contact>
                             }
                         </div>
-                    </div>
-                    <div class="input-container m20">
-                        <p>Attachments</p>
-                        <div class="attachment-container">
-                            <p class="hint">Allowed files: JPEG, PNG and WebP</p>
-                            <button class="btn-delete" (click)="deleteAllFiles()">
-                                <img src="./assets/icons/delete.svg" alt="" aria-hidden="true" />
-                                <span class="hint cb">Delete all</span>
-                            </button>
-                        </div>
-                        <app-filepicker [(images)]="attachments" [useIdBaseFromExisting]="true"></app-filepicker>
-                        @if (attachments().length > 0) {
-                            <app-filepreview
-                                [(images)]="attachments"
-                                [deletable]="true"
-                                (clickedDelete)="onAttachmentDelete()"
-                            ></app-filepreview>
-                        } @else if (IncomingAttachments() && !isAttachmentsDeleted()) {
-                            <div class="spinn-wrapper">
-                                <app-spinner></app-spinner>
-                            </div>
-                        }
-                    </div>
-                    <div class="input-container m20">
-                        <p>Subtasks</p>
-                        <app-subtask
-                            [initialSubtasks]="IncomingSubtasks()"
-                            (subtaskOutput)="importSubtasks($event)"
-                            (keydown.enter)="$event.preventDefault()"
-                        ></app-subtask>
-                    </div>
-                </div>
 
-                <div class="buttons">
-                    <app-button-primary
-                        [typeStr]="'createTask'"
-                        (click)="saveTask()"
-                        [isDisabled]="isApplying()"
-                        [spin]="isApplying()"
-                    >
-                        Ok</app-button-primary
-                    >
-                </div>
-            </form>
-        </div>
+                        <div class="input-container m20">
+                            <p>Category</p>
+                            <app-combobox-category
+                                [initialCategory]="IncomingCategory()"
+                                (categoryOutput)="importCategory($event)"
+                                (touched)="isCategoryTouched.set(true)"
+                                [class.error-input]="IncomingCategory() == '' && isCategoryTouched() && !isPopupOpen()"
+                            >
+                            </app-combobox-category>
+                            <div class="check-wrapper">
+                                @if (IncomingCategory() == '' && isCategoryTouched() && !isPopupOpen()) {
+                                    <p class="form-check">Please select a category.</p>
+                                }
+                            </div>
+                        </div>
+                        <div class="input-container m20">
+                            <p>Attachments</p>
+                            <div class="attachment-container">
+                                <p class="hint">Allowed files: JPEG, PNG and WebP</p>
+                                <button class="btn-delete" (click)="deleteAllFiles()">
+                                    <img src="./assets/icons/delete.svg" alt="" aria-hidden="true" />
+                                    <span class="hint cb">Delete all</span>
+                                </button>
+                            </div>
+                            <app-filepicker [(images)]="attachments" [useIdBaseFromExisting]="true"></app-filepicker>
+                            @if (attachments().length > 0) {
+                                <app-filepreview
+                                    [(images)]="attachments"
+                                    [deletable]="true"
+                                    (clickedDelete)="onAttachmentDelete()"
+                                ></app-filepreview>
+                            } @else if (IncomingAttachments() && !isAttachmentsDeleted()) {
+                                <div class="spinn-wrapper">
+                                    <app-spinner></app-spinner>
+                                </div>
+                            }
+                        </div>
+                        <div class="input-container m20">
+                            <p>Subtasks</p>
+                            <app-subtask
+                                [initialSubtasks]="IncomingSubtasks()"
+                                (subtaskOutput)="importSubtasks($event)"
+                                (keydown.enter)="$event.preventDefault()"
+                            ></app-subtask>
+                        </div>
+                    </div>
+
+                    <div class="buttons">
+                        <app-button-primary
+                            [typeStr]="'createTask'"
+                            (click)="saveTask()"
+                            [isDisabled]="isApplying()"
+                            [spin]="isApplying()"
+                        >
+                            Ok</app-button-primary
+                        >
+                    </div>
+                </form>
+            </div>
+        }
     </div>
 </dialog>

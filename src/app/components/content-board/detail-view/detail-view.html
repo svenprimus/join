@@ -12,118 +12,128 @@
         [class.move-in-visible]="dialogService.isOpen()"
         [class.move-out-visible]="!dialogService.isOpen()"
     >
-        @if (task(); as currentTask) {
-            <div class="dialog_wrapper">
-                <div class="dialog-header">
-                    <div class="category">
-                        <app-task-label [category]="currentTask.category"></app-task-label>
-                        <button class="close" (click)="dialogService.close()">
-                            <img src="./assets/icons/close.svg" aria-hidden="true" />
-                        </button>
-                    </div>
-                </div>
-
-                <div class="dialog-content">
-                    <h2
-                        class="title"
-                        [class.title-medium]="currentTask.title.length > 20"
-                        [class.title-small]="currentTask.title.length > 30"
-                    >
-                        {{ currentTask.title }}
-                    </h2>
-                    <p class="description">{{ currentTask.description }}</p>
-                    <div class="date-prio">
-                        <table>
-                            <tr>
-                                <th class="detail-attribute">Due date:</th>
-                                <td>{{ currentTask.due_date }}</td>
-                            </tr>
-                            <tr>
-                                <th class="detail-attribute">Priority:</th>
-                                <td>
-                                    {{ currentTask.priority | titlecase }}
-                                    @if (currentTask.priority === 'low') {
-                                        <img src="./assets/icons/low.svg" />
-                                    } @else if (currentTask.priority === 'medium') {
-                                        <img src="./assets/icons/medium.svg" />
-                                    } @else if (currentTask.priority === 'urgent') {
-                                        <img src="./assets/icons/urgent.svg" />
-                                    }
-                                </td>
-                            </tr>
-                        </table>
-                    </div>
-                    <div class="assigned-to">
-                        <p class="assigned-title detail-attribute">Assigned To:</p>
-                        <div class="user-list">
-                            @for (user of assignedUsers(); track user.id) {
-                                <div class="user">
-                                    <div class="icon-wrapper">
-                                        <app-ic-contact
-                                            class="user-icon"
-                                            [name]="user.name"
-                                            [enableShadow]="false"
-                                            [isDummy]="false"
-                                        >
-                                        </app-ic-contact>
-                                    </div>
-                                    <p>{{ user.name }}</p>
-                                </div>
-                            } @empty {
-                                <p class="no-assigned">no user assigned</p>
-                            }
+        @if (dialogService.mode() === 'task') {
+            @if (task(); as currentTask) {
+                <div class="dialog_wrapper">
+                    <div class="dialog-header">
+                        <div class="category">
+                            <app-task-label [category]="currentTask.category"></app-task-label>
+                            <button class="close" (click)="dialogService.close()">
+                                <img src="./assets/icons/close.svg" aria-hidden="true" />
+                            </button>
                         </div>
                     </div>
-                    @if (currentTask.attachments.length > 0) {
-                        <div class="attachments">
-                            <p class="attachment-title detail-attribute">Attachments</p>
-                            @if (attachements().length > 0) {
-                                <app-filepreview [(images)]="attachements" [downloadable]="true"></app-filepreview>
+
+                    <div class="dialog-content">
+                        <h2
+                            class="title"
+                            [class.title-medium]="currentTask.title.length > 20"
+                            [class.title-small]="currentTask.title.length > 30"
+                        >
+                            {{ currentTask.title }}
+                        </h2>
+                        <p class="description">{{ currentTask.description }}</p>
+                        <div class="date-prio">
+                            <table>
+                                <tr>
+                                    <th class="detail-attribute">Due date:</th>
+                                    <td>{{ currentTask.due_date }}</td>
+                                </tr>
+                                <tr>
+                                    <th class="detail-attribute">Priority:</th>
+                                    <td>
+                                        {{ currentTask.priority | titlecase }}
+                                        @if (currentTask.priority === 'low') {
+                                            <img src="./assets/icons/low.svg" />
+                                        } @else if (currentTask.priority === 'medium') {
+                                            <img src="./assets/icons/medium.svg" />
+                                        } @else if (currentTask.priority === 'urgent') {
+                                            <img src="./assets/icons/urgent.svg" />
+                                        }
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="assigned-to">
+                            <p class="assigned-title detail-attribute">Assigned To:</p>
+                            <div class="user-list">
+                                @for (user of assignedUsers(); track user.id) {
+                                    <div class="user">
+                                        <div class="icon-wrapper">
+                                            <app-ic-contact
+                                                class="user-icon"
+                                                [name]="user.name"
+                                                [enableShadow]="false"
+                                                [isDummy]="false"
+                                            >
+                                            </app-ic-contact>
+                                        </div>
+                                        <p>{{ user.name }}</p>
+                                    </div>
+                                } @empty {
+                                    <p class="no-assigned">no user assigned</p>
+                                }
+                            </div>
+                        </div>
+                        @if (currentTask.attachments.length > 0) {
+                            <div class="attachments">
+                                <p class="attachment-title detail-attribute">Attachments</p>
+                                @if (attachements().length > 0) {
+                                    <app-filepreview [(images)]="attachements" [downloadable]="true"></app-filepreview>
+                                } @else {
+                                    <div class="spinn-wrapper">
+                                        <app-spinner></app-spinner>
+                                    </div>
+                                }
+                            </div>
+                        }
+                        <div class="subtasks m20">
+                            <p class="sub-title detail-attribute">Subtasks</p>
+                            <div class="sub-body">
+                                @for (subtask of currentTask.subtasks; track $index) {
+                                    <label class="subtask-row">
+                                        <input
+                                            name="subtaskCheckbox"
+                                            type="checkbox"
+                                            [checked]="subtask.completed"
+                                            [class.checked]="subtask.completed"
+                                            (change)="toggleSubtask(currentTask, $index, $event)"
+                                        />
+                                        <p>{{ subtask.title }}</p>
+                                    </label>
+                                } @empty {
+                                    <p class="no-assigned">no subtasks</p>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                    <div class="buttons">
+                        <button
+                            class="delete btn-bot"
+                            (click)="deleteApiTask(currentTask.id)"
+                            [disabled]="isDeleting()"
+                        >
+                            <img src="./assets/icons/delete.svg" aria-hidden="true" />
+                            <p>Delete</p>
+                        </button>
+                        <hr />
+                        <button
+                            class="edit btn-bot"
+                            (click)="dialogService.switchToEditTask()"
+                            [disabled]="isDeleting()"
+                        >
+                            @if (!isDeleting()) {
+                                <img src="./assets/icons/edit.svg" aria-hidden="true" />
+                                <p>Edit</p>
                             } @else {
-                                <div class="spinn-wrapper">
+                                <div class="spinn-wrapper-delete">
                                     <app-spinner></app-spinner>
                                 </div>
                             }
-                        </div>
-                    }
-                    <div class="subtasks m20">
-                        <p class="sub-title detail-attribute">Subtasks</p>
-                        <div class="sub-body">
-                            @for (subtask of currentTask.subtasks; track $index) {
-                                <label class="subtask-row">
-                                    <input
-                                        name="subtaskCheckbox"
-                                        type="checkbox"
-                                        [checked]="subtask.completed"
-                                        [class.checked]="subtask.completed"
-                                        (change)="toggleSubtask(currentTask, $index, $event)"
-                                    />
-                                    <p>{{ subtask.title }}</p>
-                                </label>
-                            } @empty {
-                                <p class="no-assigned">no subtasks</p>
-                            }
-                        </div>
+                        </button>
                     </div>
                 </div>
-                <div class="buttons">
-                    <button class="delete btn-bot" (click)="deleteApiTask(currentTask.id)" [disabled]="isDeleting()">
-                        <img src="./assets/icons/delete.svg" aria-hidden="true" />
-                        <p>Delete</p>
-                    </button>
-                    <hr />
-                    <button class="edit btn-bot" (click)="dialogService.switchToEditTask()" [disabled]="isDeleting()">
-                        @if (!isDeleting()) {
-                            <img src="./assets/icons/edit.svg" aria-hidden="true" />
-                            <p>Edit</p>
-                        } @else {
-                            <div class="spinn-wrapper-delete">
-                                <app-spinner></app-spinner>
-                            </div>
-                        }
-                    </button>
-                </div>
-            </div>
+            }
         }
     </div>
 </dialog>

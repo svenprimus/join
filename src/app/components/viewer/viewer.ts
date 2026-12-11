@@ -20,7 +20,7 @@ export class Viewer {
             this.openClose();
         });
     }
-    
+
     /**
      * Opens or closes the viewer dialog
      */
