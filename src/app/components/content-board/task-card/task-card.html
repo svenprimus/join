@@ -1,9 +1,6 @@
 <section #taskCard class="task-card" (click)="onTaskClick()">
     <div class="label-wrapper">
-        <app-task-label
-            [category]="task().category"
-            [useClamp]="true"
-        ></app-task-label>
+        <app-task-label [category]="task().category" [useClamp]="true"></app-task-label>
         <button
             type="button"
             cdkOverlayOrigin
@@ -59,6 +56,11 @@
     <div class="task-body">
         <p class="task-title">{{ task().title }}</p>
         <p class="task-description">
+            @if (task().attachments.length > 0) {
+                <span
+                    ><img class="attachment-marker" src="./assets/icons/attachment.svg" alt="attachment marker"
+                /></span>
+            }
             {{ task().description }}
         </p>
     </div>

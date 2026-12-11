@@ -36,6 +36,11 @@
     align-items: center;
 }
 
+.attachment-marker {
+    height: calc(clamp-px(14, 16, 1400, $media-m-raw) * 5 / 5);
+    width: auto;
+}
+
 .task-body {
     width: 100%;
     margin-bottom: 24px;
@@ -176,7 +181,7 @@
         width: 100%;
         height: fit-content;
     }
-    
+
     .status-menu-item {
         display: flex;
         align-items: center;
