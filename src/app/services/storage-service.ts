@@ -1,4 +1,4 @@
-import { inject, Service } from '@angular/core';
+import { inject, Service, signal } from '@angular/core';
 import { SupabaseService } from './supabase';
 import { IImageAttachment, IImageMetadata } from '../interfaces/iattachement';
 import { CompressService } from './compress-service';
@@ -9,6 +9,7 @@ export class StorageService {
     supabase = inject(SupabaseService).supabase;
     errorService = inject(ErrorService);
     compressService = inject(CompressService);
+    thumbnails = signal<IImageAttachment[]>([]);
 
     async uploadFiles(taskId: number, files: IImageAttachment[]): Promise<void> {
         try {
@@ -120,7 +121,14 @@ export class StorageService {
                 };
             })
         );
+        this.thumbnails.set(thumbnails.filter((thumbnail): thumbnail is IImageAttachment => thumbnail !== null));
+        return this.thumbnails();
+    }
 
-        return thumbnails.filter((thumbnail): thumbnail is IImageAttachment => thumbnail !== null);
+    clear() {
+        this.thumbnails().forEach((image) => {
+            URL.revokeObjectURL(image.previewUrl);
+        });
+        this.thumbnails.set([]);
     }
 }

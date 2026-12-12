@@ -43,8 +43,6 @@ export class DetailView {
         return task.user_ids.map((id) => users.find((user) => user.id === id)).filter((user) => user !== undefined);
     });
 
-    attachements = signal<IImageAttachment[]>([]);
-
     /**
      * Creates an effect that reacts to changes in the dialog state
      * and updates the visibility of the task detail dialog.
@@ -77,17 +75,18 @@ export class DetailView {
         }
     }
 
+    /**
+     * Clear current thumbnails and load fresh set from storage
+     */
     loadThumbnails() {
         const task = this.task();
 
-        this.attachements.set([]);
+        this.storageService.thumbnails.set([]);
         if (!task) {
             return;
         }
 
-        this.storageService.loadThumbnails(task.id, task.attachments).then((attachments) => {
-            this.attachements.set(attachments);
-        });
+        this.storageService.loadThumbnails(task.id, task.attachments);
     }
 
     /**

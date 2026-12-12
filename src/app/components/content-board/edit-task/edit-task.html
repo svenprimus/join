@@ -127,10 +127,10 @@
                                     <span class="hint cb">Delete all</span>
                                 </button>
                             </div>
-                            <app-filepicker [(images)]="attachments" [useIdBaseFromExisting]="true"></app-filepicker>
-                            @if (attachments().length > 0) {
+                            <app-filepicker [(images)]="this.storageService.thumbnails" [useIdBaseFromExisting]="true"></app-filepicker>
+                            @if (this.storageService.thumbnails().length > 0) {
                                 <app-filepreview
-                                    [(images)]="attachments"
+                                    [(images)]="this.storageService.thumbnails"
                                     [deletable]="true"
                                     (clickedDelete)="onAttachmentDelete()"
                                 ></app-filepreview>

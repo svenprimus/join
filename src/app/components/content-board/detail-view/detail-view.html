@@ -78,8 +78,11 @@
                         @if (currentTask.attachments.length > 0) {
                             <div class="attachments">
                                 <p class="attachment-title detail-attribute">Attachments</p>
-                                @if (attachements().length > 0) {
-                                    <app-filepreview [(images)]="attachements" [downloadable]="true"></app-filepreview>
+                                @if (this.storageService.thumbnails().length > 0) {
+                                    <app-filepreview
+                                        [(images)]="this.storageService.thumbnails"
+                                        [downloadable]="true"
+                                    ></app-filepreview>
                                 } @else {
                                     <div class="spinn-wrapper">
                                         <app-spinner></app-spinner>

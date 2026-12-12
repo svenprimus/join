@@ -55,7 +55,6 @@ export class EditTask {
     isCategoryTouched = signal<boolean>(false);
     isApplying = signal<boolean>(false);
     isAttachmentsDeleted = signal<boolean>(false);
-    attachments = signal<IImageAttachment[]>([]);
     attachmentsChanged = signal<boolean>(false);
     readonly categoryComp = viewChild(ComboboxCategory);
     readonly isPopupOpen = computed(() => this.categoryComp()?.popupExpanded() ?? false);
@@ -87,30 +86,13 @@ export class EditTask {
         });
 
         effect(() => {
-            this.attachments();
+            this.storageService.thumbnails();
             this.attachmentsChanged.set(true);
         });
     }
 
-    loadThumbnails() {
-        this.attachmentsChanged.set(false);
-        const task = this.dialogService.selectedTask();
-
-        this.attachments.set([]);
-        if (!task) {
-            return;
-        }
-
-        this.storageService.loadThumbnails(task.id, task.attachments).then((attachments) => {
-            this.attachments.set(attachments);
-        });
-    }
-
     deleteAllFiles() {
-        this.attachments().forEach((image) => {
-            URL.revokeObjectURL(image.previewUrl);
-        });
-        this.attachments.set([]);
+        this.storageService.clear();
         this.attachmentsChanged.set(true);
         this.isAttachmentsDeleted.set(true);
     }
@@ -127,7 +109,7 @@ export class EditTask {
         }
         const element = dialogRef.nativeElement;
         if (isOpen && !element.open) {
-            this.loadThumbnails();
+            this.attachmentsChanged.set(false);
             this.isAttachmentsDeleted.set(false);
             element.showModal();
         }
@@ -291,12 +273,12 @@ export class EditTask {
         if (this.attachmentsChanged()) {
             // as max attachments size is 1 MB we can afford to delete and upload all again
             await this.storageService.deleteAttachments(currentTask.id);
-            await this.storageService.uploadFiles(currentTask.id, this.attachments());
+            await this.storageService.uploadFiles(currentTask.id, this.storageService.thumbnails());
         }
     }
 
     getMetaData(): IImageMetadata[] {
-        return this.attachments().map(({ blob, previewUrl, ...metadata }) => metadata);
+        return this.storageService.thumbnails().map(({ blob, previewUrl, ...metadata }) => metadata);
     }
 
     onAttachmentDelete() {
