@@ -15,22 +15,18 @@
         @if (viewerService.render()) {
             <header>
                 <span class="menu-group ellipsis">
-                    <p>
-                        ein erh seröslaerkewh rsdfse erh seröslaerkewh rsdfse erh seröslaerkewh rsdfse erh seröslaerkewh
-                        rsdfseerh seröslaerkewh rsdfse erh seröslaerkewh rsdfse sehr erh seröslaerkewh rsdfsef.opng /
-                        xxxx kB
-                    </p>
+                    <p>{{ viewerService.image()?.name ?? viewerService.initImage()?.name }} / {{ getSizeString() }}</p>
                 </span>
                 <span class="menu-group center">
-                    <button>
+                    <button (click)="zoomOut()">
                         <img src="./assets/icons/zoom-out.svg" alt="" aria-hidden="true" />
                     </button>
-                    <button>
+                    <button (click)="zoomIn()">
                         <img src="./assets/icons/zoom-in.svg" alt="" aria-hidden="true" />
                     </button>
                 </span>
                 <span class="menu-group">
-                    <button>
+                    <button (click)="viewerService.downloadFile()">
                         <img src="./assets/icons/download.svg" alt="" aria-hidden="true" />
                     </button>
                     <button (click)="viewerService.onDialogClose()" aria-label="close dialog">
@@ -39,24 +35,56 @@
                 </span>
             </header>
             <figure>
-                <img src="./assets/icons/DEBUGGING.png" />
+                @if (viewerService.image()) {
+                    <img
+                        [src]="viewerService.image()?.previewUrl"
+                        [alt]="viewerService.image()?.name"
+                        [style.transform]="'scale(' + zoom() + ')'"
+                    />
+                } @else if (!viewerService.isTimeout()) {
+                    <app-spinner></app-spinner>
+                } @else {
+                    <p class="timeout">Taking longer than expected...</p>
+                    <app-spinner></app-spinner>
+                }
             </figure>
             <nav>
-                <button class="nav-arrow" role="navigation">
-                    <img src="./assets/icons/arrow-left.svg" alt="" aria-hidden="true" />
-                </button>
+                @if (viewerService.images().length > 1) {
+                    <button
+                        class="nav-arrow"
+                        role="navigation"
+                        (click)="viewerService.previous()"
+                        [disabled]="!viewerService.image()"
+                    >
+                        <img src="./assets/icons/arrow-left.svg" alt="" aria-hidden="true" />
+                    </button>
+                }
                 <span class="menu-group center mobile">
-                    <button>
+                    <button (click)="zoomOut()">
                         <img src="./assets/icons/zoom-out.svg" alt="" aria-hidden="true" />
                     </button>
-                    <button>
+                    <button (click)="zoomIn()">
                         <img src="./assets/icons/zoom-in.svg" alt="" aria-hidden="true" />
                     </button>
                 </span>
-                <button class="nav-arrow nav-arrow--right" role="navigation">
-                    <img src="./assets/icons/arrow-left.svg" alt="" aria-hidden="true" />
-                </button>
+                @if (viewerService.images().length > 1) {
+                    <button
+                        class="nav-arrow nav-arrow--right"
+                        role="navigation"
+                        (click)="viewerService.next()"
+                        [disabled]="!viewerService.image()"
+                    >
+                        <img src="./assets/icons/arrow-left.svg" alt="" aria-hidden="true" />
+                    </button>
+                }
             </nav>
         }
     </div>
 </dialog>
+<div hidden aria-hidden="true">
+    <img src="./assets/icons/zoom-out.svg" alt="" loading="eager" />
+    <img src="./assets/icons/zoom-in.svg" alt="" loading="eager" />
+    <img src="./assets/icons/download.svg" alt="" loading="eager" />
+    <img src="./assets/icons/close-white.svg" alt="" loading="eager" />
+    <img src="./assets/icons/arrow-left.svg" alt="" loading="eager" />
+</div>

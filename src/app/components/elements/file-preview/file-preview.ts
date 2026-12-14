@@ -2,7 +2,6 @@ import { Component, inject, input, output } from '@angular/core';
 import { IImageAttachment } from '../../../interfaces/iattachement';
 import { StorageService } from '../../../services/storage-service';
 import { ContactDialog } from '../../../services/contact-dialog';
-import { ViewerService } from '../../../services/viewer-service';
 
 @Component({
     imports: [],
@@ -16,10 +15,10 @@ export class FilePreview {
     downloadable = input<boolean>(false);
 
     clickedDelete = output<number>();
+    clickedId = output<number>();
 
     storageService = inject(StorageService);
     dialogService = inject(ContactDialog);
-    viewerService = inject(ViewerService);
 
     deleteFile() {
         this.clickedDelete.emit(this.image().id);
@@ -39,19 +38,6 @@ export class FilePreview {
             const blob = await this.storageService.download(`blob/${task.id}/${fullImg.id}/${fullImg.name}`);
             fullImg.blob = blob ?? fullImg.blob;
         }
-        this.invokeLink(fullImg);
-    }
-
-    invokeLink(file: IImageAttachment) {
-        const url = URL.createObjectURL(file.blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = file.name;
-        link.click();
-        URL.revokeObjectURL(url);
-    }
-
-    openViewer() {
-        // TODO
+        this.storageService.invokeLink(fullImg);
     }
 }

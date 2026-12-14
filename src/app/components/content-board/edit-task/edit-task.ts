@@ -56,6 +56,7 @@ export class EditTask {
     isApplying = signal<boolean>(false);
     isAttachmentsDeleted = signal<boolean>(false);
     attachmentsChanged = signal<boolean>(false);
+    taskId = signal<number | undefined>(undefined);
     readonly categoryComp = viewChild(ComboboxCategory);
     readonly isPopupOpen = computed(() => this.categoryComp()?.popupExpanded() ?? false);
 
@@ -82,6 +83,7 @@ export class EditTask {
                 this.assignedUsers(task.user_ids);
                 this.IncomingSubtasks.set(task.subtasks.map((subtask) => ({ ...subtask })));
                 this.IncomingAttachments.set(task.attachments.length > 0);
+                this.taskId.set(task.id);
             }
         });
 

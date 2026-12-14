@@ -6,6 +6,7 @@
                 [deletable]="deletable()"
                 [downloadable]="downloadable()"
                 (clickedDelete)="deleteFile($event)"
+                (clickedId)="openViewer($event)"
             ></app-file-preview>
         }
     </div>

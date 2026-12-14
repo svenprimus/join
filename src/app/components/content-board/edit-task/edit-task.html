@@ -131,6 +131,7 @@
                             @if (this.storageService.thumbnails().length > 0) {
                                 <app-filepreview
                                     [(images)]="this.storageService.thumbnails"
+                                    [taskId]="taskId()"
                                     [deletable]="true"
                                     (clickedDelete)="onAttachmentDelete()"
                                 ></app-filepreview>

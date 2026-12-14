@@ -81,6 +81,7 @@
                                 @if (this.storageService.thumbnails().length > 0) {
                                     <app-filepreview
                                         [(images)]="this.storageService.thumbnails"
+                                        [taskId]="currentTask.id"
                                         [downloadable]="true"
                                     ></app-filepreview>
                                 } @else {

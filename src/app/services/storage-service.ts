@@ -125,10 +125,29 @@ export class StorageService {
         return this.thumbnails();
     }
 
+    async getFromBlob(thumbnail: IImageAttachment, taskId: number): Promise<IImageAttachment | null> {
+        const data = await this.download(`blob/${taskId}/${thumbnail.id}/${thumbnail.name}`);
+        if (!data) return null;
+        return {
+            ...thumbnail,
+            blob: data,
+            previewUrl: URL.createObjectURL(data),
+        };
+    }
+
     clear() {
         this.thumbnails().forEach((image) => {
             URL.revokeObjectURL(image.previewUrl);
         });
         this.thumbnails.set([]);
+    }
+
+    invokeLink(file: IImageAttachment) {
+        const url = URL.createObjectURL(file.blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = file.name;
+        link.click();
+        URL.revokeObjectURL(url);
     }
 }
