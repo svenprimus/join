@@ -16,16 +16,17 @@ dialog {
 }
 
 .animation-wrapper {
-    width: 525px;
+    width: min(525px, 100vw);
     height: auto;
     max-height: 95%;
-    max-width: 1212px;
+    max-width: 1212px, 300px;
     margin: auto;
     border: none;
     background: white;
     border-radius: 30px;
     box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.4);
     @include scrollbar-light(4, 10);
+
 }
 
 .dialog_wrapper {

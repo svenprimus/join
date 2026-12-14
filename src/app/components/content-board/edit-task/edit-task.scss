@@ -16,7 +16,7 @@ dialog {
 }
 
 .animation-wrapper {
-    width: 525px;
+    width: min(525px, 100vw);
     height: auto;
     max-height: 95%;
     max-width: 1212px;

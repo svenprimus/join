@@ -50,10 +50,9 @@
                         </button>
                     </div>
                     <app-filepicker [(images)]="images"></app-filepicker>
-                    <app-filepreview
-                        [images]="images()"
-                        [deletable]="true"
-                    ></app-filepreview>
+                    @if (images().length > 0) {
+                        <app-filepreview [(images)]="images" [deletable]="true"></app-filepreview>
+                    }
                 </div>
             </div>
             <hr class="breakline" />
