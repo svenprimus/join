@@ -6,7 +6,7 @@
         @if (incomingLowPrioTasks().length >= 1) {
             <div class="flex-row">
                 <div [class]="'priority-container size-' + incomingPriorityDiversity() + ' priority-low'">
-                    <img src="./assets/icons/low-white.svg" />
+                    <img src="./assets/icons/low-white.svg" alt="" aria-hidden="true" />
                 </div>
                 <div class="flex-column">
                     <h3 [class.isHovered]="isParentHovered()">{{ incomingLowPrioTasks().length }}</h3>
@@ -17,7 +17,7 @@
         @if (incomingMedPrioTasks().length >= 1) {
             <div class="flex-row">
                 <div [class]="'priority-container size-' + incomingPriorityDiversity() + ' priority-med'">
-                    <img src="./assets/icons/medium-white.svg" />
+                    <img src="./assets/icons/medium-white.svg" alt="" aria-hidden="true" />
                 </div>
                 <div class="flex-column">
                     <h3 [class.isHovered]="isParentHovered()">{{ incomingMedPrioTasks().length }}</h3>
@@ -28,7 +28,7 @@
         @if (incomingHiPrioTasks().length >= 1) {
             <div class="flex-row">
                 <div [class]="'priority-container size-' + incomingPriorityDiversity() + ' priority-hi'">
-                    <img src="./assets/icons/urgent-white.svg" />
+                    <img src="./assets/icons/urgent-white.svg" alt="" aria-hidden="true" />
                 </div>
                 <div class="flex-column">
                     <h3 [class.isHovered]="isParentHovered()">{{ incomingHiPrioTasks().length }}</h3>
@@ -42,7 +42,7 @@
             <div [class]="'flex-column size-' + incomingPriorityDiversity()">
                 <h3 [class.isHovered]="isParentHovered()">{{ incomingLowPrioTasks().length }}</h3>
                 <div [class]="'priority-container size-' + incomingPriorityDiversity() + ' priority-low'">
-                    <img src="./assets/icons/low-white.svg" />
+                    <img src="./assets/icons/low-white.svg" alt="" aria-hidden="true" />
                 </div>
             </div>
         }
@@ -50,7 +50,7 @@
             <div [class]="'flex-column size-' + incomingPriorityDiversity()">
                 <h3 [class.isHovered]="isParentHovered()">{{ incomingMedPrioTasks().length }}</h3>
                 <div [class]="'priority-container size-' + incomingPriorityDiversity() + ' priority-med'">
-                    <img src="./assets/icons/medium-white.svg" />
+                    <img src="./assets/icons/medium-white.svg" alt="" aria-hidden="true" />
                 </div>
             </div>
         }
@@ -58,7 +58,7 @@
             <div [class]="'flex-column size-' + incomingPriorityDiversity()">
                 <h3 [class.isHovered]="isParentHovered()">{{ incomingHiPrioTasks().length }}</h3>
                 <div [class]="'priority-container size-' + incomingPriorityDiversity() + ' priority-hi'">
-                    <img src="./assets/icons/urgent-white.svg" />
+                    <img src="./assets/icons/urgent-white.svg" alt="" aria-hidden="true" />
                 </div>
             </div>
         }
@@ -68,7 +68,7 @@
             <div [class]="'flex-column size-' + incomingPriorityDiversity()">
                 <h3 [class.isHovered]="isParentHovered()">{{ incomingLowPrioTasks().length }}</h3>
                 <div [class]="'priority-container size-' + incomingPriorityDiversity() + ' priority-low'">
-                    <img src="./assets/icons/low-white.svg" />
+                    <img src="./assets/icons/low-white.svg" alt="" aria-hidden="true" />
                 </div>
             </div>
         }
@@ -76,7 +76,7 @@
             <div [class]="'flex-column size-' + incomingPriorityDiversity()">
                 <h3 [class.isHovered]="isParentHovered()">{{ incomingMedPrioTasks().length }}</h3>
                 <div [class]="'priority-container size-' + incomingPriorityDiversity() + ' priority-med'">
-                    <img src="./assets/icons/medium-white.svg" />
+                    <img src="./assets/icons/medium-white.svg" alt="" aria-hidden="true" />
                 </div>
             </div>
         }
@@ -84,7 +84,7 @@
             <div [class]="'flex-column size-' + incomingPriorityDiversity()">
                 <h3 [class.isHovered]="isParentHovered()">{{ incomingHiPrioTasks().length }}</h3>
                 <div [class]="'priority-container size-' + incomingPriorityDiversity() + ' priority-hi'">
-                    <img src="./assets/icons/urgent-white.svg" />
+                    <img src="./assets/icons/urgent-white.svg" alt="" aria-hidden="true" />
                 </div>
             </div>
         }

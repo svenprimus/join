@@ -1,6 +1,7 @@
 <dialog
     #editContact
     closedby="any"
+    aria-labelledby="edit-contact-heading"
     (close)="dialogService.close()"
     (pointerdown)="dialogService.close()"
     [class.d-none]="dialogService.mode() !== 'edit'"
@@ -16,14 +17,14 @@
             <section class="sec-title">
                 <div class="title_wrapper">
                     <img class="logo" src="./assets/icons/logo.svg" alt="Join" />
-                    <h1>Edit contact</h1>
+                    <h1 id="edit-contact-heading">Edit contact</h1>
                     <hr />
                 </div>
             </section>
             <section class="sec-forms">
-                <button class="btn-close" (click)="dialogService.close()">
-                    <img src="./assets/icons/close.svg" aria-hidden="true" />
-                    <img src="./assets/icons/close-white.svg" aria-hidden="true" />
+                <button class="btn-close" aria-label="Close edit contact dialog" (click)="dialogService.close()">
+                    <img src="./assets/icons/close.svg" alt="" aria-hidden="true" />
+                    <img src="./assets/icons/close-white.svg" alt="" aria-hidden="true" />
                 </button>
                 <app-ic-contact
                     class="avatar"
@@ -39,6 +40,7 @@
                                 class="input-name"
                                 type="text"
                                 placeholder="Name"
+                                aria-label="Name"
                                 formControlName="name"
                                 (blur)="updateAvatar()"
                             />
@@ -63,6 +65,7 @@
                                 class="input-email"
                                 type="email"
                                 placeholder="Email"
+                                aria-label="Email"
                                 formControlName="email"
                             />
                             <div class="check-wrapper">
@@ -89,6 +92,7 @@
                                 class="input-number"
                                 type="tel"
                                 placeholder="Phone"
+                                aria-label="Phone"
                                 formControlName="phone"
                             />
                             <div class="check-wrapper">

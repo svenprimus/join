@@ -1,6 +1,7 @@
 <dialog
     #addTaskDialog
     closedby="any"
+    aria-label="Add task"
     (close)="dialogService.close()"
     (pointerdown)="dialogService.close()"
     [class.d-none]="dialogService.mode() !== 'add-task'"
@@ -14,8 +15,8 @@
     >
         @if (dialogService.mode() === 'add-task') {
             <div class="dialog-wrapper">
-                <button class="btn-close" (click)="dialogService.close()">
-                    <img src="./assets/icons/close.svg" aria-hidden="true" />
+                <button class="btn-close" type="button" aria-label="Close add task dialog" (click)="dialogService.close()">
+                    <img src="./assets/icons/close.svg" alt="" aria-hidden="true" />
                 </button>
                 <app-content-add-task
                     class="in-dialog"

@@ -1,8 +1,14 @@
-<dialog #errorDialog closedby="none" (close)="errorService.hide()" [class.d-none]="!errorService.isVisible()">
+<dialog
+    #errorDialog
+    closedby="none"
+    aria-label="Error message"
+    (close)="errorService.hide()"
+    [class.d-none]="!errorService.isVisible()"
+>
     <div class="wrapper" [class.is-visible]="errorService.isVisible()">
         <p>{{ errorService.message() }}</p>
         <p>{{ errorService.submsg() }}</p>
-        <button (click)="$event.stopPropagation(); errorService.hide()">
+        <button aria-label="Dismiss error" (click)="$event.stopPropagation(); errorService.hide()">
             <img src="./assets/icons/close-white.svg" alt="" aria-hidden="true" />
         </button>
     </div>

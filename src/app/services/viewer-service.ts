@@ -7,10 +7,10 @@ export class ViewerService {
     readonly isOpen = signal<boolean>(false);
     readonly image = signal<IImageAttachment | undefined>(undefined);
 
-    private readonly render = signal<boolean>(false);
-    private readonly isTimeout = signal<boolean>(false);
-    private readonly images = signal<IImageAttachment[]>([]);
-    private readonly initImage = signal<IImageAttachment | undefined>(undefined);
+    readonly render = signal<boolean>(false);
+    readonly isTimeout = signal<boolean>(false);
+    readonly images = signal<IImageAttachment[]>([]);
+    readonly initImage = signal<IImageAttachment | undefined>(undefined);
     private taskId: number | undefined = undefined;
     private timeoutId: number | undefined = undefined;
 

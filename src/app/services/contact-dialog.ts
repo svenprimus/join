@@ -5,7 +5,7 @@ import { ITask } from '../interfaces/itask';
 
 @Service()
 export class ContactDialog {
-    private readonly progressType = signal<Status>(Status.todo);
+    readonly progressType = signal<Status>(Status.todo);
     readonly isOpen = signal(false);
     readonly mode = signal<'add' | 'edit' | 'add-task' | 'task' | 'edit-task' | null>(null);
     readonly selectedUser = signal<IUser | null>(null);

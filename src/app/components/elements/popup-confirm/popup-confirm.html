@@ -1,4 +1,4 @@
-<dialog #popupConfirm (click)="onBackdropClick($event)">
+<dialog #popupConfirm aria-label="Confirmation" (click)="onBackdropClick($event)">
     <div class="popup-confirm" [class.show]="show()">
         <p><ng-content></ng-content></p>
         <div class="btn-wrapper">

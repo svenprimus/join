@@ -124,7 +124,8 @@ app-button-primary {
     flex-direction: column;
     gap: 5px;
 
-    p {
+    p,
+    .field-label {
         font-size: 20px;
         color: $color-base;
     }

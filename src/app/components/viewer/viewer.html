@@ -1,6 +1,7 @@
 <dialog
     #viewer
     closedby="any"
+    aria-label="Image viewer"
     (close)="viewerService.onDialogClose()"
     (pointerdown)="viewerService.onDialogClose()"
     [class.d-none]="!viewerService.render()"
@@ -18,18 +19,18 @@
                     <p>{{ viewerService.image()?.name ?? viewerService.initImage()?.name }} / {{ getSizeString() }}</p>
                 </span>
                 <span class="menu-group center">
-                    <button (click)="zoomOut()">
+                    <button aria-label="Zoom out" (click)="zoomOut()">
                         <img src="./assets/icons/zoom-out.svg" alt="" aria-hidden="true" />
                     </button>
-                    <button (click)="zoomIn()">
+                    <button aria-label="Zoom in" (click)="zoomIn()">
                         <img src="./assets/icons/zoom-in.svg" alt="" aria-hidden="true" />
                     </button>
                 </span>
                 <span class="menu-group">
-                    <button (click)="viewerService.downloadFile()">
+                    <button aria-label="Download image" (click)="viewerService.downloadFile()">
                         <img src="./assets/icons/download.svg" alt="" aria-hidden="true" />
                     </button>
-                    <button (click)="viewerService.onDialogClose()" aria-label="close dialog">
+                    <button aria-label="Close image viewer" (click)="viewerService.onDialogClose()">
                         <img src="./assets/icons/close-white.svg" alt="" aria-hidden="true" />
                     </button>
                 </span>
@@ -48,11 +49,11 @@
                     <app-spinner></app-spinner>
                 }
             </figure>
-            <nav>
+            <nav aria-label="Image navigation">
                 @if (viewerService.images().length > 1) {
                     <button
                         class="nav-arrow"
-                        role="navigation"
+                        aria-label="Previous image"
                         (click)="viewerService.previous()"
                         [disabled]="!viewerService.image()"
                     >
@@ -60,17 +61,17 @@
                     </button>
                 }
                 <span class="menu-group center mobile">
-                    <button (click)="zoomOut()">
+                    <button aria-label="Zoom out" (click)="zoomOut()">
                         <img src="./assets/icons/zoom-out.svg" alt="" aria-hidden="true" />
                     </button>
-                    <button (click)="zoomIn()">
+                    <button aria-label="Zoom in" (click)="zoomIn()">
                         <img src="./assets/icons/zoom-in.svg" alt="" aria-hidden="true" />
                     </button>
                 </span>
                 @if (viewerService.images().length > 1) {
                     <button
                         class="nav-arrow nav-arrow--right"
-                        role="navigation"
+                        aria-label="Next image"
                         (click)="viewerService.next()"
                         [disabled]="!viewerService.image()"
                     >

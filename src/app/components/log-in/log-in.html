@@ -1,7 +1,7 @@
 <section class="log-in">
     <div class="intro-screen" [class.intro-animation-play]="!introPlayed" [class.d-none]="introPlayed">
-        <img src="./assets/icons/logo-dark.svg" class="intro-logo intro-logo-desktop" />
-        <img src="./assets/icons/logo.svg" class="intro-logo intro-logo-mobile" />
+        <img src="./assets/icons/logo-dark.svg" class="intro-logo intro-logo-desktop" alt="" aria-hidden="true" />
+        <img src="./assets/icons/logo.svg" class="intro-logo intro-logo-mobile" alt="" aria-hidden="true" />
     </div>
 
     <header>
@@ -9,6 +9,7 @@
             class="logo"
             [class.logo-animation-play]="!introPlayed"
             src="./assets/icons/logo-dark.svg"
+            alt=""
             aria-hidden="true"
         />
         <div class="not-a-user nau-desktop">
@@ -18,15 +19,16 @@
     </header>
 
     <div class="log-in-wrapper">
-        <h2>Log in</h2>
+        <h2 id="login-heading">Log in</h2>
         <hr />
 
-        <form [formGroup]="logInForm" (ngSubmit)="logIn()">
+        <form [formGroup]="logInForm" aria-labelledby="login-heading" (ngSubmit)="logIn()">
             <div class="inputs inputs-log-in">
                 <input
                     class="input-email"
                     type="email"
                     placeholder="Email"
+                    aria-label="Email"
                     formControlName="email"
                     (input)="loginError.set(false)"
                 />
@@ -34,6 +36,7 @@
                     <input
                         class="input-password"
                         placeholder="Password"
+                        aria-label="Password"
                         formControlName="password"
                         (input)="loginError.set(false)"
                         [class.has-value]="logInForm.controls.password.value"
@@ -41,10 +44,17 @@
                     />
 
                     @if (logInForm.controls.password.value) {
-                        <button type="button" class="password-toggle" (click)="passwordVisible.set(!passwordVisible())">
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            aria-label="Toggle password visibility"
+                            [attr.aria-pressed]="passwordVisible()"
+                            (click)="passwordVisible.set(!passwordVisible())"
+                        >
                             <img
                                 [src]="passwordVisible() ? './assets/icons/eye.svg' : './assets/icons/eye-off.svg'"
-                                alt="Toggle password visibility"
+                                alt=""
+                                aria-hidden="true"
                             />
                         </button>
                     }

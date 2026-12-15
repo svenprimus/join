@@ -8,6 +8,7 @@
 />
 <button
     class="dropzone"
+    aria-live="polite"
     [class.drag-over]="isDragover() === 'valid'"
     [class.drag-error]="isDragover() === 'invalid'"
     (dragover)="onDragOver($event)"
