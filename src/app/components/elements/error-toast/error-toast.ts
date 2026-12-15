@@ -8,9 +8,8 @@ import { ErrorService } from '../../../services/error-service';
     templateUrl: './error-toast.html',
 })
 export class ErrorToast {
-    errorService = inject(ErrorService);
-
-    dialog = viewChild<ElementRef<HTMLDialogElement>>('errorDialog');
+    private readonly errorService = inject(ErrorService);
+    private readonly dialog = viewChild<ElementRef<HTMLDialogElement>>('errorDialog');
 
     /**
      * Observes changes to the dialog service state

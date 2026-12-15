@@ -14,14 +14,14 @@ import { ContentSummary } from '../content-summary/content-summary';
     providers: [ContentSummary]
 })
 export class Header {
-    showMenu = signal<boolean>(false);
-    overlayListen = signal<boolean>(false);
-    navigateService = inject(TrackableNavigate);
-    authService = inject(Authentication);
-    summary = inject(ContentSummary);
+    private readonly showMenu = signal<boolean>(false);
+    private readonly overlayListen = signal<boolean>(false);
+    private readonly navigateService = inject(TrackableNavigate);
+    private readonly authService = inject(Authentication);
+    readonly summary = inject(ContentSummary);
 
-    headerMenu = viewChild<Menu<string>>('headerMenu');
-    userName = computed<string>(() => {
+    readonly headerMenu = viewChild<Menu<string>>('headerMenu');
+    readonly userName = computed<string>(() => {
         const currentName = this.authService.currentUser()?.name ?? 'Guest';
         return this.authService.isSignedIn() ? currentName : 'XX';
     });

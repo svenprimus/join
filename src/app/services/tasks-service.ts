@@ -10,11 +10,12 @@ import { StorageService } from './storage-service';
 
 @Service()
 export class TasksService {
-    supabase = inject(SupabaseService).supabase;
-    tasklist = signal<ITask[]>([]);
-    toastService = inject(Toast);
-    taskSortService = inject(TaskListService);
-    storage = inject(StorageService);
+    private readonly supabase = inject(SupabaseService).supabase;
+    private readonly toastService = inject(Toast);
+    private readonly taskSortService = inject(TaskListService);
+    private readonly storage = inject(StorageService);
+
+    readonly tasklist = signal<ITask[]>([]);
 
     /**
      * remove channel subscription

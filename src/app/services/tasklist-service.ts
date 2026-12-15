@@ -5,8 +5,8 @@ import { Status } from '../interfaces/enums';
 
 @Service()
 export class TaskListService {
-    supabase = inject(SupabaseService).supabase;
-    taskMap = signal<Map<Status, number[]>>(new Map<Status, number[]>());
+    private readonly supabase = inject(SupabaseService).supabase;
+    readonly taskMap = signal<Map<Status, number[]>>(new Map<Status, number[]>());
 
     channeTaskListUpdate = this.supabase
         .channel('tasklist-update-channel')

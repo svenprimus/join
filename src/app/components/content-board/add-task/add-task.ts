@@ -9,9 +9,9 @@ import { ContentAddTask } from '../../content-add-task/content-add-task';
     templateUrl: './add-task.html',
 })
 export class AddTask {
-    readonly contentAddTaskComp = viewChild(ContentAddTask);
-    dialogService = inject(ContactDialog);
-    dialog = viewChild<ElementRef<HTMLDialogElement>>('addTaskDialog');
+    private readonly contentAddTaskComp = viewChild(ContentAddTask);
+    private readonly dialogService = inject(ContactDialog);
+    private readonly dialog = viewChild<ElementRef<HTMLDialogElement>>('addTaskDialog');
 
     /**
      * Observes changes to the dialog service state

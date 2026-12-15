@@ -13,23 +13,23 @@ import { TrackableNavigate } from '../../services/trackable-navigate';
     templateUrl: './content-summary.html',
 })
 export class ContentSummary {
-    tasksService = inject(TasksService);
-    authService = inject(Authentication);
-    navService = inject(TrackableNavigate);
+    private readonly tasksService = inject(TasksService);
+    private readonly authService = inject(Authentication);
+    readonly navService = inject(TrackableNavigate);
 
-    readonly todo = computed(() => this.tasksService.tasklist().filter((t) => t.status === Status.todo));
-    readonly progress = computed(() => this.tasksService.tasklist().filter((t) => t.status === Status.progress));
-    readonly feedback = computed(() => this.tasksService.tasklist().filter((t) => t.status === Status.await));
-    readonly done = computed(() => this.tasksService.tasklist().filter((t) => t.status === Status.done));
+    private readonly todo = computed(() => this.tasksService.tasklist().filter((t) => t.status === Status.todo));
+    private readonly progress = computed(() => this.tasksService.tasklist().filter((t) => t.status === Status.progress));
+    private readonly feedback = computed(() => this.tasksService.tasklist().filter((t) => t.status === Status.await));
+    private readonly done = computed(() => this.tasksService.tasklist().filter((t) => t.status === Status.done));
     readonly total = computed(
         () => this.todo().length + this.progress().length + this.feedback().length + this.done().length
     );
-    readonly showcasedDateInfo = signal<'Upcoming Deadline' | 'Overdue Deadline'>('Upcoming Deadline');
-    readonly deadlineLowPrioTasks = computed(() => this.nextDeadlineTasks().filter((t) => t.priority === Priority.low));
-    readonly deadlineMedPrioTasks = computed(() =>
+    private readonly showcasedDateInfo = signal<'Upcoming Deadline' | 'Overdue Deadline'>('Upcoming Deadline');
+    private readonly deadlineLowPrioTasks = computed(() => this.nextDeadlineTasks().filter((t) => t.priority === Priority.low));
+    private readonly deadlineMedPrioTasks = computed(() =>
         this.nextDeadlineTasks().filter((t) => t.priority === Priority.medium)
     );
-    readonly deadlineHiPrioTasks = computed(() =>
+    private readonly deadlineHiPrioTasks = computed(() =>
         this.nextDeadlineTasks().filter((t) => t.priority === Priority.urgent)
     );
 

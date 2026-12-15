@@ -8,10 +8,10 @@ import { ITask } from '../../../interfaces/itask';
     templateUrl: './deadline-metric.html',
 })
 export class DeadlineMetric {
-    incomingPriorityDiversity = input<number>();
-    incomingDate = input<string>();
-    incomingLowPrioTasks = input<ITask[]>([]);
-    incomingMedPrioTasks = input<ITask[]>([]);
-    incomingHiPrioTasks = input<ITask[]>([]);
-    isParentHovered = input<boolean>(false);
+    readonly incomingPriorityDiversity = input<number>();
+    readonly incomingDate = input<string>();
+    readonly incomingLowPrioTasks = input<ITask[]>([]);
+    readonly incomingMedPrioTasks = input<ITask[]>([]);
+    readonly incomingHiPrioTasks = input<ITask[]>([]);
+    readonly isParentHovered = input<boolean>(false);
 }

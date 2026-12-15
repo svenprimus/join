@@ -7,12 +7,12 @@ import { Component, input, signal, computed, output } from '@angular/core';
     templateUrl: './button-priority.html',
 })
 export class ButtonPriority {
-    lowIsActive = signal<boolean>(false);
-    medIsActive = signal<boolean>(true);
-    hiIsActive = signal<boolean>(false);
-    prioSignals = [this.lowIsActive, this.medIsActive, this.hiIsActive];
+    private readonly lowIsActive = signal<boolean>(false);
+    private readonly medIsActive = signal<boolean>(true);
+    private readonly hiIsActive = signal<boolean>(false);
+    private readonly prioSignals = [this.lowIsActive, this.medIsActive, this.hiIsActive];
     readonly existingPriority = input<string | null>();
-    priorityOutput = output<string>();
+    readonly priorityOutput = output<string>();
     readonly useInEditTask = input<boolean>(false);
 
     btnSrc = new Map<string, string[]>([

@@ -13,6 +13,11 @@ export class IdGenerator {
         return IdGenerator.id++;
     }
 
+    /**
+     * Find highest ID within images and start incrementing from there.
+     * @param images IImageAttachment[]
+     * @returns highest ID + 1
+     */
     getNextFrom(images: IImageAttachment[]): number {
         let highestId = 0;
 

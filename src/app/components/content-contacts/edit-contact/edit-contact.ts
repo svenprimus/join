@@ -16,14 +16,14 @@ import { Authentication } from '../../../services/authentication';
     templateUrl: './edit-contact.html',
 })
 export class EditContact {
-    supabaseService = inject(ContactService);
-    validatorService = inject(CustomValidators);
-    dialogService = inject(ContactDialog);
-    authService = inject(Authentication);
+    private readonly supabaseService = inject(ContactService);
+    private readonly validatorService = inject(CustomValidators);
+    private readonly dialogService = inject(ContactDialog);
+    private readonly authService = inject(Authentication);
 
-    dialog = viewChild<ElementRef<HTMLDialogElement>>('editContact');
-    avatarName = signal('');
-    showConfirm = signal<boolean>(false);
+    private readonly dialog = viewChild<ElementRef<HTMLDialogElement>>('editContact');
+    private readonly avatarName = signal('');
+    readonly showConfirm = signal<boolean>(false);
 
     /**
      * Determines whether the delete action should be disabled.
@@ -112,10 +112,7 @@ export class EditContact {
 
         phone: new FormControl('', {
             nonNullable: true,
-            validators: [
-                Validators.required,
-                this.validatorService.customPhoneEditValidator(),
-            ],
+            validators: [Validators.required, this.validatorService.customPhoneEditValidator()],
         }),
     });
 

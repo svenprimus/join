@@ -36,25 +36,27 @@ import { IImageAttachment, IImageMetadata } from '../../interfaces/iattachement'
     templateUrl: './content-add-task.html',
 })
 export class ContentAddTask {
-    contactService = inject(ContactService);
-    tasksService = inject(TasksService);
-    customValidator = inject(CustomValidators);
-    contactDialog = inject(ContactDialog);
-    router = inject(Router);
-    requestedStatus = input<Status>(Status.todo);
-    comboboxUsers = signal<IUser[]>([]);
-    selectedUserIds = signal<number[]>([]);
-    IncomingSubtasks = signal<ISubtask[]>([]);
-    IncomingCategory = signal<string>('');
-    IncomingPriority = signal<string>('');
-    isCategoryTouched = signal<boolean>(false);
-    isWaiting = signal<boolean>(false);
-    images = signal<IImageAttachment[]>([]);
+    readonly requestedStatus = input<Status>(Status.todo);
 
-    readonly categoryComp = viewChild(ComboboxCategory);
-    readonly assignUserComp = viewChild(ComboboxAssignUser);
-    readonly subtaskComp = viewChild(Subtask);
-    readonly priorityBtnComp = viewChild(ButtonPriority);
+    private readonly contactService = inject(ContactService);
+    private readonly tasksService = inject(TasksService);
+    private readonly customValidator = inject(CustomValidators);
+    private readonly contactDialog = inject(ContactDialog);
+    private readonly router = inject(Router);
+
+    private readonly comboboxUsers = signal<IUser[]>([]);
+    private readonly selectedUserIds = signal<number[]>([]);
+    private readonly IncomingSubtasks = signal<ISubtask[]>([]);
+    private readonly IncomingCategory = signal<string>('');
+    private readonly IncomingPriority = signal<string>('');
+    private readonly isCategoryTouched = signal<boolean>(false);
+    private readonly isWaiting = signal<boolean>(false);
+    private readonly images = signal<IImageAttachment[]>([]);
+
+    private readonly categoryComp = viewChild(ComboboxCategory);
+    private readonly assignUserComp = viewChild(ComboboxAssignUser);
+    private readonly subtaskComp = viewChild(Subtask);
+    private readonly priorityBtnComp = viewChild(ButtonPriority);
     readonly isPopupOpen = computed(() => this.categoryComp()?.popupExpanded() ?? false);
 
     /**
@@ -156,7 +158,11 @@ export class ContentAddTask {
         return newTask;
     }
 
-    
+
+    /**
+     * Get the meta data from all currently local attached images.
+     * @returns IImageMetadata[] 
+     */
     getMetaData(): IImageMetadata[] {
         return this.images().map(({ blob, previewUrl, ...metadata }) => metadata);
     }
@@ -176,6 +182,9 @@ export class ContentAddTask {
         this.deleteAllFiles();
     }
 
+    /**
+     * Delete all currently local attached images.
+     */
     deleteAllFiles() {
         this.images().forEach((image) => {
             URL.revokeObjectURL(image.previewUrl);

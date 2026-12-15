@@ -39,25 +39,27 @@ import { Spinner } from '../../elements/spinner/spinner';
     templateUrl: './edit-task.html',
 })
 export class EditTask {
-    contactService = inject(ContactService);
-    dialogService = inject(ContactDialog);
-    dialog = viewChild<ElementRef<HTMLDialogElement>>('edittask');
-    customValidator = inject(CustomValidators);
-    storageService = inject(StorageService);
-    comboboxUsers = signal<IUser[]>([]);
-    selectedUserIds = signal<number[]>([]);
-    IncomingSubtasks = signal<ISubtask[]>([]);
-    IncomingCategory = signal<string>('');
-    IncomingPriority = signal<string>('');
-    IncomingStatus = signal<string>(Status.todo);
-    IncomingAttachments = signal<boolean>(false);
-    tasksService = inject(TasksService);
-    isCategoryTouched = signal<boolean>(false);
-    isApplying = signal<boolean>(false);
-    isAttachmentsDeleted = signal<boolean>(false);
-    attachmentsChanged = signal<boolean>(false);
-    taskId = signal<number | undefined>(undefined);
-    readonly categoryComp = viewChild(ComboboxCategory);
+    private readonly contactService = inject(ContactService);
+    private readonly dialogService = inject(ContactDialog);
+    private readonly customValidator = inject(CustomValidators);
+    private readonly storageService = inject(StorageService);
+    private readonly tasksService = inject(TasksService);
+
+    private readonly dialog = viewChild<ElementRef<HTMLDialogElement>>('edittask');
+    private readonly categoryComp = viewChild(ComboboxCategory);
+
+    private readonly comboboxUsers = signal<IUser[]>([]);
+    private readonly selectedUserIds = signal<number[]>([]);
+    private readonly IncomingSubtasks = signal<ISubtask[]>([]);
+    private readonly IncomingCategory = signal<string>('');
+    private readonly IncomingPriority = signal<string>('');
+    private readonly IncomingStatus = signal<string>(Status.todo);
+    private readonly IncomingAttachments = signal<boolean>(false);
+    readonly isCategoryTouched = signal<boolean>(false);
+    private readonly isApplying = signal<boolean>(false);
+    private readonly isAttachmentsDeleted = signal<boolean>(false);
+    private readonly attachmentsChanged = signal<boolean>(false);
+    private readonly taskId = signal<number | undefined>(undefined);
     readonly isPopupOpen = computed(() => this.categoryComp()?.popupExpanded() ?? false);
 
     /**
@@ -93,6 +95,9 @@ export class EditTask {
         });
     }
 
+    /**
+     * Delete all local attachments
+     */
     deleteAllFiles() {
         this.storageService.clear();
         this.attachmentsChanged.set(true);
@@ -253,6 +258,10 @@ export class EditTask {
         this.isApplying.set(false);
     }
 
+    /**
+     * Edit task form data in backend, only if data has changed 
+     * @param currentTask task that is currently being eddited
+     */
     async onChangedTasks(currentTask: ITask) {
         if (this.hasChanges()) {
             const formValues = this.addTaskForm.getRawValue();
@@ -271,6 +280,10 @@ export class EditTask {
         }
     }
 
+    /**
+     * Edit task attachments in backend, only if data has changed 
+     * @param currentTask task that is currently being eddited
+     */
     async onChangedAttachment(currentTask: ITask) {
         if (this.attachmentsChanged()) {
             // as max attachments size is 1 MB we can afford to delete and upload all again
@@ -279,10 +292,17 @@ export class EditTask {
         }
     }
 
+    /**
+     * Get the meta data from images that are currently present locally from storage
+     * @returns IImageMetadata[] meta data of images
+     */
     getMetaData(): IImageMetadata[] {
         return this.storageService.thumbnails().map(({ blob, previewUrl, ...metadata }) => metadata);
     }
 
+    /**
+     * Notify helpers, if attachment has changed and deleted
+     */
     onAttachmentDelete() {
         this.attachmentsChanged.set(true);
         this.isAttachmentsDeleted.set(true);

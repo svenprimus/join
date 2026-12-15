@@ -11,29 +11,30 @@ import { CompressService } from '../../../services/compress-service';
     templateUrl: './filepicker.html',
 })
 export class Filepicker {
-    errorService = inject(ErrorService);
-    compressService = inject(CompressService);
-    idService = inject(IdGenerator);
-    isDragover = signal<'idle' | 'valid' | 'invalid'>('idle');
-    useIdBaseFromExisting = input<boolean>(false);
-    hoverable: boolean = window.matchMedia('(hover: hover)').matches;
-    private allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
-    private maxSizeTotal = 1 * 1024 * 1024;
-    private maxSizeSingle = 10 * 1024 * 1024;
+    readonly useIdBaseFromExisting = input<boolean>(false);
 
-    images = model<IImageAttachment[]>([]);
+    private readonly errorService = inject(ErrorService);
+    private readonly compressService = inject(CompressService);
+    private readonly idService = inject(IdGenerator);
+    private readonly isDragover = signal<'idle' | 'valid' | 'invalid'>('idle');
+    private readonly allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+    private readonly maxSizeTotal = 1 * 1024 * 1024;
+    private readonly maxSizeSingle = 10 * 1024 * 1024;
+    readonly hoverable: boolean = window.matchMedia('(hover: hover)').matches;
+
+    readonly images = model<IImageAttachment[]>([]);
 
     /**
      * Process all given files, which includes:
      * - check if every single file is valid (single size and type)
-     * - compress each file
+     * - compress each file to max 800px * 800px
      * - check total attachement size to not exceed maxSizeTotal
      * - update images signal
      * - eventually show error message
      * @param files FileList of filepicker or dropzone
      */
     private async processFiles(files: FileList): Promise<void> {
-        let error = this.checkFileErrors(files);
+        let error: 'type' | 'size' | 'totalSize' | 'none' = this.checkFileErrors(files);
         if (error === 'none') {
             let totalSize = this.images().reduce((sum, image) => sum + image.size, 0);
             for (const file of Array.from(files)) {
@@ -69,6 +70,11 @@ export class Filepicker {
         ]);
     }
 
+    /**
+     * Handler for hovering over drag zone, checking is data file type inside DragEvent is valid for attachements,
+     * eventually setting invalid flag for UI to display warning
+     * @param event DragEvent
+     */
     onDragOver(event: DragEvent) {
         event.preventDefault();
         event.stopPropagation();
@@ -78,6 +84,12 @@ export class Filepicker {
         this.isDragover.set(allValid ? 'valid' : 'invalid');
     }
 
+    /**
+     * Handler for leaving drag zone, resetting idle state of drag zone (hide warnings).
+     * This will check if the zone is actually the top zone, and not a child within.
+     * @param event DragEvent
+     * @returns void
+     */
     onDragLeave(event: DragEvent) {
         event.preventDefault();
         event.stopPropagation();
@@ -90,6 +102,10 @@ export class Filepicker {
         this.isDragover.set('idle');
     }
 
+    /**
+     * Event for dropping attachment into drop zone. Take files and process them.
+     * @param event
+     */
     onDrop(event: DragEvent) {
         event.preventDefault();
         event.stopPropagation();
@@ -101,6 +117,10 @@ export class Filepicker {
         }
     }
 
+    /**
+     * Event for picking file via filepicker. Take files and process them.
+     * @param event
+     */
     onFilesSelected(event: Event) {
         const input = event.target as HTMLInputElement;
         if (input.files) {
@@ -108,7 +128,12 @@ export class Filepicker {
         }
     }
 
-    private checkFileErrors(files: FileList): 'type' | 'size' | 'totalSize' | 'none' {
+    /**
+     * Check validity of all files for their type and their single size.
+     * @param files FileList
+     * @returns 'type' | 'size' | 'totalSize' | 'none'
+     */
+    private checkFileErrors(files: FileList): 'type' | 'size' | 'none' {
         let error: 'type' | 'size' | 'none' = 'none';
         for (const file of Array.from(files)) {
             if (!this.allowedTypes.includes(file.type)) {
@@ -123,6 +148,10 @@ export class Filepicker {
         return error;
     }
 
+    /**
+     * By given error, trigger an error toast message with appropriate message.
+     * @param error 'type' | 'size' | 'totalSize' | 'none'
+     */
     private showFileError(error: 'type' | 'size' | 'totalSize' | 'none' = 'none') {
         if (error === 'type') {
             this.errorService.showError('This file format is not allowed!', 'Allowed files: JPEG, PNG and WebP');

@@ -6,11 +6,16 @@ import { ErrorService } from './error-service';
 
 @Service()
 export class StorageService {
-    supabase = inject(SupabaseService).supabase;
-    errorService = inject(ErrorService);
-    compressService = inject(CompressService);
-    thumbnails = signal<IImageAttachment[]>([]);
+    private readonly supabase = inject(SupabaseService).supabase;
+    private readonly errorService = inject(ErrorService);
+    private readonly compressService = inject(CompressService);
+    readonly thumbnails = signal<IImageAttachment[]>([]);
 
+    /**
+     * Upload all given files, in storage at given task ID
+     * @param taskId {number} Task ID of attachments
+     * @param files {IImageAttachment[]} files to upload
+     */
     async uploadFiles(taskId: number, files: IImageAttachment[]): Promise<void> {
         try {
             await Promise.all(files.map((file) => this.uploadFile(taskId, file)));
@@ -19,6 +24,11 @@ export class StorageService {
         }
     }
 
+    /**
+     * Upload a given file to storage 1) as it is at '/blob/' and 2) compressed WebP-Blob thumbnail at '/thmb/'
+     * @param taskId
+     * @param file
+     */
     async uploadFile(taskId: number, file: IImageAttachment): Promise<void> {
         try {
             const thumbfile = await this.compressService.compressImage(file.blob, 150, 150, 0.7);
@@ -32,6 +42,11 @@ export class StorageService {
         }
     }
 
+    /**
+     * Upload given Blob to desired path in storage.
+     * @param blob
+     * @param path
+     */
     async upload(blob: Blob, path: string): Promise<void> {
         const { error } = await this.supabase.storage.from('task-attachments').upload(path, blob);
         if (error) {
@@ -101,6 +116,11 @@ export class StorageService {
         return { error };
     }
 
+    /**
+     * Download a file from given path of storage
+     * @param path
+     * @returns
+     */
     async download(path: string): Promise<Blob | null> {
         const { data, error } = await this.supabase.storage.from('task-attachments').download(path);
         if (error || !data) {
@@ -109,6 +129,12 @@ export class StorageService {
         return data;
     }
 
+    /**
+     * Download all thumbnails (compressed preview-verisons) of given tasks attachments
+     * @param taskId number - Task to search for
+     * @param attachments IImageMetadata[] - Attachments of that task, holding the image ids and names for path
+     * @returns Promise<IImageAttachment[] - Array of thumbnail filled images, including valid previewURL
+     */
     async loadThumbnails(taskId: number, attachments: IImageMetadata[]): Promise<IImageAttachment[]> {
         const thumbnails = await Promise.all(
             attachments.map(async (attachment): Promise<IImageAttachment | null> => {
@@ -125,6 +151,12 @@ export class StorageService {
         return this.thumbnails();
     }
 
+    /**
+     * Fom giben attachment, download the higher quality version.
+     * @param thumbnail IImageAttachment - containing the image data
+     * @param taskId taskId - task to look for
+     * @returns Promise<IImageAttachment | null> - full quality image, or null if failed
+     */
     async getFromBlob(thumbnail: IImageAttachment, taskId: number): Promise<IImageAttachment | null> {
         const data = await this.download(`blob/${taskId}/${thumbnail.id}/${thumbnail.name}`);
         if (!data) return null;
@@ -135,6 +167,9 @@ export class StorageService {
         };
     }
 
+    /**
+     * Clear local thumbnails and their respective object URL
+     */
     clear() {
         this.thumbnails().forEach((image) => {
             URL.revokeObjectURL(image.previewUrl);
@@ -142,6 +177,10 @@ export class StorageService {
         this.thumbnails.set([]);
     }
 
+    /**
+     * Create a temporary download URL for given file.
+     * @param file
+     */
     invokeLink(file: IImageAttachment) {
         const url = URL.createObjectURL(file.blob);
         const link = document.createElement('a');

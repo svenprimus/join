@@ -2,9 +2,9 @@ import { Service, signal } from '@angular/core';
 
 @Service()
 export class ErrorService {
-    isVisible = signal<boolean>(false);
-    message = signal<string>('');
-    submsg = signal<string>('');
+    readonly isVisible = signal<boolean>(false);
+    private readonly message = signal<string>('');
+    private readonly submsg = signal<string>('');
 
     /**
      * Show toast display.

@@ -8,13 +8,13 @@ import { ButtonPrimary } from '../button-primary/button-primary';
     templateUrl: './popup-confirm.html',
 })
 export class PopupConfirm {
-    dialog = viewChild<ElementRef<HTMLDialogElement>>('popupConfirm');
+    private readonly dialog = viewChild<ElementRef<HTMLDialogElement>>('popupConfirm');
 
-    callbackDeny = input<() => void>(this.hide.bind(this));
-    callbackOkay = input.required<() => void>();
+    readonly callbackDeny = input<() => void>(this.hide.bind(this));
+    readonly callbackOkay = input.required<() => void>();
 
-    show = input.required<boolean>();
-    done = output<boolean>();
+    readonly show = input.required<boolean>();
+    readonly done = output<boolean>();
 
     /**
      * Register the toggleDialog() effect

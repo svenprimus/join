@@ -13,9 +13,9 @@ export enum ToastType {
 
 @Service()
 export class Toast {
-    isVisible = signal(false);
-    message = signal('');
-    showIcon = signal(false);
+    private readonly isVisible = signal(false);
+    private readonly message = signal('');
+    readonly showIcon = signal(false);
 
     typeMatch: Map<ToastType, boolean> = new Map<ToastType, boolean>([
         [ToastType.none, true],

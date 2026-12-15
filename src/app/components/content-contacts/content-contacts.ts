@@ -9,7 +9,7 @@ import { MainView } from './main-view/main-view';
     templateUrl: './content-contacts.html',
 })
 export class ContentContacts {
-    showMainView = signal<boolean>(false);
+    private readonly showMainView = signal<boolean>(false);
 
     /**
      * Set or unset if a user is currently selected. 

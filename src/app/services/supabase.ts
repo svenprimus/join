@@ -3,18 +3,18 @@ import { createClient } from '@supabase/supabase-js';
 
 @Service()
 export class SupabaseService {
-    supabaseUrl = 'https://wdfvpfxwppggrdlzfanz.supabase.co';
-    supabaseKey = 'sb_publishable_stTg7e6nLWbJXhfVP8JIUw_I0ZxzNe4';
+    private readonly supabaseUrl = 'https://wdfvpfxwppggrdlzfanz.supabase.co';
+    private readonly supabaseKey = 'sb_publishable_stTg7e6nLWbJXhfVP8JIUw_I0ZxzNe4';
 
     /**
      * Supabase client.
      */
-    supabase = createClient(this.supabaseUrl, this.supabaseKey);
+    readonly supabase = createClient(this.supabaseUrl, this.supabaseKey);
 
     /**
      * Temporary session client used for sign-up.
      */
-    signUp = createClient(this.supabaseUrl, this.supabaseKey, {
+    readonly signUp = createClient(this.supabaseUrl, this.supabaseKey, {
         auth: {
             persistSession: false,
             autoRefreshToken: false,

@@ -10,16 +10,19 @@ import { ContactDialog } from '../../../services/contact-dialog';
     templateUrl: './file-preview.html',
 })
 export class FilePreview {
-    image = input.required<IImageAttachment>();
-    deletable = input<boolean>(false);
-    downloadable = input<boolean>(false);
+    readonly image = input.required<IImageAttachment>();
+    readonly deletable = input<boolean>(false);
+    readonly downloadable = input<boolean>(false);
 
-    clickedDelete = output<number>();
-    clickedId = output<number>();
+    readonly clickedDelete = output<number>();
+    readonly clickedId = output<number>();
 
-    storageService = inject(StorageService);
-    dialogService = inject(ContactDialog);
+    private readonly storageService = inject(StorageService);
+    private readonly dialogService = inject(ContactDialog);
 
+    /**
+     * Emit ID from local images array to parent
+     */
     deleteFile() {
         this.clickedDelete.emit(this.image().id);
     }

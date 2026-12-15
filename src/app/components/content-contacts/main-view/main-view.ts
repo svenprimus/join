@@ -25,15 +25,14 @@ import { Authentication } from '../../../services/authentication';
     templateUrl: './main-view.html',
 })
 export class MainView {
-    authService = inject(Authentication);
     readonly incomingSelectedViewStatus = input<boolean | null>();
-    hideMainViewSignal = output<boolean>();
-    showMenu = signal<boolean>(false);
-    enableMenuWrapper = signal<boolean>(false);
-    dbService = inject(ContactService);
-    dialogService = inject(ContactDialog);
-    showConfirm = signal<boolean>(false);
-    overlayListen = signal<boolean>(false);
+    readonly hideMainViewSignal = output<boolean>();
+    private readonly authService = inject(Authentication);
+    private readonly showMenu = signal<boolean>(false);
+    private readonly dbService = inject(ContactService);
+    private readonly dialogService = inject(ContactDialog);
+    private readonly showConfirm = signal<boolean>(false);
+    private readonly overlayListen = signal<boolean>(false);
 
     /**
      * Returns the currently selected user.

@@ -13,11 +13,12 @@ import { ContactDialog } from '../../../services/contact-dialog';
     templateUrl: './namelist.html',
 })
 export class Namelist {
-    isUserSelected = output<boolean>();
-    dbService = inject(ContactService);
-    userList: IUser[] | null = [];
-    dialogService = inject(ContactDialog);
-    isFetchPending = signal<boolean>(true);
+    readonly isUserSelected = output<boolean>();
+    private userList: IUser[] | null = [];
+    private readonly isFetchPending = signal<boolean>(true);
+
+    private readonly dbService = inject(ContactService);
+    readonly dialogService = inject(ContactDialog);
 
     /**
      * Observes changes to the selected user and the user list.

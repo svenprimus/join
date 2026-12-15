@@ -80,6 +80,13 @@ export class CompressService {
         this.toBlob(canvas, quality, resolve, reject);
     }
 
+    /**
+     * Take canvas and return it as Blob in webp
+     * @param canvas - HTMLCanvasElement
+     * @param quality - JPEG compression quality between 0 and 1.
+     * @param resolve - Promise resolve callback.
+     * @param reject - Promise reject callback.
+     */
     private toBlob(
         canvas: HTMLCanvasElement,
         quality: number,

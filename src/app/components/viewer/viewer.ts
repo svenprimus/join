@@ -9,9 +9,9 @@ import { Spinner } from '../elements/spinner/spinner';
     templateUrl: './viewer.html',
 })
 export class Viewer {
-    viewerService = inject(ViewerService);
-    dialog = viewChild<ElementRef<HTMLDialogElement>>('viewer');
-    zoom = signal<number>(1);
+    private readonly viewerService = inject(ViewerService);
+    private readonly dialog = viewChild<ElementRef<HTMLDialogElement>>('viewer');
+    private readonly zoom = signal<number>(1);
 
     /**
      * Creates an effect that reacts to changes in the dialog state

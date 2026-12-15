@@ -13,15 +13,15 @@ import { OverlayModule } from '@angular/cdk/overlay';
     },
 })
 export class ComboboxCategory {
-    readonly listbox = viewChild(Listbox);
-    readonly selectedValues = signal<string[]>([]);
-    categoryOutput = output<string>();
+    private readonly listbox = viewChild(Listbox);
+    private readonly selectedValues = signal<string[]>([]);
     readonly popupExpanded = signal(false);
-    touched = output<void>();
     private hasBeenTouched = false;
     readonly displayValue = computed(() => this.selectedValues()[0] || 'Select a Category');
     readonly labels = [{ value: 'Technical Task' }, { value: 'User Story' }];
     readonly initialCategory = input<string>('');
+    readonly categoryOutput = output<string>();
+    readonly touched = output<void>();
 
     /**
      * Keeps the active listbox item visible after rendering.

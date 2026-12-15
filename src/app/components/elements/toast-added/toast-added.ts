@@ -8,5 +8,5 @@ import { Toast } from '../../../services/toast';
     templateUrl: './toast-added.html',
 })
 export class ToastAdded {
-    toastService = inject(Toast);
+    readonly toastService = inject(Toast);
 }

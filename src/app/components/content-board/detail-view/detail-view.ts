@@ -10,7 +10,6 @@ import { TitleCasePipe } from '@angular/common';
 import { Toast, ToastType } from '../../../services/toast';
 import { Filepreview } from '../../elements/filepreview/filepreview';
 import { StorageService } from '../../../services/storage-service';
-import { IImageAttachment } from '../../../interfaces/iattachement';
 import { Spinner } from '../../elements/spinner/spinner';
 
 @Component({
@@ -20,15 +19,17 @@ import { Spinner } from '../../elements/spinner/spinner';
     templateUrl: './detail-view.html',
 })
 export class DetailView {
-    contactService = inject(ContactService);
-    taskService = inject(TasksService);
-    dialogService = inject(ContactDialog);
-    dialog = viewChild<ElementRef<HTMLDialogElement>>('taskdetail');
-    subtaskUpdateQueue: Promise<void> = Promise.resolve();
-    readonly task = computed(() => this.dialogService.selectedTask());
-    toastService = inject(Toast);
-    storageService = inject(StorageService);
-    isDeleting = signal<boolean>(false);
+    private readonly contactService = inject(ContactService);
+    private readonly taskService = inject(TasksService);
+    private readonly dialogService = inject(ContactDialog);
+    private readonly toastService = inject(Toast);
+    private readonly storageService = inject(StorageService);
+
+    private readonly dialog = viewChild<ElementRef<HTMLDialogElement>>('taskdetail');
+    private readonly task = computed(() => this.dialogService.selectedTask());
+    private readonly isDeleting = signal<boolean>(false);
+    
+    private subtaskUpdateQueue: Promise<void> = Promise.resolve();
 
     /**
      * Returns all users assigned to the currently selected task.

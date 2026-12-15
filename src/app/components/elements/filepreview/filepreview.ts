@@ -10,14 +10,18 @@ import { ViewerService } from '../../../services/viewer-service';
     templateUrl: './filepreview.html',
 })
 export class Filepreview {
-    images = model<IImageAttachment[]>([]);
-    deletable = input<boolean>(false);
-    downloadable = input<boolean>(false);
-    taskId = input<number | undefined>(undefined);
-    clickedDelete = output<boolean>();
+    readonly images = model<IImageAttachment[]>([]);
+    readonly deletable = input<boolean>(false);
+    readonly downloadable = input<boolean>(false);
+    readonly taskId = input<number | undefined>(undefined);
+    readonly clickedDelete = output<boolean>();
 
-    viewerService = inject(ViewerService);
+    private readonly viewerService = inject(ViewerService);
 
+    /**
+     * Delete local file by ID from current images array and notify output
+     * @param id 
+     */
     deleteFile(id: number) {
         this.images.update((images) => {
             const image = images.find((image) => image.id === id);
@@ -31,6 +35,10 @@ export class Filepreview {
         this.clickedDelete.emit(true);
     }
 
+    /**
+     * Open viewer dialog for ID of given images array
+     * @param attachmentId 
+     */
     openViewer(attachmentId: number) {
         this.viewerService.open(this.images(), attachmentId, this.taskId());
     }
