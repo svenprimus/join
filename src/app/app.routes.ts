@@ -1,10 +1,4 @@
 import { Routes } from '@angular/router';
-import { ContentContacts } from './components/content-contacts/content-contacts';
-import { ContentHelp } from './components/content-help/content-help';
-import { ContentPrivacy } from './components/content-privacy/content-privacy';
-import { ContentLegal } from './components/content-legal/content-legal';
-import { ContentBoard } from './components/content-board/content-board';
-import { ContentAddTask } from './components/content-add-task/content-add-task';
 import { ContentSummary } from './components/content-summary/content-summary';
 import { ContentMain } from './components/content-main/content-main';
 import { LogIn } from './components/log-in/log-in';
@@ -39,30 +33,33 @@ export const routes: Routes = [
             },
             {
                 path: 'add-task',
-                component: ContentAddTask,
+                loadComponent: () =>
+                    import('./components/content-add-task/content-add-task').then((c) => c.ContentAddTask),
                 canActivate: [authGuard],
             },
             {
                 path: 'board',
-                component: ContentBoard,
+                loadComponent: () => import('./components/content-board/content-board').then((c) => c.ContentBoard),
                 canActivate: [authGuard],
             },
             {
                 path: 'contacts',
-                component: ContentContacts,
+                loadComponent: () =>
+                    import('./components/content-contacts/content-contacts').then((c) => c.ContentContacts),
                 canActivate: [authGuard],
             },
             {
                 path: 'help',
-                component: ContentHelp,
+                loadComponent: () => import('./components/content-help/content-help').then((c) => c.ContentHelp),
             },
             {
                 path: 'privacy-policy',
-                component: ContentPrivacy,
+                loadComponent: () =>
+                    import('./components/content-privacy/content-privacy').then((c) => c.ContentPrivacy),
             },
             {
                 path: 'legal-notice',
-                component: ContentLegal,
+                loadComponent: () => import('./components/content-legal/content-legal').then((c) => c.ContentLegal),
             },
         ],
     },
