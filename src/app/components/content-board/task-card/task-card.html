@@ -1,14 +1,12 @@
 <section #taskCard class="task-card" (click)="onTaskClick()">
     <div class="label-wrapper">
-        <app-task-label
-            [category]="task().category"
-            [useClamp]="true"
-        ></app-task-label>
+        <app-task-label [category]="task().category" [useClamp]="true"></app-task-label>
         <button
             type="button"
             cdkOverlayOrigin
             #origin="cdkOverlayOrigin"
             class="btn-status-menu"
+            [attr.aria-label]="'Change status for ' + task().title"
             (keyup.enter)="toggleMenu($event)"
             (click)="toggleMenu($event)"
             (keydown.escape)="hideMenu($event)"
@@ -59,6 +57,11 @@
     <div class="task-body">
         <p class="task-title">{{ task().title }}</p>
         <p class="task-description">
+            @if (task().attachments.length > 0) {
+                <span
+                    ><img class="attachment-marker" src="./assets/icons/attachment.svg" alt="attachment marker"
+                /></span>
+            }
             {{ task().description }}
         </p>
     </div>
@@ -89,7 +92,7 @@
                 ></app-ic-contact>
             }
         </div>
-        <img class="prio" src="./assets/icons/{{ task().priority }}.svg" aria-hidden="true" />
+        <img class="prio" src="./assets/icons/{{ task().priority }}.svg" alt="" aria-hidden="true" />
     </div>
 </section>
 
@@ -112,6 +115,7 @@
         ngMenu
         #statusMenu="ngMenu"
         class="status-menu"
+        [attr.aria-label]="'Move ' + task().title + ' to another status'"
         [class.grow]="showMenu()"
         [class.shrink]="!showMenu()"
         [class.menu-flipped]="flipMenu()"
@@ -128,7 +132,7 @@
                         (click)="moveTo(Status.todo)"
                         (keydown.enter)="moveTo(Status.todo)"
                     >
-                        <img src="./assets/icons/status-todo.svg" aria-hidden="true" />
+                        <img src="./assets/icons/status-todo.svg" alt="" aria-hidden="true" />
                         <p>To do</p>
                     </div>
                 }
@@ -140,7 +144,7 @@
                         (click)="moveTo(Status.progress)"
                         (keydown.enter)="moveTo(Status.progress)"
                     >
-                        <img src="./assets/icons/status-progress.svg" aria-hidden="true" />
+                        <img src="./assets/icons/status-progress.svg" alt="" aria-hidden="true" />
                         <p>In progress</p>
                     </div>
                 }
@@ -152,7 +156,7 @@
                         (click)="moveTo(Status.await)"
                         (keydown.enter)="moveTo(Status.await)"
                     >
-                        <img src="./assets/icons/status-await.svg" aria-hidden="true" />
+                        <img src="./assets/icons/status-await.svg" alt="" aria-hidden="true" />
                         <p>Await feedback</p>
                     </div>
                 }
@@ -164,7 +168,7 @@
                         (click)="moveTo(Status.done)"
                         (keydown.enter)="moveTo(Status.done)"
                     >
-                        <img src="./assets/icons/status-done.svg" aria-hidden="true" />
+                        <img src="./assets/icons/status-done.svg" alt="" aria-hidden="true" />
                         <p>Done</p>
                     </div>
                 }

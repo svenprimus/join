@@ -7,11 +7,18 @@
     type="text"
     class="combobox-search-input"
     name="combobox-search-input"
+    aria-label="Assigned to"
     placeholder="Select contacts to assign"
     autocomplete="off"
     (click)="popupExpanded.set(!popupExpanded())"
 />
-<img class="dropdown-arrow" src="./assets/icons/arrow-drop-down.svg" [class.turn]="popupExpanded()" />
+<img
+    class="dropdown-arrow"
+    src="./assets/icons/arrow-drop-down.svg"
+    alt=""
+    aria-hidden="true"
+    [class.turn]="popupExpanded()"
+/>
 <ng-template
     [cdkConnectedOverlay]="{ origin: combobox.element, usePopover: 'inline', matchWidth: true }"
     [cdkConnectedOverlayOpen]="popupExpanded()"

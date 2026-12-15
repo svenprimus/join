@@ -1,9 +1,9 @@
 <img class="logo-mobile show-mobile" src="./assets/icons/favicon-dark.svg" alt="join logo" />
 <h5 class="header-title">Kanban Project Management Tool</h5>
 @if (authService.isSignedIn()) {
-    <nav class="header-nav">
-        <button class="btn-help" (click)="goToPage('help')">
-            <img src="./assets/icons/help.svg" alt="help-icon" />
+    <nav class="header-nav" aria-label="Header navigation">
+        <button class="btn-help" aria-label="Help" (click)="goToPage('help')">
+            <img src="./assets/icons/help.svg" alt="" aria-hidden="true" />
         </button>
         <app-ic-contact
             type="button"
@@ -13,6 +13,9 @@
             (keyup.enter)="toggleMenu()"
             (keyup.escape)="hideMenu()"
             class="header-user"
+            role="button"
+            aria-label="Open user menu"
+            aria-haspopup="menu"
             [name]="userName()"
             [isHeader]="true"
             tabindex="0"
@@ -28,7 +31,14 @@
         (overlayOutsideClick)="hideMenu()"
         (detach)="hideMenu()"
     >
-        <menu ngMenu #headerMenu="ngMenu" class="user-menu" [class.move-out]="!showMenu()" [class.move-in]="showMenu()">
+        <menu
+            ngMenu
+            #headerMenu="ngMenu"
+            class="user-menu"
+            aria-label="User menu"
+            [class.move-out]="!showMenu()"
+            [class.move-in]="showMenu()"
+        >
             <ng-template ngMenuContent>
                 <li
                     ngMenuItem

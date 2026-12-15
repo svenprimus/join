@@ -29,7 +29,7 @@ export class IcContact {
     /**
      * Compute up to two initials letters when name changes. It is first letter of first and (if existing) second name.
      */
-    initials = computed(() => {
+    readonly initials = computed(() => {
         const words: string[] = this.name()
             .toUpperCase()
             .split(' ')
@@ -40,7 +40,7 @@ export class IcContact {
     /**
      * Set icon collor based on hash from name string.
      */
-    colorStr = computed(() => {
+    readonly colorStr = computed(() => {
         return iconColors[this.getColorIndex(this.name())];
     });
 

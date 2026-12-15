@@ -3,6 +3,7 @@
     [class.enable-shadow]="enableShadow()"
     [class.is-header]="isHeader()"
     [style.background-color]="isHeader() ? 'transparent' : isDummy() || initials() === '' ? '#d1d1d1' : colorStr()"
+    aria-label="profile image"
 >
     <p [class.d-none]="isDummy() || initials() === ''" class="ic-contact__p">{{ initials() }}</p>
     <img [class.d-none]="!isDummy() && initials() !== ''" src="./assets/icons/person-white.svg" alt="person symbol" />

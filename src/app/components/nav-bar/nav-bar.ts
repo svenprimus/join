@@ -11,8 +11,8 @@ import { Authentication } from '../../services/authentication';
     templateUrl: './nav-bar.html',
 })
 export class NavBar {
-    navigateService = inject(TrackableNavigate);
-    authService = inject(Authentication);
+    readonly navigateService = inject(TrackableNavigate);
+    readonly authService = inject(Authentication);
     private readonly router = inject(Router);
     private readonly activeUrl = signal<string>('');
 

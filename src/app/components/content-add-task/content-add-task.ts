@@ -1,4 +1,4 @@
-import { Component, computed, inject, Input, input, signal, viewChild } from '@angular/core';
+import { Component, computed, inject, input, signal, viewChild } from '@angular/core';
 import { ButtonPriority } from '../elements/button-priority/button-priority';
 import { ComboboxCategory } from '../elements/combobox-category/combobox-category';
 import { ComboboxAssignUser } from '../elements/combobox-assign-user/combobox-assign-user';
@@ -15,6 +15,9 @@ import { Priority, Status } from '../../interfaces/enums';
 import { TasksService } from '../../services/tasks-service';
 import { ContactDialog } from '../../services/contact-dialog';
 import { Router } from '@angular/router';
+import { Filepicker } from '../elements/filepicker/filepicker';
+import { Filepreview } from '../elements/filepreview/filepreview';
+import { IImageAttachment, IImageMetadata } from '../../interfaces/iattachement';
 
 @Component({
     imports: [
@@ -25,29 +28,35 @@ import { Router } from '@angular/router';
         Subtask,
         ReactiveFormsModule,
         ButtonPrimary,
+        Filepicker,
+        Filepreview,
     ],
     selector: 'app-content-add-task',
     styleUrl: './content-add-task.scss',
     templateUrl: './content-add-task.html',
 })
 export class ContentAddTask {
-    contactService = inject(ContactService);
-    tasksService = inject(TasksService);
-    customValidator = inject(CustomValidators);
-    contactDialog = inject(ContactDialog);
-    router = inject(Router);
-    requestedStatus = input<Status>(Status.todo);
-    comboboxUsers = signal<IUser[]>([]);
-    selectedUserIds = signal<number[]>([]);
-    IncomingSubtasks = signal<ISubtask[]>([]);
-    IncomingCategory = signal<string>('');
-    IncomingPriority = signal<string>('');
-    isCategoryTouched = signal<boolean>(false);
-    readonly categoryComp = viewChild(ComboboxCategory);
-    readonly assignUserComp = viewChild(ComboboxAssignUser);
-    readonly subtaskComp = viewChild(Subtask);
-    readonly priorityBtnComp = viewChild(ButtonPriority);
+    readonly requestedStatus = input<Status>(Status.todo);
 
+    private readonly contactService = inject(ContactService);
+    private readonly tasksService = inject(TasksService);
+    private readonly customValidator = inject(CustomValidators);
+    private readonly contactDialog = inject(ContactDialog);
+    private readonly router = inject(Router);
+
+    private readonly comboboxUsers = signal<IUser[]>([]);
+    private readonly selectedUserIds = signal<number[]>([]);
+    private readonly IncomingSubtasks = signal<ISubtask[]>([]);
+    private readonly IncomingCategory = signal<string>('');
+    private readonly IncomingPriority = signal<string>('');
+    private readonly isCategoryTouched = signal<boolean>(false);
+    private readonly isWaiting = signal<boolean>(false);
+    private readonly images = signal<IImageAttachment[]>([]);
+
+    private readonly categoryComp = viewChild(ComboboxCategory);
+    private readonly assignUserComp = viewChild(ComboboxAssignUser);
+    private readonly subtaskComp = viewChild(Subtask);
+    private readonly priorityBtnComp = viewChild(ButtonPriority);
     readonly isPopupOpen = computed(() => this.categoryComp()?.popupExpanded() ?? false);
 
     /**
@@ -120,6 +129,19 @@ export class ContentAddTask {
      * and closes the task dialog.
      */
     async submitForm() {
+        const newTask = this.constructTask();
+        this.isWaiting.set(true);
+
+        try {
+            await this.tasksService.addApiTask(newTask, this.images());
+            this.router.navigate(['/board']);
+            this.contactDialog.close();
+        } finally {
+            this.isWaiting.set(false);
+        }
+    }
+
+    constructTask(): Task {
         const formValues = this.addTaskForm.value;
 
         const newTask = new Task({
@@ -131,11 +153,18 @@ export class ContentAddTask {
             status: this.requestedStatus() as Status,
             user_ids: this.selectedUserIds(),
             subtasks: this.IncomingSubtasks(),
+            attachments: this.getMetaData(),
         });
-        await this.tasksService.addApiTask(newTask);
-        this.router.navigate(['/board']);
+        return newTask;
+    }
 
-        this.contactDialog.close();
+
+    /**
+     * Get the meta data from all currently local attached images.
+     * @returns IImageMetadata[] 
+     */
+    getMetaData(): IImageMetadata[] {
+        return this.images().map(({ blob, previewUrl, ...metadata }) => metadata);
     }
 
     /**
@@ -150,5 +179,16 @@ export class ContentAddTask {
         this.categoryComp()?.requestReset();
         this.isCategoryTouched.set(false);
         this.priorityBtnComp()?.toggleActiveState('medium');
+        this.deleteAllFiles();
+    }
+
+    /**
+     * Delete all currently local attached images.
+     */
+    deleteAllFiles() {
+        this.images().forEach((image) => {
+            URL.revokeObjectURL(image.previewUrl);
+        });
+        this.images.set([]);
     }
 }

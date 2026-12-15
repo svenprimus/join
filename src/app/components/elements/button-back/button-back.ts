@@ -8,7 +8,7 @@ import { TrackableNavigate } from '../../../services/trackable-navigate';
     templateUrl: './button-back.html',
 })
 export class ButtonBack {
-    private navigateService = inject(TrackableNavigate);
+    private readonly navigateService = inject(TrackableNavigate);
     
     /**
      * Navigate back by trackable router navigation.

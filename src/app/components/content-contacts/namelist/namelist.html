@@ -18,6 +18,8 @@
                     [class.selected]="dbService.selectedUserID() === user.id"
                     class="user-item"
                     [attr.id]="'user-' + user.id"
+                    role="button"
+                    [attr.aria-label]="'View contact: ' + user.name"
                     (click)="selectUser(user.id)"
                     (keyup.enter)="selectUser(user.id)"
                     tabindex="0"

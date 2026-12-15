@@ -11,13 +11,13 @@ import { Authentication } from '../../services/authentication';
     templateUrl: './log-in.html',
 })
 export class LogIn {
-    navigateService = inject(TrackableNavigate);
-    authentication = inject(Authentication);
-    loginError = signal(false);
-    passwordVisible = signal(false);
-    static introPlayed: boolean = false;
-    introPlayed = LogIn.introPlayed;
+    private readonly navigateService = inject(TrackableNavigate);
+    private readonly authentication = inject(Authentication);
+    private readonly loginError = signal(false);
+    readonly passwordVisible = signal(false);
     static savedFormData: any = null;
+    static introPlayed: boolean = false;
+    readonly introPlayed = LogIn.introPlayed;
 
     /**
      * Restores previously saved form data when the component is initialized.

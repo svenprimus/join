@@ -10,13 +10,13 @@ import { CustomValidators } from '../../../services/custom-validators';
     templateUrl: './subtask.html',
 })
 export class Subtask {
-    customValidator = inject(CustomValidators);
-    subtaskItems: ISubtask[] = [];
-    subtaskOutput = output<ISubtask[]>();
-    initialSubtasks = input<ISubtask[]>([]);
-    duplicateExists = signal<boolean>(false);
+    private readonly customValidator = inject(CustomValidators);
+    private subtaskItems: ISubtask[] = [];
+    readonly subtaskOutput = output<ISubtask[]>();
+    readonly initialSubtasks = input<ISubtask[]>([]);
+    private readonly duplicateExists = signal<boolean>(false);
 
-    subtaskEntry = new FormControl('', {
+    private readonly subtaskEntry = new FormControl('', {
         validators: [Validators.minLength(1), this.customValidator.containsOnlyWhitespaceValidator()],
     });
 

@@ -3,7 +3,7 @@
 .header-content-wrapper {
     display: flex;
     flex-direction: column;
-    width: 100%;
+    width: calc(100% - $width-nav-desktop);
     height: 100%;
     min-height: $height-header;
     flex: 1 1 $height-header;
@@ -17,6 +17,7 @@
 .router-outlet-wrapper {
     flex: 1;
     min-height: 0;
+    max-width: calc($content-limitation - $width-nav-desktop);
 }
 
 :host {
@@ -36,5 +37,6 @@
 @media screen and (max-width: $media-m) {
     .header-content-wrapper {
         order: -1;
+        width: 100%;
     }
 }

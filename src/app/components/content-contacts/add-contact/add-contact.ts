@@ -15,10 +15,10 @@ import { CustomValidators } from '../../../services/custom-validators';
 })
 export class AddContact {
     /** Service for managing contacts and communicating with the Supabase database. */
-    supabaseService = inject(ContactService);
-    validatorService = inject(CustomValidators);
-    dialogService = inject(ContactDialog);
-    dialog = viewChild<ElementRef<HTMLDialogElement>>('addContact');
+    private readonly supabaseService = inject(ContactService);
+    private readonly validatorService = inject(CustomValidators);
+    private readonly dialogService = inject(ContactDialog);
+    private readonly dialog = viewChild<ElementRef<HTMLDialogElement>>('addContact');
     avatarName = '';
 
     /**

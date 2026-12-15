@@ -1,11 +1,11 @@
 @use '../../../../public/styles/abstract/variables.scss' as *;
 @use '../../../../public/styles/abstract/functions.scss' as *;
 @use '../../../../public/styles/abstract/mixin.scss' as *;
-@use '../../../../public/styles/abstract/keyframes.scss' as *;
 @use '../../../../public/styles/abstract/helpers.scss' as *;
 
 :host {
-    padding-inline: clamp-px(15, 50, 1440, 850);
+    padding-right: clamp-px(15, 50, 1440, 850);
+    padding-left: $width-board-padding-outer;
     padding-block: clamp(24px, calc((100svh - 650px) * 56 / 200 + 24px), 80px);
     max-width: calc(1440px - $width-nav-desktop);
     margin-right: 5px;
@@ -58,7 +58,7 @@ section {
     max-height: 168px;
     transition: 0.2s ease;
     cursor: pointer;
-    
+
     &:hover {
         background-color: $color-base;
         h5,
@@ -231,6 +231,25 @@ h1 {
         animation-name: splashScreen;
         animation-duration: 2.5s;
         animation-fill-mode: forwards;
+    }
+
+    @keyframes splashScreen {
+        0% {
+            opacity: 1;
+            visibility: visible;
+        }
+        25% {
+            opacity: 1;
+            visibility: visible;
+        }
+        50% {
+            opacity: 1;
+            visibility: visible;
+        }
+        100% {
+            opacity: 0;
+            visibility: hidden;
+        }
     }
 
     .welcome-hide {

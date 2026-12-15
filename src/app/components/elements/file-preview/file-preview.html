@@ -1,0 +1,26 @@
+<figure
+    tabindex="0"
+    role="button"
+    (click)="clickedId.emit(image().id)"
+    [attr.aria-label]="'Open image: ' + image().name"
+>
+    <img [src]="image().previewUrl" [alt]="image().name" />
+    <figcaption>
+        <span class="filename">{{ image().name }}</span>
+    </figcaption>
+    @if (downloadable()) {
+        <div class="button-wrapper">
+            <button (click)="$event.stopPropagation(); downloadFile()" [attr.aria-label]="'Download ' + image().name">
+                <img src="./assets/icons/download.svg" alt="" aria-hidden="true" />
+            </button>
+        </div>
+    }
+    @if (deletable() && !downloadable()) {
+        <div class="button-wrapper">
+            <button (click)="$event.stopPropagation(); deleteFile()" [attr.aria-label]="'Delete ' + image().name">
+                <img src="./assets/icons/delete-white.svg" alt="" aria-hidden="true" />
+            </button>
+        </div>
+    }
+</figure>
+<span class="on-hover" aria-hidden="true">{{ image().name }}</span>

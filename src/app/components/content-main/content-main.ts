@@ -7,10 +7,11 @@ import { EditContact } from '../content-contacts/edit-contact/edit-contact';
 import { AddTask } from '../content-board/add-task/add-task';
 import { DetailView } from '../content-board/detail-view/detail-view';
 import { EditTask } from '../content-board/edit-task/edit-task';
+import { Viewer } from '../viewer/viewer';
 
 
 @Component({
-  imports: [RouterOutlet, NavBar, Header, AddContact, EditContact, AddTask, DetailView, EditTask],
+  imports: [RouterOutlet, NavBar, Header, AddContact, EditContact, AddTask, DetailView, EditTask, Viewer],
   selector: 'app-content-main',
   styleUrl: './content-main.scss',
   templateUrl: './content-main.html',

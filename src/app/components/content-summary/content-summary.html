@@ -1,10 +1,10 @@
 <header>
-    <h3>Join 360</h3>
+    <h3 id="summary-heading">Join 360</h3>
     <hr />
     <h4>Key Metrics at a Glance</h4>
 </header>
-<section>
-    <div class="statistics-container">
+<section aria-labelledby="summary-heading">
+    <div class="statistics-container" role="group" aria-label="Task summary metrics">
         <div class="box box-todo" (click)="navService.goTo('board')">
             <div class="icon-container"></div>
             <div class="info-container">

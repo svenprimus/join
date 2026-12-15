@@ -4,25 +4,34 @@
         class="subtask-general-input"
         type="text"
         placeholder="Add new subtask"
+        aria-label="New subtask"
         [formControl]="subtaskEntry"
         (keydown.enter)="confirm(true)"
         (keyup)="subtaskExists(subtaskEntry.value!)"
     />
     @if (subtaskEntry.value && !duplicateExists()) {
         <div class="btn-container">
-            <button (click)="cancel()"><img src="./assets/icons/close.svg" alt="close icon" /></button>
+            <button type="button" aria-label="Cancel subtask" (click)="cancel()">
+                <img src="./assets/icons/close.svg" alt="" aria-hidden="true" />
+            </button>
             <hr />
-            <button (click)="confirm(false)"><img src="./assets/icons/check-black.svg" alt="check icon" /></button>
+            <button type="button" aria-label="Add subtask" (click)="confirm(false)">
+                <img src="./assets/icons/check-black.svg" alt="" aria-hidden="true" />
+            </button>
         </div>
     }
     @if (subtaskEntry.value && duplicateExists()) {
         <div class="btn-container">
-            <button (click)="cancel()"><img src="./assets/icons/close.svg" alt="close icon" /></button>
+            <button type="button" aria-label="Cancel subtask" (click)="cancel()">
+                <img src="./assets/icons/close.svg" alt="" aria-hidden="true" />
+            </button>
             <hr />
-            <button (click)="confirm(true)"><img src="./assets/icons/check-black.svg" alt="check icon" /></button>
+            <button type="button" aria-label="Add duplicate subtask" (click)="confirm(true)">
+                <img src="./assets/icons/check-black.svg" alt="" aria-hidden="true" />
+            </button>
         </div>
     }
-    <div class="duplicate-warn">
+    <div class="duplicate-warn" role="status" aria-live="polite">
         @if (duplicateExists()) {
             <p>Warning: Subtask already exists, continue?</p>
         }
@@ -40,6 +49,7 @@
                     class="subtask-item-input"
                     type="text"
                     [value]="entry.title"
+                    [attr.aria-label]="'Subtask: ' + entry.title"
                     #inputRef
                     disabled
                     (keydown.enter)="
@@ -48,21 +58,31 @@
                 />
 
                 <div class="btn-entry-container" #btnEditContainer>
-                    <button (click)="openEdit(btnEditContainer, btnEntryEditContainer, inputRef)">
-                        <img src="./assets/icons/edit.svg" alt="edit icon" />
+                    <button
+                        type="button"
+                        [attr.aria-label]="'Edit subtask: ' + entry.title"
+                        (click)="openEdit(btnEditContainer, btnEntryEditContainer, inputRef)"
+                    >
+                        <img src="./assets/icons/edit.svg" alt="" aria-hidden="true" />
                     </button>
                     <hr />
-                    <button (click)="delete($index)"><img src="./assets/icons/delete.svg" alt="delete icon" /></button>
+                    <button type="button" [attr.aria-label]="'Delete subtask: ' + entry.title" (click)="delete($index)">
+                        <img src="./assets/icons/delete.svg" alt="" aria-hidden="true" />
+                    </button>
                 </div>
 
                 <div class="btn-entry-edit-container d-none" #btnEntryEditContainer>
                     <button
+                        type="button"
+                        [attr.aria-label]="'Save subtask: ' + entry.title"
                         (click)="saveEdit($index, inputRef.value, btnEditContainer, btnEntryEditContainer, inputRef)"
                     >
-                        <img src="./assets/icons/check-black.svg" alt="check icon" />
+                        <img src="./assets/icons/check-black.svg" alt="" aria-hidden="true" />
                     </button>
                     <hr />
-                    <button (click)="delete($index)"><img src="./assets/icons/delete.svg" alt="delete icon" /></button>
+                    <button type="button" [attr.aria-label]="'Delete subtask: ' + entry.title" (click)="delete($index)">
+                        <img src="./assets/icons/delete.svg" alt="" aria-hidden="true" />
+                    </button>
                 </div>
             </div>
         </li>

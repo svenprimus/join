@@ -16,16 +16,17 @@ dialog {
 }
 
 .animation-wrapper {
-    width: 525px;
+    width: min(525px, 100vw);
     height: auto;
     max-height: 95%;
-    max-width: 1212px;
+    max-width: 1212px, 300px;
     margin: auto;
     border: none;
     background: white;
     border-radius: 30px;
     box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.4);
     @include scrollbar-light(4, 10);
+
 }
 
 .dialog_wrapper {
@@ -148,6 +149,10 @@ dialog {
     }
 }
 
+.attachment-title {
+    margin-bottom: 8px;
+}
+
 .subtasks {
     margin-bottom: 24px;
 
@@ -249,6 +254,29 @@ dialog {
     font-weight: 400;
     color: $color-menu;
     text-align: start;
+}
+
+.spinn-wrapper {
+    height: $height-file-preview;
+
+    app-spinner {
+        width: 32px;
+        height: 32px;
+        opacity: 0.5;
+    }
+}
+
+.spinn-wrapper-delete {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: auto;
+    width: 54px;
+
+    app-spinner {
+        width: 24px;
+        height: 24px;
+    }
 }
 
 @media screen and (max-width: $media-sm) {

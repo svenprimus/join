@@ -1,11 +1,14 @@
 <div class="component-container">
-    <h3>Add Task</h3>
-    <form [formGroup]="addTaskForm">
+    <h3 id="add-task-heading">Add Task</h3>
+    <form [formGroup]="addTaskForm" aria-labelledby="add-task-heading">
         <div class="wrapper">
             <div class="left-wrapper">
                 <div class="input-container">
-                    <p>Title<span class="mandatory-color">*</span></p>
+                    <label class="field-label" for="addTaskTitle"
+                        >Title<span class="mandatory-color" aria-hidden="true">*</span></label
+                    >
                     <input
+                        id="addTaskTitle"
                         name="addTaskTitle"
                         type="text"
                         placeholder="Enter a title"
@@ -16,7 +19,7 @@
                             (addTaskForm.controls.title.touched || addTaskForm.controls.title.dirty)
                         "
                     />
-                    <div class="check-wrapper">
+                    <div class="check-wrapper" role="status" aria-live="polite">
                         @if (
                             (addTaskForm.controls.title.hasError('required') ||
                                 addTaskForm.controls.title.hasError('whitespace')) &&
@@ -28,18 +31,42 @@
                 </div>
 
                 <div class="input-container">
-                    <p>Description</p>
+                    <label class="field-label" for="descriptionText">Description</label>
                     <textarea
+                        id="descriptionText"
                         name="descriptionText"
                         type="text"
                         placeholder="Enter a description"
                         formControlName="description"
                     ></textarea>
                 </div>
-
+                <div class="input-container m20" role="group" aria-labelledby="add-task-priority-label">
+                    <p id="add-task-priority-label">Priority</p>
+                    <app-button-priority (priorityOutput)="importPriority($event)" />
+                </div>
+                <div class="input-container m20" role="group" aria-labelledby="add-task-attachments-label">
+                    <p id="add-task-attachments-label">Attachments</p>
+                    <div class="attachment-container">
+                        <p class="hint">Allowed files: JPEG, PNG and WebP</p>
+                        <button class="btn-delete" (click)="deleteAllFiles()">
+                            <img src="./assets/icons/delete.svg" alt="" aria-hidden="true" />
+                            <span class="hint cb">Delete all</span>
+                        </button>
+                    </div>
+                    <app-filepicker [(images)]="images"></app-filepicker>
+                    @if (images().length > 0) {
+                        <app-filepreview [(images)]="images" [deletable]="true"></app-filepreview>
+                    }
+                </div>
+            </div>
+            <hr class="breakline" />
+            <div class="right-wrapper">
                 <div class="input-container">
-                    <p>Date<span class="mandatory-color">*</span></p>
+                    <label class="field-label" for="addTaskDate"
+                        >Date<span class="mandatory-color" aria-hidden="true">*</span></label
+                    >
                     <input
+                        id="addTaskDate"
                         name="addTaskDate"
                         type="date"
                         class="date-input"
@@ -51,7 +78,7 @@
                             addTaskForm.controls.date.hasError('date in past')
                         "
                     />
-                    <div class="check-wrapper">
+                    <div class="check-wrapper" role="status" aria-live="polite">
                         @if (
                             addTaskForm.controls.date.hasError('required') &&
                             (addTaskForm.controls.date.touched || addTaskForm.controls.date.dirty)
@@ -63,17 +90,8 @@
                         }
                     </div>
                 </div>
-            </div>
-            <hr class="breakline" />
-
-            <div class="right-wrapper">
-                <div class="input-container">
-                    <p>Priority</p>
-                    <app-button-priority (priorityOutput)="importPriority($event)" />
-                </div>
-
-                <div class="input-container">
-                    <p>Assigned to</p>
+                <div class="input-container" role="group" aria-labelledby="add-task-assigned-label">
+                    <p id="add-task-assigned-label">Assigned to</p>
                     <app-combobox-assign-user (selectedUser)="assignedUsers($event)"></app-combobox-assign-user>
                     <div class="userIconContainer">
                         @for (user of comboboxUsers().slice(0, 3); track $index) {
@@ -84,31 +102,33 @@
                         }
                     </div>
                 </div>
-                <div class="category-input-container fixed-height">
-                    <p>Category<span class="mandatory-color">*</span></p>
+                <div class="category-input-container fixed-height" aria-labelledby="add-task-category-label">
+                    <p id="add-task-category-label">Category<span class="mandatory-color">*</span></p>
                     <app-combobox-category
                         (categoryOutput)="importCategory($event)"
                         (touched)="isCategoryTouched.set(true)"
                         [class.error-input]="IncomingCategory() == '' && isCategoryTouched() && !isPopupOpen()"
                     >
                     </app-combobox-category>
-                    <div class="check-wrapper">
+                    <div class="check-wrapper" role="status" aria-live="polite">
                         @if (IncomingCategory() == '' && isCategoryTouched() && !isPopupOpen()) {
                             <p class="form-check">Please select a category.</p>
                         }
                     </div>
                 </div>
 
-                <div class="input-container">
-                    <p>Subtasks</p>
+                <div class="input-container m20" role="group" aria-labelledby="add-task-subtasks-label">
+                    <p id="add-task-subtasks-label">Subtasks</p>
                     <app-subtask (subtaskOutput)="importSubtasks($event)"></app-subtask>
-                    <p class="desktop-d-none"><span class="mandatory-color">*</span> This field is required</p>
+                    <p class="desktop-d-none">
+                        <span class="mandatory-color" aria-hidden="true">*</span> This field is required
+                    </p>
                 </div>
             </div>
         </div>
     </form>
     <div class="add-task-footer">
-        <p class="mobile-d-none"><span class="mandatory-color">*</span> This field is required</p>
+        <p class="mobile-d-none"><span class="mandatory-color" aria-hidden="true">*</span> This field is required</p>
         <div class="finalize-btn-container">
             <app-button-primary [small]="true" class="cancel-btn" [typeStr]="'cancel'" (click)="clearForm()"
                 >Clear</app-button-primary
@@ -120,7 +140,8 @@
                 class="create-btn"
                 [buttonType]="'submit'"
                 [typeStr]="'createTask'"
-                [isDisabled]="!isTaskValid()"
+                [isDisabled]="!isTaskValid() || isWaiting()"
+                [spin]="isWaiting()"
                 >Create Task</app-button-primary
             >
         </div>

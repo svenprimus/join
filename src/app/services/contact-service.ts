@@ -7,14 +7,14 @@ import { TasksService } from './tasks-service';
 
 @Service()
 export class ContactService {
-    supabase = inject(SupabaseService).supabase;
-    toastService = inject(Toast);
-    taskService = inject(TasksService);
+    private readonly supabase = inject(SupabaseService).supabase;
+    private readonly toastService = inject(Toast);
+    private readonly taskService = inject(TasksService);
     userList: IUser[] = [];
 
-    users = signal<IUser[]>([]);
-    selectedUserID = signal<number | null>(null);
-    shouldScrollToSelectedUser = signal<boolean>(false);
+    readonly users = signal<IUser[]>([]);
+    readonly selectedUserID = signal<number | null>(null);
+    readonly shouldScrollToSelectedUser = signal<boolean>(false);
 
     /**
      * Fetch and sort users.
@@ -179,7 +179,7 @@ export class ContactService {
         if (error) {
             return false;
         }
-		return true;
+        return true;
     }
 
     /**

@@ -8,14 +8,14 @@ import { IUser } from '../interfaces/iuser';
 import { TrackableNavigate } from './trackable-navigate';
 @Service()
 export class Authentication {
-    client = inject(SupabaseService);
-    contactService = inject(ContactService);
-    toastService = inject(Toast);
-    navService = inject(TrackableNavigate);
-    dbService = inject(ContactService);
+    private readonly client = inject(SupabaseService);
+    private readonly contactService = inject(ContactService);
+    private readonly toastService = inject(Toast);
+    private readonly navService = inject(TrackableNavigate);
+    private readonly dbService = inject(ContactService);
 
-    readonly initialized = signal<boolean>(false);
-    readonly session = signal<Session | null>(null);
+    private readonly initialized = signal<boolean>(false);
+    private readonly session = signal<Session | null>(null);
     readonly currentUser = signal<IUser | undefined>(undefined);
 
     readonly isSignedIn = computed<boolean>(() => {

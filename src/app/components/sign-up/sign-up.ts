@@ -13,11 +13,11 @@ import { ButtonBack } from '../elements/button-back/button-back';
     templateUrl: './sign-up.html',
 })
 export class SignUp {
-    navigateService = inject(TrackableNavigate);
-    validatorService = inject(CustomValidators);
-    authentication = inject(Authentication);
-    signUpPasswordVisible = signal(false);
-    confirmPasswordVisible = signal(false);
+    private readonly navigateService = inject(TrackableNavigate);
+    private readonly validatorService = inject(CustomValidators);
+    private readonly authentication = inject(Authentication);
+    readonly signUpPasswordVisible = signal(false);
+    readonly confirmPasswordVisible = signal(false);
     static savedFormData: any = null;
 
     constructor() {

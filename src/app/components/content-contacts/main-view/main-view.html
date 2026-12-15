@@ -43,15 +43,15 @@
             <h2 [style.--char-count]="selectedUser()?.name.length">
                 {{ selectedUser()?.name | titlecase }}
                 <span [class.d-none]="!selectedUser()?.uid"
-                    ><img class="registered" src="./assets/icons/registered.svg"
+                    ><img class="registered" src="./assets/icons/registered.svg" alt="Registered account"
                 /></span>
             </h2>
             <div class="button-container mobile-d-none">
                 <button (click)="dialogService.open('edit', selectedUser())">
-                    <p class="button-text"><img src="./assets/icons/edit.svg" alt="Edit Icon" />Edit</p>
+                    <p class="button-text"><img src="./assets/icons/edit.svg" alt="" aria-hidden="true" />Edit</p>
                 </button>
                 <button (click)="showConfirm.set(true)" [disabled]="!disableDelete()">
-                    <p class="button-text"><img src="./assets/icons/delete.svg" alt="Delete Icon" />Delete</p>
+                    <p class="button-text"><img src="./assets/icons/delete.svg" alt="" aria-hidden="true" />Delete</p>
                 </button>
             </div>
         </div>
@@ -68,10 +68,11 @@
     cdkOverlayOrigin
     #origin="cdkOverlayOrigin"
     class="mobile-menu-btn"
+    aria-label="Contact actions"
     (click)="toggleMenu()"
     (keydown.escape)="hideMenu()"
 >
-    <img src="./assets/icons/three-dot.svg" alt="Edit Icon" />
+    <img src="./assets/icons/three-dot.svg" alt="" aria-hidden="true" />
 </button>
 <app-popup-confirm [show]="showConfirm()" (done)="showConfirm.set(false)" [callbackOkay]="deleteUser.bind(this)"
     >Do you really want to delete?

@@ -1,29 +1,35 @@
-import { Component, computed, effect, ElementRef, inject, input, viewChild } from '@angular/core';
+import { Component, computed, effect, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { ContactDialog } from '../../../services/contact-dialog';
 import { Tasklabel } from '../../elements/task-label/task-label';
 import { ITask } from '../../../interfaces/itask';
-import { Status } from '../../../interfaces/enums';
 import { IcContact } from '../../elements/ic-contact/ic-contact';
 import { ContactService } from '../../../services/contact-service';
 import { TasksService } from '../../../services/tasks-service';
 import { Task } from '../../models/task';
 import { TitleCasePipe } from '@angular/common';
 import { Toast, ToastType } from '../../../services/toast';
+import { Filepreview } from '../../elements/filepreview/filepreview';
+import { StorageService } from '../../../services/storage-service';
+import { Spinner } from '../../elements/spinner/spinner';
 
 @Component({
-    imports: [Tasklabel, IcContact, TitleCasePipe],
+    imports: [Tasklabel, IcContact, TitleCasePipe, Filepreview, Spinner],
     selector: 'app-detail-view',
     styleUrl: './detail-view.scss',
     templateUrl: './detail-view.html',
 })
 export class DetailView {
-    contactService = inject(ContactService);
-    taskService = inject(TasksService);
-    dialogService = inject(ContactDialog);
-    dialog = viewChild<ElementRef<HTMLDialogElement>>('taskdetail');
-    subtaskUpdateQueue: Promise<void> = Promise.resolve();
-    readonly task = computed(() => this.dialogService.selectedTask());
-    toastService = inject(Toast);
+    private readonly contactService = inject(ContactService);
+    private readonly taskService = inject(TasksService);
+    private readonly dialogService = inject(ContactDialog);
+    private readonly toastService = inject(Toast);
+    private readonly storageService = inject(StorageService);
+
+    private readonly dialog = viewChild<ElementRef<HTMLDialogElement>>('taskdetail');
+    private readonly task = computed(() => this.dialogService.selectedTask());
+    private readonly isDeleting = signal<boolean>(false);
+    
+    private subtaskUpdateQueue: Promise<void> = Promise.resolve();
 
     /**
      * Returns all users assigned to the currently selected task.
@@ -60,6 +66,7 @@ export class DetailView {
         }
         const element = dialogRef.nativeElement;
         if (isOpen && !element.open) {
+            this.loadThumbnails();
             element.showModal();
         }
         if (!isOpen && element.open) {
@@ -67,6 +74,20 @@ export class DetailView {
                 element.close();
             }, 300);
         }
+    }
+
+    /**
+     * Clear current thumbnails and load fresh set from storage
+     */
+    loadThumbnails() {
+        const task = this.task();
+
+        this.storageService.thumbnails.set([]);
+        if (!task) {
+            return;
+        }
+
+        this.storageService.loadThumbnails(task.id, task.attachments);
     }
 
     /**
@@ -86,9 +107,11 @@ export class DetailView {
      * @param id - ID of the task to be deleted.
      */
     async deleteApiTask(id: number) {
+        this.isDeleting.set(true);
         this.toastService.setTypeMatch(ToastType.deleteTask);
         await this.taskService.deleteApiTask(id);
         this.dialogService.close();
+        this.isDeleting.set(false);
     }
 
     /**

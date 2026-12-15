@@ -1,5 +1,6 @@
 import { ISubtask, ITask } from '../../interfaces/itask';
 import { Status, Priority } from '../../interfaces/enums';
+import { IImageMetadata } from '../../interfaces/iattachement';
 
 export class Task implements ITask {
     id: number = 0;
@@ -12,6 +13,7 @@ export class Task implements ITask {
     status: Status = Status.todo;
     user_ids: number[] = [];
     subtasks: ISubtask[] = [];
+    attachments: IImageMetadata[] = [];
 
     constructor(task: Partial<ITask> | null = {}) {
         this.id = task?.id ?? 0;
@@ -24,6 +26,7 @@ export class Task implements ITask {
         this.status = task?.status ?? Status.todo;
         this.user_ids = task?.user_ids ?? [];
         this.subtasks = task?.subtasks ?? [];
+        this.attachments = task?.attachments ?? [];
     }
 
     getCleanAddJson() {
@@ -36,6 +39,7 @@ export class Task implements ITask {
             status: this.status,
             user_ids: this.user_ids,
             subtasks: this.subtasks,
+            attachments: this.attachments,
         };
     }
 }

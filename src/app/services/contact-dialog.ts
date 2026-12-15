@@ -5,11 +5,11 @@ import { ITask } from '../interfaces/itask';
 
 @Service()
 export class ContactDialog {
-    isOpen = signal(false);
-    mode = signal<'add' | 'edit' | 'add-task' | 'task' | 'edit-task' | null>(null);
-    selectedUser = signal<IUser | null>(null);
-    progressType = signal<Status>(Status.todo);
-    selectedTask = signal<ITask | null>(null);
+    readonly progressType = signal<Status>(Status.todo);
+    readonly isOpen = signal(false);
+    readonly mode = signal<'add' | 'edit' | 'add-task' | 'task' | 'edit-task' | null>(null);
+    readonly selectedUser = signal<IUser | null>(null);
+    readonly selectedTask = signal<ITask | null>(null);
 
     /**
      * Opens a dialog in the specified mode.

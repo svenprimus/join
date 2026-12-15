@@ -5,6 +5,11 @@
 :host {
     width: 100%;
     height: 100%;
+    overflow: hidden;
+    --w-pad-outer: #{$width-board-padding-outer};
+    --w-nav-desktop: #{$width-nav-desktop};
+    --w-task-card: #{$width-task-card};
+    --w-task-section: #{$width-task-section};
 }
 
 // #region board-header
@@ -76,9 +81,9 @@
 
 .header-wrapper {
     width: 100%;
-    padding-inline: $width-board-padding-outer;
-    padding-block: clamp-px(16, 40, 1400, 800);
-    max-width: calc($content-limitation - $width-nav-desktop);
+    padding-inline: var(--w-pad-outer);
+    padding-block: $padding-heading;
+    max-width: calc($content-limitation - var(--w-nav-desktop));
 }
 
 .board-header {
@@ -137,7 +142,7 @@ h5 {
 main {
     display: flex;
     width: 100%;
-    max-width: calc($width-task-section * 4 + 3 * $size-task-card-shadow + 2 * $width-board-padding-outer);
+    max-width: calc(var(--w-task-section) * 4 + 3 * $size-task-card-shadow + 2 * var(--w-pad-outer));
     height: 100%;
     padding-bottom: 2px;
     overflow-y: auto;
@@ -146,9 +151,9 @@ main {
         display: flex;
         flex-direction: row;
         width: 100%;
-        max-width: calc(100svw - $width-nav-desktop);
+        max-width: calc(100svw - var(--w-nav-desktop));
         height: 100%;
-        padding-inline: calc($width-board-padding-outer - $size-task-card-shadow);
+        padding-inline: calc(var(--w-pad-outer) - $size-task-card-shadow);
         padding-bottom: 24px;
 
         overflow-x: auto;
@@ -156,8 +161,8 @@ main {
     }
 
     .section-tasks {
-        min-width: $width-task-section;
-        width: $width-task-section;
+        min-width: var(--w-task-section);
+        width: var(--w-task-section);
         padding-inline: 1px;
         display: flex;
         flex-direction: column;
@@ -201,10 +206,6 @@ main {
     flex-direction: column;
 }
 
-:host {
-    overflow: hidden;
-}
-
 main,
 .scroll-wrapper,
 .main-scroll-wrapper,
@@ -218,8 +219,8 @@ main,
 .drag-placeholder {
     background-color: transparent;
     width: 100%;
-    min-width: $width-task-card;
-    max-width: $width-task-card;
+    min-width: var(--w-task-card);
+    max-width: var(--w-task-card);
     margin: $size-task-card-shadow;
     min-height: 177px;
     border: 1px dashed $color-icon;
@@ -229,8 +230,8 @@ main,
 .task-placeholder,
 .no-task {
     @include flex-center;
-    min-width: $width-task-card;
-    max-width: $width-task-card;
+    min-width: var(--w-task-card);
+    max-width: var(--w-task-card);
     margin: $size-task-card-shadow;
     height: 48px;
     background-color: $color-nav;
@@ -290,7 +291,7 @@ main,
             overflow-x: hidden;
             overflow-y: auto;
             gap: 10px;
-            padding-inline: calc($width-board-padding-outer);
+            padding-inline: var(--w-pad-outer);
         }
 
         .section-tasks {

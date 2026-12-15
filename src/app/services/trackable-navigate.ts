@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 
 @Service()
 export class TrackableNavigate {
-    private router = inject(Router);
+    private readonly router = inject(Router);
 
     /**
      * Navigate router to given path.

@@ -15,13 +15,14 @@
                     [style.height]="stickyWrapperHeight() ? stickyWrapperHeight() + 'px' : 'auto'"
                 >
                     <div class="search-bar-bg">
-                        <nav class="search-bar">
+                        <nav class="search-bar" aria-label="Search tasks">
                             <input
                                 #searchInput
                                 name="searchInput"
                                 class="search-input"
                                 type="text"
                                 placeholder="Find Task"
+                                aria-label="Find task"
                                 (keydown)="resetColor($event)"
                                 (keydown.enter)="applyFilter(searchInput.value, true)"
                                 (blur)="applyFilter(searchInput.value)"
@@ -45,9 +46,9 @@
 
     <main cdkScrollable>
         <div #scrollWrapper class="scroll-wrapper">
-            <section class="section-tasks">
+            <section class="section-tasks" aria-labelledby="todo-heading">
                 <header class="section-header">
-                    <h5>To do</h5>
+                    <h5 id="todo-heading">To do</h5>
                     <app-button-primary
                         [isDisabled]="isFetchPending()"
                         (click)="dialogService.open('add-task'); dialogService.setProgressType('todo')"
@@ -58,6 +59,7 @@
                     <div
                         cdkDropList
                         [cdkDropListOrientation]="isTablet() ? 'horizontal' : 'vertical'"
+                        aria-labelledby="todo-heading"
                         #listTodo="cdkDropList"
                         [cdkDropListConnectedTo]="[listProgress, listAwait, listDone]"
                         class="task-list"
@@ -70,6 +72,9 @@
                                 <app-task-card
                                     [task]="task"
                                     cdkDrag
+                                    role="group"
+                                    [attr.aria-label]="'Task: ' + task.title"
+                                    aria-keyshortcuts="Enter Space"
                                     [cdkDragStartDelay]="delayDrag"
                                     (pointerdown)="setRelativeMousePosition($event)"
                                     (cdkDragMoved)="onDrageMove($event)"
@@ -102,9 +107,9 @@
                     </div>
                 </div>
             </section>
-            <section class="section-tasks">
+            <section class="section-tasks" aria-labelledby="progress-heading">
                 <header class="section-header">
-                    <h5>In progress</h5>
+                    <h5 id="progress-heading">In progress</h5>
                     <app-button-primary
                         [isDisabled]="isFetchPending()"
                         (click)="dialogService.open('add-task'); dialogService.setProgressType('progress')"
@@ -115,6 +120,7 @@
                     <div
                         cdkDropList
                         [cdkDropListOrientation]="isTablet() ? 'horizontal' : 'vertical'"
+                        aria-labelledby="progress-heading"
                         #listProgress="cdkDropList"
                         [cdkDropListConnectedTo]="[listTodo, listAwait, listDone]"
                         class="task-list"
@@ -127,6 +133,9 @@
                                 <app-task-card
                                     [task]="task"
                                     cdkDrag
+                                    role="group"
+                                    [attr.aria-label]="'Task: ' + task.title"
+                                    aria-keyshortcuts="Enter Space"
                                     [cdkDragStartDelay]="delayDrag"
                                     (pointerdown)="setRelativeMousePosition($event)"
                                     (cdkDragMoved)="onDrageMove($event)"
@@ -159,9 +168,9 @@
                     </div>
                 </div>
             </section>
-            <section class="section-tasks">
+            <section class="section-tasks" aria-labelledby="await-heading">
                 <header class="section-header">
-                    <h5>Await feedback</h5>
+                    <h5 id="await-heading">Await feedback</h5>
                     <app-button-primary
                         [isDisabled]="isFetchPending()"
                         (click)="dialogService.open('add-task'); dialogService.setProgressType('await')"
@@ -172,6 +181,7 @@
                     <div
                         cdkDropList
                         [cdkDropListOrientation]="isTablet() ? 'horizontal' : 'vertical'"
+                        aria-labelledby="await-heading"
                         #listAwait="cdkDropList"
                         [cdkDropListConnectedTo]="[listProgress, listTodo, listDone]"
                         class="task-list"
@@ -184,6 +194,9 @@
                                 <app-task-card
                                     [task]="task"
                                     cdkDrag
+                                    role="group"
+                                    [attr.aria-label]="'Task: ' + task.title"
+                                    aria-keyshortcuts="Enter Space"
                                     [cdkDragStartDelay]="delayDrag"
                                     (pointerdown)="setRelativeMousePosition($event)"
                                     (cdkDragMoved)="onDrageMove($event)"
@@ -216,14 +229,15 @@
                     </div>
                 </div>
             </section>
-            <section class="section-tasks">
+            <section class="section-tasks" aria-labelledby="done-heading">
                 <header class="section-header">
-                    <h5>Done</h5>
+                    <h5 id="done-heading">Done</h5>
                 </header>
                 <div class="task-list-scroll-wrapper" cdkScrollable>
                     <div
                         cdkDropList
                         [cdkDropListOrientation]="isTablet() ? 'horizontal' : 'vertical'"
+                        aria-labelledby="done-heading"
                         #listDone="cdkDropList"
                         [cdkDropListConnectedTo]="[listProgress, listAwait, listTodo]"
                         class="task-list"
@@ -236,6 +250,9 @@
                                 <app-task-card
                                     [task]="task"
                                     cdkDrag
+                                    role="group"
+                                    [attr.aria-label]="'Task: ' + task.title"
+                                    aria-keyshortcuts="Enter Space"
                                     [cdkDragStartDelay]="delayDrag"
                                     (pointerdown)="setRelativeMousePosition($event)"
                                     (cdkDragMoved)="onDrageMove($event)"

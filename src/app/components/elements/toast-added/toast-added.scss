@@ -16,6 +16,7 @@
     @include mixin.flex-center;
     padding: 30px 25px;
     border-radius: 20px;
+    gap: 25px;
 
     transform: translateX(calc(100vw + 100%));
     opacity: 0;
@@ -30,6 +31,15 @@
         font-size: 20px;
         color: white;
     }
+
+    img {
+        width: 30px;
+        height: 30px;
+    }
+}
+
+.error {
+    background-color: $color-form-check;
 }
 
 .toast-added.is-visible {

@@ -3,28 +3,31 @@
     class="btn-priority low-prio"
     [class.active-state]="lowIsActive()"
     [class.useInEditTask]="useInEditTask()"
+    [attr.aria-pressed]="lowIsActive()"
     (click)="toggleActiveState('low')"
 >
     <p>{{ btnSrc.get('low')?.[2] }}</p>
-    <img [src]="lowIsActive() ? btnSrc.get('low')?.[1] : btnSrc.get('low')?.[0]" />
+    <img [src]="lowIsActive() ? btnSrc.get('low')?.[1] : btnSrc.get('low')?.[0]" alt="" aria-hidden="true"/>
 </button>
 <button
     type="button"
     class="btn-priority med-prio"
     [class.active-state]="medIsActive()"
     [class.useInEditTask]="useInEditTask()"
+    [attr.aria-pressed]="medIsActive()"
     (click)="toggleActiveState('medium')"
 >
     <p>{{ btnSrc.get('medium')?.[2] }}</p>
-    <img [src]="medIsActive() ? btnSrc.get('medium')?.[1] : btnSrc.get('medium')?.[0]" />
+    <img [src]="medIsActive() ? btnSrc.get('medium')?.[1] : btnSrc.get('medium')?.[0]" alt="" aria-hidden="true"/>
 </button>
 <button
     type="button"
     class="btn-priority hi-prio"
     [class.active-state]="hiIsActive()"
     [class.useInEditTask]="useInEditTask()"
+    [attr.aria-pressed]="hiIsActive()"
     (click)="toggleActiveState('urgent')"
 >
     <p>{{ btnSrc.get('urgent')?.[2] }}</p>
-    <img [src]="hiIsActive() ? btnSrc.get('urgent')?.[1] : btnSrc.get('urgent')?.[0]" />
+    <img [src]="hiIsActive() ? btnSrc.get('urgent')?.[1] : btnSrc.get('urgent')?.[0]" alt="" aria-hidden="true"/>
 </button>

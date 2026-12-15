@@ -25,18 +25,18 @@ import { IUser } from '../../../interfaces/iuser';
     templateUrl: './combobox-assign-user.html',
 })
 export class ComboboxAssignUser {
-    dbService = inject(ContactService);
-    searchQuery = signal('');
+    readonly dbService = inject(ContactService);
+    private readonly searchQuery = signal('');
     readonly initialSelectedUsers = input<number[]>([]);
 
     /** The combobox listbox popup. */
-    readonly listbox = viewChild(Listbox);
+    private readonly listbox = viewChild(Listbox);
 
     /** User ID in the listbox (only selected). */
-    selectedValues = signal<number[]>([]);
+    private readonly selectedValues = signal<number[]>([]);
 
     /** Emits the currently selected user IDs to the parent component. */
-    selectedUser = output<number[]>();
+    readonly selectedUser = output<number[]>();
 
     /**
      * Keeps the active listbox item visible after rendering.

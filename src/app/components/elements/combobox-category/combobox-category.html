@@ -1,8 +1,16 @@
-<div ngCombobox #combobox="ngCombobox" [(expanded)]="popupExpanded" [preserveContent]="true" class="select">
+<div
+    ngCombobox
+    #combobox="ngCombobox"
+    [(expanded)]="popupExpanded"
+    [preserveContent]="true"
+    class="select"
+    aria-label="Category"
+    aria-required="true"
+>
     <span class="combobox-label">
         <span>{{ displayValue() }}</span>
     </span>
-    <img class="example-arrow" src="./assets/icons/arrow-drop-down.svg" />
+    <img class="example-arrow" src="./assets/icons/arrow-drop-down.svg" alt="" aria-hidden="true" />
 </div>
 
 <ng-template

@@ -28,23 +28,22 @@ import { Subscription } from 'rxjs';
 })
 export class TaskCard {
     readonly task = input.required<ITask>();
-    readonly taskClicked = output<ITask>();
     statusChange = output<{ id: number; status: Status }>();
 
-    showMenu = signal<boolean>(false);
-    overlayListen = signal<boolean>(false);
-    isTight = signal<boolean>(false);
-    flipMenu = signal<boolean>(false);
+    private readonly showMenu = signal<boolean>(false);
+    private readonly overlayListen = signal<boolean>(false);
+    private readonly isTight = signal<boolean>(false);
+    private readonly flipMenu = signal<boolean>(false);
 
-    private readonly Status = Status; // Make Status enum usable in HTML
-    statusMenu = viewChild<Menu<string>>('statusMenu');
+    readonly Status = Status; // Make Status enum usable in HTML
+    readonly statusMenu = viewChild<Menu<string>>('statusMenu'); // Make Menu available for Angular ARIA
     private readonly taskCard = viewChild.required<ElementRef<HTMLElement>>('taskCard');
 
-    contactService = inject(ContactService);
-    dialogService = inject(ContactDialog);
+    private readonly contactService = inject(ContactService);
+    private readonly dialogService = inject(ContactDialog);
     private readonly destroyRef = inject(DestroyRef);
 
-    private scrollDispatcher = inject(ScrollDispatcher);
+    private readonly scrollDispatcher = inject(ScrollDispatcher);
     private scrollSubscription?: Subscription;
 
     /**

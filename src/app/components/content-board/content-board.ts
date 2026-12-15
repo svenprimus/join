@@ -18,7 +18,6 @@ import {
 import { Toast } from '../../services/toast';
 import { ContactDialog } from '../../services/contact-dialog';
 import { CdkScrollable } from '@angular/cdk/scrolling';
-import { Authentication } from '../../services/authentication';
 
 @Component({
     imports: [ButtonPrimary, CdkDrag, CdkDropList, CdkDragPlaceholder, CdkDragPreview, TaskCard, CdkScrollable],
@@ -27,38 +26,37 @@ import { Authentication } from '../../services/authentication';
     templateUrl: './content-board.html',
 })
 export class ContentBoard {
-    lastX: number = 0;
-    currentX: number = 0;
-    currentY: number = 0;
+    private lastX: number = 0;
+    private currentX: number = 0;
+    private currentY: number = 0;
     transX: number = 0;
     transY: number = 0;
     turn: number = 0;
+    private animationFrameId: number | null = null;
+    private isDragging: boolean = false;
 
-    animationFrameId: number | null = null;
-    isDragging: boolean = false;
+    readonly dialogService = inject(ContactDialog);
+    private readonly sortingService = inject(TaskListService);
+    private readonly taskService = inject(TasksService);
+    private readonly toastService = inject(Toast);
 
-    dialogService = inject(ContactDialog);
-    sortingService = inject(TaskListService);
-    taskService = inject(TasksService);
-    toastService = inject(Toast);
-
-    isFetchPending = signal<boolean>(true);
-    notFound = signal<boolean>(false);
-    searchResults = signal<number[] | null>(null);
-    tasksToRender = computed(() => {
+    private readonly isFetchPending = signal<boolean>(true);
+    private readonly notFound = signal<boolean>(false);
+    private readonly searchResults = signal<number[] | null>(null);
+    readonly tasksToRender = computed(() => {
         const toFilter = this.searchResults();
         return toFilter ? this.sortingService.filter(toFilter) : this.sortingService.taskMap();
     });
 
-    private readonly Status = Status; // Make Status enum usable in HTML
+    readonly Status = Status; // Make Status enum usable in HTML
 
-    delayDrag: number = window.matchMedia('(hover: hover)').matches ? 0 : 200;
-    isTablet = signal<boolean>(window.matchMedia('(width <= 810px)').matches);
-    isMobile = signal<boolean>(window.matchMedia('(width <= 560px)').matches);
+    readonly delayDrag: number = window.matchMedia('(hover: hover)').matches ? 0 : 200;
+    private readonly isTablet = signal<boolean>(window.matchMedia('(width <= 810px)').matches);
+    private readonly isMobile = signal<boolean>(window.matchMedia('(width <= 560px)').matches);
     private readonly mediaEventTablet = window.matchMedia('(width <= 810px)');
     private readonly mediaEventMobile = window.matchMedia('(width <= 560px)');
 
-    stickyWrapperHeight = signal<number | null>(1000);
+    private readonly stickyWrapperHeight = signal<number | null>(1000);
     private readonly destroyRef = inject(DestroyRef);
     private readonly scrollWrapper = viewChild.required<ElementRef<HTMLElement>>('scrollWrapper');
     private readonly board = viewChild.required<ElementRef<HTMLElement>>('mainScrollable');
@@ -80,10 +78,18 @@ export class ContentBoard {
         });
     }
 
+    /**
+     * Event handler for tablet detection
+     * @param event media query
+     */
     onMediaChangeTablet = (event: MediaQueryListEvent): void => {
         this.isTablet.set(event.matches);
     };
 
+    /**
+     * Event handler for mobile detection
+     * @param event media query
+     */
     onMediaChangeMobile = (event: MediaQueryListEvent): void => {
         this.isMobile.set(event.matches);
     };

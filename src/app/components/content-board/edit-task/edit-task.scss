@@ -16,7 +16,7 @@ dialog {
 }
 
 .animation-wrapper {
-    width: 525px;
+    width: min(525px, 100vw);
     height: auto;
     max-height: 95%;
     max-width: 1212px;
@@ -25,7 +25,6 @@ dialog {
     background: white;
     border-radius: 30px;
     box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.4);
-    @include scrollbar-light(4, 10);
 }
 
 .dialog-wrapper {
@@ -51,21 +50,30 @@ dialog {
     }
 }
 
+.animation-wrapper,
+.dialog-content {
+    @include scrollbar-light(4, 10);
+}
+
 .dialog-content {
     max-height: 70dvh;
     padding-inline: 40px;
     overflow-y: auto;
-    @include scrollbar-light(4, 10);
 }
 
 .input-container {
-    margin-bottom: 32px;
     font-family: 'Inter';
 
     p {
         font-size: 20px;
         color: $color-base;
         margin-bottom: 8px;
+    }
+
+    .hint {
+        font-size: 16px;
+        color: $color-icon2;
+        margin-bottom: 0;
     }
 
     .check-wrapper {
@@ -95,11 +103,6 @@ dialog {
     }
 }
 
-.input-title,
-.input-date {
-    margin-bottom: 12px;
-}
-
 .date-input {
     cursor: text;
     &::-webkit-calendar-picker-indicator {
@@ -113,6 +116,36 @@ dialog {
     background-position: calc(100% - 16px) center;
 }
 
+.attachment-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    button {
+        align-self: flex-start;
+        margin-left: 4px;
+
+        img {
+            width: 24px;
+            height: 24px;
+        }
+
+        span {
+            -webkit-text-stroke-color: transparent;
+            text-stroke-color: transparent;
+            -webkit-text-stroke-width: 0.5px;
+            text-stroke-width: 0.5px;
+            white-space: nowrap;
+            line-height: 100%;
+        }
+
+        &:hover span {
+            -webkit-text-stroke-color: $color-base;
+            text-stroke-color: $color-base;
+        }
+    }
+}
+
 .assigned-user {
     width: 100%;
     margin-bottom: 8px;
@@ -122,7 +155,6 @@ dialog {
     width: 100%;
     min-height: 35px;
     display: flex;
-    margin-bottom: 24px;
 }
 
 .user-ic {
@@ -136,6 +168,16 @@ dialog {
     display: flex;
     justify-content: end;
     padding: 24px 40px 48px 40px;
+}
+
+.spinn-wrapper {
+    height: $height-file-preview;
+
+    app-spinner {
+        width: 32px;
+        height: 32px;
+        opacity: 0.5;
+    }
 }
 
 @media screen and (max-width: $media-sm) {

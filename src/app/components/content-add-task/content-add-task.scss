@@ -1,15 +1,42 @@
 @use '../../../../public/styles/abstract/variables.scss' as *;
 @use '../../../../public/styles/abstract/mixin.scss' as *;
 @use '../../../../public/styles/abstract/functions.scss' as *;
+@use '../../../../public/styles/abstract/helpers.scss' as *;
+
+.component-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    height: 100%;
+    padding-left: $width-board-padding-outer;
+    padding-right: 5px;
+    padding-bottom: 35px;
+
+    gap: 0px;
+
+    h3 {
+        padding-block: $padding-heading;
+        height: calc(80px + 2 * $padding-heading);
+        display: flex;
+        align-items: center;
+    }
+
+    form {
+        flex: 1;
+        overflow-y: auto;
+        @include scrollbar-light;
+        scrollbar-gutter: stable;
+    }
+}
 
 .wrapper {
     display: flex;
     gap: 20px;
-    width: 97%;
+    width: 100%;
     justify-content: flex-start;
     font-family: 'Inter';
     position: relative;
-    padding-right: 5px;
 
     input,
     textarea {
@@ -22,59 +49,73 @@
         overflow-y: hidden;
         font-family: 'Inter';
     }
+
     input.error-input {
-        border: 1px solid red;
+        border: 1px solid $color-form-check;
     }
+
     textarea {
         min-width: 100%;
         min-height: 100px;
         max-width: 410px;
+        height: 100%;
         resize: vertical;
     }
 }
 
-.error-input {
-    border: 1px solid red;
-    border-radius: 10px;
+app-button-primary {
+    margin-top: 1px;
 }
 
-.form-check {
-    font-size: 14px;
-    padding-left: 1px;
-    color: red;
-}
-
-.component-container {
+.attachment-container {
     display: flex;
-    flex-direction: column;
     justify-content: space-between;
-    width: 100%;
-    height: 100%;
-    padding-block: clamp(32px, calc((100svh - 400px) * 48 / 500 + 32px), 80px);
-    padding-right: clamp-px(5, 80, 1440, 950);
-    padding-left: clamp-px(14, 80, 1440, 950);
-    padding-bottom: 35px;
+    align-items: center;
 
-    gap: 00px;
+    button {
+        align-self: flex-start;
+        margin-left: 4px;
 
-    form {
-        flex: 1;
-        overflow-y: auto;
-        @include scrollbar-light;
+        img {
+            width: 24px;
+            height: 24px;
+        }
+
+        span {
+            -webkit-text-stroke-color: transparent;
+            text-stroke-color: transparent;
+            -webkit-text-stroke-width: 0.5px;
+            text-stroke-width: 0.5px;
+            white-space: nowrap;
+            line-height: 100%;
+        }
+
+        &:hover span {
+            -webkit-text-stroke-color: $color-base;
+            text-stroke-color: $color-base;
+        }
     }
 }
 
+.error-input {
+    border: 1px solid $color-form-check;
+    border-radius: 10px;
+}
+
 .mandatory-color {
-    color: red;
+    color: $color-form-check;
 }
 
 .add-task-footer {
     display: flex;
     justify-content: flex-start;
-    width: 97%;
-    max-width: 880px;
+    padding-right: 10px;
+    padding-bottom: 6px;
+    padding-top: 1px;
     align-items: center;
     margin-top: 15px;
+    scrollbar-gutter: stable;
+    overflow-y: auto;
 }
 
 .input-container,
@@ -82,41 +123,48 @@
     display: flex;
     flex-direction: column;
     gap: 5px;
-}
 
-.input-container:nth-child(3) {
-    margin-top: 20px;
+    p,
+    .field-label {
+        font-size: 20px;
+        color: $color-base;
+    }
+
+    .hint {
+        font-size: 16px;
+        color: $color-icon2;
+    }
+
+    .form-check {
+        font-size: 14px;
+        padding-left: 1px;
+        color: $color-form-check;
+    }
 }
 
 .fixed-height {
     height: 95px;
 }
 
-.left-wrapper {
-    display: flex;
-    flex-direction: column;
-    gap: 0px;
-    .input-container {
-        padding: 0px;
-    }
-    width: 50%;
-    max-width: 420px;
-}
-
+.left-wrapper,
 .right-wrapper {
     display: flex;
     flex-direction: column;
-    gap: 15px;
-    .input-container {
-        padding-bottom: 0px;
-    }
-    width: 50%;
-    max-width: 420px;
+    width: calc(50% - 20px);
+}
+
+.left-wrapper {
+    padding-left: 5px;
+}
+
+.right-wrapper {
+    padding-right: 10px;
 }
 
 app-button-priority {
     margin-bottom: 10px;
 }
+
 .userIconContainer {
     width: 100%;
     min-height: 35px;
@@ -166,14 +214,15 @@ app-button-priority {
 
 @media screen and (max-width: $media-m) {
     .component-container {
-        padding-top: 20px;
         padding-bottom: 15px;
     }
-    .left-wrapper {
-        width: 40%;
+
+    .add-task-footer {
+        padding-right: 0;
     }
-    .right-wrapper {
-        width: 60%;
+
+    .finalize-btn-container {
+        padding-right: 0;
     }
 }
 
@@ -187,36 +236,45 @@ app-button-priority {
         padding: 10px;
         gap: 0;
     }
+
     :host {
         max-height: $height-content-mobile;
     }
+
     .component-container {
         padding-top: 20px;
         padding-inline: 0px;
         padding-bottom: 10px;
     }
+
     h3 {
         padding-left: 10px;
     }
+
     form {
         overflow-y: scroll;
         scrollbar-width: none;
     }
+
     .left-wrapper {
         width: 99%;
     }
+
     .right-wrapper {
         width: 99%;
     }
+
     .add-task-footer {
         margin: 0;
         width: 100%;
         box-shadow: 0px -4px 10px -6px rgba(0, 0, 0, 0.47);
         z-index: 999999;
+        padding-right: 10px;
+        scrollbar-gutter: unset;
     }
+
     .finalize-btn-container {
         gap: 10px;
-        padding-right: 10px;
         padding-top: 10px;
         justify-content: flex-end;
         align-items: flex-end;
@@ -225,6 +283,7 @@ app-button-priority {
     .mobile-d-none {
         display: none;
     }
+
     .desktop-d-none {
         display: block;
     }
@@ -232,15 +291,18 @@ app-button-priority {
 
 @media screen and (max-width: 380px) {
     .add-task-footer {
-        width: 100%;
         justify-content: center;
         align-items: center;
+        scrollbar-gutter: unset;
     }
+
     .finalize-btn-container {
         gap: 10px;
+        width: 100%;
         justify-content: flex-end;
         align-items: flex-end;
         margin-left: 0;
+        padding-right: 0;
     }
 }
 
@@ -258,7 +320,6 @@ app-button-priority {
         max-width: 100%;
     }
 
-    // moved above the media queries so the mobile rules below can override it
     form {
         overflow-y: scroll;
         @include scrollbar-light(4, 8);
@@ -274,31 +335,38 @@ app-button-priority {
             padding: 10px;
             gap: 10px;
         }
+
         :host {
             max-height: $height-content-mobile;
         }
+
         h3 {
             padding-left: 10px;
         }
+
         form {
             overflow-y: scroll;
             scrollbar-width: none;
         }
+
         .left-wrapper,
         .right-wrapper {
             width: 99%;
             max-width: 99%;
             gap: 20px;
         }
+
         .right-wrapper {
             margin-top: 10px;
         }
+
         .add-task-footer {
             margin: 0;
             width: 100%;
             box-shadow: 0px -4px 10px -6px rgba(0, 0, 0, 0.47);
             z-index: 999999;
         }
+
         .finalize-btn-container {
             gap: 10px;
             padding-right: 10px;
@@ -310,6 +378,7 @@ app-button-priority {
         .mobile-d-none {
             display: none;
         }
+
         .desktop-d-none {
             display: block;
         }
@@ -319,11 +388,13 @@ app-button-priority {
         h3 {
             font-size: 42px;
         }
+
         .add-task-footer {
             width: 100%;
             margin-bottom: 10px;
             justify-content: center;
         }
+
         .finalize-btn-container {
             gap: 10px;
             justify-content: flex-end;
@@ -331,6 +402,7 @@ app-button-priority {
             margin-left: 0;
             padding-right: 0;
         }
+
         .component-container {
             gap: 0;
         }

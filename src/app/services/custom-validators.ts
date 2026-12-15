@@ -5,8 +5,8 @@ import { ContactDialog } from './contact-dialog';
 
 @Service()
 export class CustomValidators {
-    contactService = inject(ContactService);
-    dialogService = inject(ContactDialog);
+    private readonly contactService = inject(ContactService);
+    private readonly dialogService = inject(ContactDialog);
 
     dateValidator(control: AbstractControl): { [key: string]: boolean } | null {
         if (control?.value) {
