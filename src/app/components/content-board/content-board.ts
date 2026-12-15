@@ -18,7 +18,6 @@ import {
 import { Toast } from '../../services/toast';
 import { ContactDialog } from '../../services/contact-dialog';
 import { CdkScrollable } from '@angular/cdk/scrolling';
-import { Authentication } from '../../services/authentication';
 
 @Component({
     imports: [ButtonPrimary, CdkDrag, CdkDropList, CdkDragPlaceholder, CdkDragPreview, TaskCard, CdkScrollable],
@@ -30,13 +29,13 @@ export class ContentBoard {
     private lastX: number = 0;
     private currentX: number = 0;
     private currentY: number = 0;
-    private transX: number = 0;
-    private transY: number = 0;
-    private turn: number = 0;
+    transX: number = 0;
+    transY: number = 0;
+    turn: number = 0;
     private animationFrameId: number | null = null;
     private isDragging: boolean = false;
 
-    private readonly dialogService = inject(ContactDialog);
+    readonly dialogService = inject(ContactDialog);
     private readonly sortingService = inject(TaskListService);
     private readonly taskService = inject(TasksService);
     private readonly toastService = inject(Toast);
@@ -44,14 +43,14 @@ export class ContentBoard {
     private readonly isFetchPending = signal<boolean>(true);
     private readonly notFound = signal<boolean>(false);
     private readonly searchResults = signal<number[] | null>(null);
-    private readonly tasksToRender = computed(() => {
+    readonly tasksToRender = computed(() => {
         const toFilter = this.searchResults();
         return toFilter ? this.sortingService.filter(toFilter) : this.sortingService.taskMap();
     });
 
-    private readonly Status = Status; // Make Status enum usable in HTML
+    readonly Status = Status; // Make Status enum usable in HTML
 
-    private readonly delayDrag: number = window.matchMedia('(hover: hover)').matches ? 0 : 200;
+    readonly delayDrag: number = window.matchMedia('(hover: hover)').matches ? 0 : 200;
     private readonly isTablet = signal<boolean>(window.matchMedia('(width <= 810px)').matches);
     private readonly isMobile = signal<boolean>(window.matchMedia('(width <= 560px)').matches);
     private readonly mediaEventTablet = window.matchMedia('(width <= 810px)');

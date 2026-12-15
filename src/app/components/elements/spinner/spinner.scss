@@ -1,5 +1,4 @@
 @use '../../../../../public/styles/abstract/variables.scss' as *;
-@use '../../../../../public/styles/abstract/keyframes.scss' as *;
 
 :host {
     display: flex;
@@ -15,4 +14,13 @@
     border-bottom-color: transparent;
     border-radius: 50%;
     animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
 }

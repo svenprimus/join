@@ -1,5 +1,4 @@
 @use '../../../../../public/styles/abstract/variables.scss' as *;
-@use '../../../../../public/styles/abstract/keyframes.scss' as *;
 
 figure {
     position: relative;
@@ -74,6 +73,15 @@ figcaption {
 :host:has(figcaption:hover) .on-hover {
     display: block;
     animation: fade-in 150ms 300ms ease-in forwards;
+}
+
+@keyframes fade-in {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
 }
 
 .button-wrapper {

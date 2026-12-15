@@ -25,7 +25,6 @@ dialog {
     background: white;
     border-radius: 30px;
     box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.4);
-    @include scrollbar-light(4, 10);
 }
 
 .dialog-wrapper {
@@ -51,11 +50,15 @@ dialog {
     }
 }
 
+.animation-wrapper,
+.dialog-content {
+    @include scrollbar-light(4, 10);
+}
+
 .dialog-content {
     max-height: 70dvh;
     padding-inline: 40px;
     overflow-y: auto;
-    @include scrollbar-light(4, 10);
 }
 
 .input-container {
@@ -169,7 +172,7 @@ dialog {
 
 .spinn-wrapper {
     height: $height-file-preview;
-    
+
     app-spinner {
         width: 32px;
         height: 32px;
