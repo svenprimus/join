@@ -54,7 +54,7 @@
                     <button
                         class="nav-arrow"
                         aria-label="Previous image"
-                        (click)="viewerService.previous()"
+                        (click)="viewerService.previous(); zoom.set(1)"
                         [disabled]="!viewerService.image()"
                     >
                         <img src="./assets/icons/arrow-left.svg" alt="" aria-hidden="true" />
@@ -72,7 +72,7 @@
                     <button
                         class="nav-arrow nav-arrow--right"
                         aria-label="Next image"
-                        (click)="viewerService.next()"
+                        (click)="viewerService.next(); zoom.set(1)"
                         [disabled]="!viewerService.image()"
                     >
                         <img src="./assets/icons/arrow-left.svg" alt="" aria-hidden="true" />
