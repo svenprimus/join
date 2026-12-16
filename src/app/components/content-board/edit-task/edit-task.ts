@@ -286,9 +286,7 @@ export class EditTask {
      */
     async onChangedAttachment(currentTask: ITask) {
         if (this.attachmentsChanged()) {
-            // as max attachments size is 1 MB we can afford to delete and upload all again
-            await this.storageService.deleteAttachments(currentTask.id);
-            await this.storageService.uploadFiles(currentTask.id, this.storageService.thumbnails());
+            await this.storageService.syncFiles(currentTask.id, this.storageService.thumbnails());
         }
     }
 
