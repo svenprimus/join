@@ -67,7 +67,6 @@ dialog {
 .title {
     font-size: 61px;
     font-weight: 700;
-    margin-bottom: 24px;
     overflow-wrap: anywhere;
 }
 
@@ -80,13 +79,11 @@ dialog {
 }
 
 .description {
-    margin-bottom: 24px;
+    margin-top: 24px;
     font-size: 20px;
 }
 
 .date-prio {
-    margin-bottom: 28px;
-
     table {
         padding: 0;
         font-family: 'Inter';
@@ -300,17 +297,14 @@ dialog {
     .title {
         font-size: 36px;
         font-weight: 700;
-        margin-bottom: 16px;
     }
 
     .description {
-        margin-bottom: 16px;
+        margin-top: 16px;
         font-size: 16px;
     }
 
     .date-prio {
-        margin-bottom: 16px;
-
         table {
             font-size: 16px;
             border-spacing: 0 16px;
