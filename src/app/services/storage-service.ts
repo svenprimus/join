@@ -175,7 +175,6 @@ export class StorageService {
     async loadThumbnails(taskId: number, attachments: IImageMetadata[]): Promise<IImageAttachment[]> {
         const thumbnails = await Promise.all(
             attachments.map(async (attachment): Promise<IImageAttachment | null> => {
-                console.log(`thmb/${taskId}/${attachment.id}/${attachment.name}`);
                 const data = await this.download(`thmb/${taskId}/${attachment.id}/${attachment.name}`);
                 if (!data) return null;
                 return {
