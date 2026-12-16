@@ -31,9 +31,10 @@ export class StorageService {
      */
     async uploadFile(taskId: number, file: IImageAttachment): Promise<void> {
         try {
+            const blobPath = `blob/${taskId}/${file.id}/${file.name}`;
             const thumbfile = await this.compressService.compressImage(file.blob, 150, 150, 0.7);
             await Promise.all([
-                this.upload(file.blob, `blob/${taskId}/${file.id}/${file.name}`),
+                this.upload(file.blob, blobPath),
                 this.upload(thumbfile, `thmb/${taskId}/${file.id}/${file.name}`),
             ]);
         } catch (error) {
@@ -43,12 +44,36 @@ export class StorageService {
     }
 
     /**
+     *  Bring target array to the backend, without deleting depricated files, and preserving existing files.
+     *  Note: we want to preserve files when possible, as the new array may have lower quality thumbnails
+     *  1) Get FileList from server, only consider attachment ID within task id here
+     *  2) delete all (old) files from FileList that are not in files[]
+     *  3) uploae all (new) files from files[] that are not in FileList
+     * @param taskId number - id of task with attachments
+     * @param files IImageAttachment[] - target state of attachments
+     */
+    async syncFiles(taskId: number, files: IImageAttachment[]): Promise<void> {
+        try {
+            const { data, error } = await this.supabase.storage.from('task-attachments').list(`blob/${taskId}`);
+            if (!data || error) throw error;
+            const oldFiles: number[] = data
+                .filter((item) => !files.some((file) => item.name === String(file.id)))
+                .map((item) => Number(item.name));
+            const newFiles = files.filter((file) => !data.some((item) => item.name === String(file.id)));
+            await Promise.all(oldFiles.map((id) => this.deleteAttachment(taskId, id)));
+            await Promise.all(newFiles.map((file) => this.uploadFile(taskId, file)));
+        } catch (error) {
+            this.errorService.showError('Upload failed', 'Attachments may be missing in task');
+        }
+    }
+
+    /**
      * Upload given Blob to desired path in storage.
      * @param blob
      * @param path
      */
     async upload(blob: Blob, path: string): Promise<void> {
-        const { error } = await this.supabase.storage.from('task-attachments').upload(path, blob);
+        const { error } = await this.supabase.storage.from('task-attachments').upload(path, blob, { upsert: true });
         if (error) {
             throw error;
         }
@@ -60,6 +85,18 @@ export class StorageService {
      */
     async deleteAttachments(taskId: number): Promise<{ error: Error | null }> {
         const results = await Promise.all([this.deleteFolder(`blob/${taskId}`), this.deleteFolder(`thmb/${taskId}`)]);
+        return results.find(({ error }) => error !== null) ?? { error: null };
+    }
+
+    /**
+     * Delete ALL attachments of given task
+     * @param taskId uuid of task
+     */
+    async deleteAttachment(taskId: number, attachmentId: number): Promise<{ error: Error | null }> {
+        const results = await Promise.all([
+            this.deleteFolder(`blob/${taskId}/${attachmentId}`),
+            this.deleteFolder(`thmb/${taskId}/${attachmentId}`),
+        ]);
         return results.find(({ error }) => error !== null) ?? { error: null };
     }
 
@@ -138,6 +175,7 @@ export class StorageService {
     async loadThumbnails(taskId: number, attachments: IImageMetadata[]): Promise<IImageAttachment[]> {
         const thumbnails = await Promise.all(
             attachments.map(async (attachment): Promise<IImageAttachment | null> => {
+                console.log(`thmb/${taskId}/${attachment.id}/${attachment.name}`);
                 const data = await this.download(`thmb/${taskId}/${attachment.id}/${attachment.name}`);
                 if (!data) return null;
                 return {
