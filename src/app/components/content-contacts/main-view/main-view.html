@@ -21,7 +21,7 @@
             <button
                 (click)="hideMenu(); showConfirm.set(true)"
                 class="button-mobile-text"
-                [disabled]="!disableDelete()"
+                [disabled]="!isMeOrUnregistered()"
             >
                 <p>Delete</p>
             </button>
@@ -38,7 +38,24 @@
 </div>
 <div class="detailed-view" [class.move-in]="selectedUser()" [class.d-none]="!selectedUser()">
     <div class="user-container">
-        <app-ic-contact [enableShadow]="true" class="user-ic" [name]="selectedUser()?.name ?? ''"></app-ic-contact>
+        <div class="user-wrapper">
+            @if (isMeOrUnregistered()) {
+                <div class="file-picker">
+                    <input
+                        #userFileInput
+                        class="file-picker-input"
+                        type="file"
+                        accept="image/jpeg, image/png, image/webp"
+                    />
+                    <button class="file-picker-btn">
+                        <img src="./assets/icons/edit-white.svg" alt="" aria-hidden="true" />
+                    </button>
+                </div>
+            }
+
+            <app-ic-contact [enableShadow]="true" class="user-ic" [name]="selectedUser()?.name ?? ''"></app-ic-contact>
+        </div>
+
         <div class="name-container">
             <h2 [style.--char-count]="selectedUser()?.name.length">
                 {{ selectedUser()?.name | titlecase }}
@@ -50,7 +67,7 @@
                 <button (click)="dialogService.open('edit', selectedUser())">
                     <p class="button-text"><img src="./assets/icons/edit.svg" alt="" aria-hidden="true" />Edit</p>
                 </button>
-                <button (click)="showConfirm.set(true)" [disabled]="!disableDelete()">
+                <button (click)="showConfirm.set(true)" [disabled]="!isMeOrUnregistered()">
                     <p class="button-text"><img src="./assets/icons/delete.svg" alt="" aria-hidden="true" />Delete</p>
                 </button>
             </div>
@@ -61,7 +78,7 @@
         <p class="bold">Email</p>
         <p class="email">{{ selectedUser()?.email }}</p>
         <p class="bold">Phone</p>
-        <p>{{ selectedUser()?.phone ?? "n/a" }}</p>
+        <p>{{ selectedUser()?.phone ?? 'n/a' }}</p>
     </div>
 </div>
 <button

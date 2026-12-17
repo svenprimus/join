@@ -30,8 +30,8 @@ export class MainView {
     private readonly authService = inject(Authentication);
     private readonly showMenu = signal<boolean>(false);
     private readonly dbService = inject(ContactService);
-    private readonly dialogService = inject(ContactDialog);
-    private readonly showConfirm = signal<boolean>(false);
+    readonly dialogService = inject(ContactDialog);
+    readonly showConfirm = signal<boolean>(false);
     private readonly overlayListen = signal<boolean>(false);
 
     /**
@@ -94,11 +94,11 @@ export class MainView {
     }
 
     /**
-     * Determines whether the delete action should be disabled.
+     * Determines whether the user is currently logged in and their self, or not registered.
      * Deletion is disabled if no authentication UID is available
      * for the selected user or if the selected user is the currently logged-in user.
      */
-    disableDelete = computed(() => {
+    isMeOrUnregistered = computed(() => {
         const selected = this.selectedUser();
         const current = this.authService.currentUser();
         if (!selected?.uid) {
