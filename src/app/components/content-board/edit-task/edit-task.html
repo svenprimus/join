@@ -108,7 +108,7 @@
                         </div>
                         <div class="userIconContainer">
                             @for (user of comboboxUsers().slice(0, 3); track $index) {
-                                <app-ic-contact class="user-ic" [name]="user.name"></app-ic-contact>
+                                <app-ic-contact class="user-ic" [name]="user.name" [userId]="user.id"></app-ic-contact>
                             }
                             @if (comboboxUsers().length > 3) {
                                 <app-ic-contact class="user-ic" [name]="trimmedUserIc()"></app-ic-contact>

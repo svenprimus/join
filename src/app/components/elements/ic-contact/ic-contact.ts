@@ -1,4 +1,6 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
+import { IUser } from '../../../interfaces/iuser';
+import { ContactService } from '../../../services/contact-service';
 const iconColors = [
     '#ff7a00',
     '#9327ff',
@@ -22,9 +24,17 @@ const iconColors = [
 })
 export class IcContact {
     readonly name = input.required<string>();
+    readonly userId = input<number | null>(null);
     readonly enableShadow = input<boolean>(false);
     readonly isHeader = input<boolean>(false);
     readonly isDummy = input<boolean>(false);
+    readonly alwaysShowBorder = input<boolean>(false);
+    private readonly dbService = inject(ContactService);
+
+    previewUrl = computed(() => {
+        const id = this.userId();
+        return id ? (this.dbService.userPictures().get(id) ?? '') : '';
+    });
 
     /**
      * Compute up to two initials letters when name changes. It is first letter of first and (if existing) second name.

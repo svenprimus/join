@@ -46,14 +46,20 @@
                         class="file-picker-input"
                         type="file"
                         accept="image/jpeg, image/png, image/webp"
+                        (change)="onFilesSelected($event)"
                     />
-                    <button class="file-picker-btn">
+                    <button (click)="userFileInput.click()" aria-label="Edit profile picture" class="file-picker-btn">
                         <img src="./assets/icons/edit-white.svg" alt="" aria-hidden="true" />
                     </button>
                 </div>
             }
 
-            <app-ic-contact [enableShadow]="true" class="user-ic" [name]="selectedUser()?.name ?? ''"></app-ic-contact>
+            <app-ic-contact
+                [enableShadow]="true"
+                class="user-ic"
+                [name]="selectedUser()?.name ?? ''"
+                [userId]="selectedUser()?.id ?? null"
+            ></app-ic-contact>
         </div>
 
         <div class="name-container">

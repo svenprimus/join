@@ -24,7 +24,12 @@
                     (keyup.enter)="selectUser(user.id)"
                     tabindex="0"
                 >
-                    <app-ic-contact class="user-ic" [name]="user.name"></app-ic-contact>
+                    <app-ic-contact
+                        class="user-ic"
+                        [name]="user.name"
+                        [userId]="user.id"
+                        [alwaysShowBorder]="true"
+                    ></app-ic-contact>
                     <div class="flex-column">
                         <h5 class="username">
                             {{ user.name | titlecase }}

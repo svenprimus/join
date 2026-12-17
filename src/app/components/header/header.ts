@@ -5,13 +5,14 @@ import { Menu, MenuItem, MenuContent, MenuTrigger } from '@angular/aria/menu';
 import { CdkConnectedOverlay, CdkOverlayOrigin } from '@angular/cdk/overlay';
 import { Authentication } from '../../services/authentication';
 import { ContentSummary } from '../content-summary/content-summary';
+import { IUser } from '../../interfaces/iuser';
 
 @Component({
     imports: [IcContact, Menu, MenuItem, MenuContent, CdkConnectedOverlay, CdkOverlayOrigin, MenuTrigger],
     selector: 'app-header',
     styleUrl: './header.scss',
     templateUrl: './header.html',
-    providers: [ContentSummary]
+    providers: [ContentSummary],
 })
 export class Header {
     private readonly showMenu = signal<boolean>(false);
@@ -24,6 +25,11 @@ export class Header {
     readonly userName = computed<string>(() => {
         const currentName = this.authService.currentUser()?.name ?? 'Guest';
         return this.authService.isSignedIn() ? currentName : 'XX';
+    });
+
+    readonly userId = computed<number | null>(() => {
+        const current = this.authService.currentUser()?.id ?? null;
+        return this.authService.isSignedIn() ? current : null;
     });
 
     /**

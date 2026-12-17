@@ -17,6 +17,7 @@
             aria-label="Open user menu"
             aria-haspopup="menu"
             [name]="userName()"
+            [userId]="userId()"
             [isHeader]="true"
             tabindex="0"
             ngMenuTrigger
@@ -65,7 +66,9 @@
                 >
                     <a>Privacy Policy</a>
                 </li>
-                <li ngMenuItem value="logout"><a (click)="hideMenu(); authService.signOut(); summary.setWelcome()">Log out</a></li>
+                <li ngMenuItem value="logout">
+                    <a (click)="hideMenu(); authService.signOut(); summary.setWelcome()">Log out</a>
+                </li>
             </ng-template>
         </menu>
     </ng-template>

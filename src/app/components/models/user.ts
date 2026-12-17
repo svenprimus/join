@@ -7,6 +7,7 @@ export class User implements IUser {
     email: string = 'erika-mustermann@mail.com';
     phone: string | undefined = undefined;
     uid: string | undefined = undefined;
+    pictureUrl: string | undefined = undefined;
 
     constructor(user: Partial<IUser> | null = {}) {
         this.id = user?.id ?? 0;
@@ -15,6 +16,7 @@ export class User implements IUser {
         this.email = user?.email ?? 'erika-mustermann@mail.com';
         this.phone = user?.phone ?? undefined;
         this.uid = user?.uid ?? undefined;
+        this.pictureUrl = user?.pictureUrl ?? undefined;
     }
 
     /**
@@ -28,6 +30,7 @@ export class User implements IUser {
             email: this.email,
             phone: this.phone,
             uid: this.uid,
+            pictureUrl: this.pictureUrl,
         };
     }
 }

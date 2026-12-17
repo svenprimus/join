@@ -29,6 +29,7 @@
                 <app-ic-contact
                     class="avatar"
                     [name]="avatarName()"
+                    [userId]="this.dialogService.selectedUser()?.id ?? null"
                     [enableShadow]="true"
                     [isDummy]="avatarName() === ''"
                 ></app-ic-contact>

@@ -4,17 +4,21 @@ import { User } from '../components/models/user';
 import { Toast, ToastType } from './toast';
 import { SupabaseService } from './supabase';
 import { TasksService } from './tasks-service';
+import { StorageService } from './storage-service';
 
 @Service()
 export class ContactService {
     private readonly supabase = inject(SupabaseService).supabase;
     private readonly toastService = inject(Toast);
     private readonly taskService = inject(TasksService);
+    private readonly storageService = inject(StorageService);
     userList: IUser[] = [];
 
     readonly users = signal<IUser[]>([]);
     readonly selectedUserID = signal<number | null>(null);
     readonly shouldScrollToSelectedUser = signal<boolean>(false);
+
+    userPictures = signal<Map<number, string>>(new Map<number, string>());
 
     /**
      * Fetch and sort users.
@@ -30,6 +34,9 @@ export class ContactService {
         this.supabase.removeChannel(this.channelUserInsert);
         this.supabase.removeChannel(this.channelUserUpdate);
         this.supabase.removeChannel(this.channelUserDelete);
+        this.userPictures().forEach((url) => {
+            URL.revokeObjectURL(url);
+        });
     }
 
     /**
@@ -131,6 +138,7 @@ export class ContactService {
         this.users.set(user);
         this.userList = this.users();
         this.sortUsers();
+        this.getPictures();
     }
 
     /**
@@ -193,5 +201,27 @@ export class ContactService {
         }
         const userData = user.getCleanAddJson();
         const { data, error } = await this.supabase.from('user').update([userData]).eq('id', user.id).select();
+    }
+
+    async editPicture(user: User, blob: Blob, showToast: boolean = false) {
+        if (showToast) {
+            this.toastService.setTypeMatch(ToastType.updateContact);
+        }
+        user.pictureUrl = await this.storageService.uploadProfile(user.id, blob);
+        const userData = user.getCleanAddJson();
+        const { data, error } = await this.supabase.from('user').update([userData]).eq('id', user.id).select();
+    }
+
+    async getPictures() {
+        for (const user of this.users()) {
+            const blob = user.pictureUrl ? await this.storageService.getProfile(user.id) : null;
+            if (blob) {
+                const existingUrl = this.userPictures().get(user.id);
+                if (existingUrl) {
+                    URL.revokeObjectURL(existingUrl);
+                }
+                this.userPictures().set(user.id, URL.createObjectURL(blob));
+            }
+        }
     }
 }

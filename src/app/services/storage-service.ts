@@ -223,4 +223,25 @@ export class StorageService {
         URL.revokeObjectURL(url);
     }
     // #endregion Attachments
+
+    /**
+     * Upload a given profile picture to storage
+     * @param userId user ID from backend
+     * @param blob Blob of image
+     */
+    async uploadProfile(userId: number, blob: Blob): Promise<string> {
+        try {
+            await this.upload(this.storageProfiles, blob, `${userId}.webp`);
+        } catch (error) {
+            const message = error instanceof Error ? error.message : String(error);
+            throw new Error(`Failed to upload attachment "${message}`);
+        }
+        return `${userId}.webp`;
+    }
+
+    async getProfile(userId: number): Promise<Blob | null> {
+        const data = await this.download(this.storageProfiles, `${userId}.webp`);
+        if (!data) return null;
+        return data;
+    }
 }

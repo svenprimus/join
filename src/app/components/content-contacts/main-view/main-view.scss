@@ -251,9 +251,8 @@ button {
 
 .file-picker {
     position: absolute;
-    width: calc(100% );
-    height: calc(100% );
-    padding: 3px;
+    width: 100%;
+    height: 100%;
     opacity: 0;
 
     &:hover {
@@ -270,7 +269,7 @@ button {
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: $color-input-border;
+    background-color: $color-base-hover;
 
     width: 100%;
     height: 100%;

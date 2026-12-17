@@ -5,4 +5,5 @@ export interface IUser {
     email: string;
     phone: string | undefined;
     uid: string | undefined;
+    pictureUrl: string | undefined;
 }
