@@ -15,6 +15,7 @@ import { IUser } from '../../../interfaces/iuser';
 export class ProfilePictureEdit {
     overlay = input<boolean>(false);
     user = input.required<IUser | null>();
+    showToast = input<boolean>(true);
     private readonly errorService = inject(ErrorService);
     private readonly dbService = inject(ContactService);
     private readonly dialogService = inject(ContactDialog);
@@ -41,7 +42,7 @@ export class ProfilePictureEdit {
             if (error === 'none') {
                 for (const file of Array.from(files)) {
                     const blob = await this.compressService.compressImage(file, 100, 100, 1);
-                    this.dbService.editPicture(new User(this.user()), blob, true);
+                    this.dbService.editPicture(new User(this.user()), blob, this.showToast());
                 }
             }
             this.showFileError(error);

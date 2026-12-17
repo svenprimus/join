@@ -1,5 +1,6 @@
-import { Service } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { createClient } from '@supabase/supabase-js';
+import { Authentication } from './authentication';
 
 @Service()
 export class SupabaseService {

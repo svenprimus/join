@@ -6,6 +6,7 @@ import { User as Contact } from '../components/models/user';
 import { Toast, ToastType } from './toast';
 import { IUser } from '../interfaces/iuser';
 import { TrackableNavigate } from './trackable-navigate';
+import { Signedin } from './signedin';
 @Service()
 export class Authentication {
     private readonly client = inject(SupabaseService);
@@ -13,7 +14,7 @@ export class Authentication {
     private readonly toastService = inject(Toast);
     private readonly navService = inject(TrackableNavigate);
     private readonly dbService = inject(ContactService);
-
+    private readonly signedInService = inject(Signedin);
     private readonly initialized = signal<boolean>(false);
     private readonly session = signal<Session | null>(null);
     readonly currentUser = signal<IUser | undefined>(undefined);
@@ -86,6 +87,7 @@ export class Authentication {
             return false;
         }
         await this.isInitializing();
+        this.signedInService.signedIn = true;
         return true;
     }
 
@@ -100,6 +102,7 @@ export class Authentication {
             this.initialized.set(true);
         }
         await this.isInitializing();
+        this.signedInService.signedIn = error ? false : true;
         return error ? false : true;
     }
 
@@ -117,6 +120,7 @@ export class Authentication {
         this.navService.goTo('login');
         this.dbService.selectedUserID.set(null);
         await this.isInitializing();
+        this.signedInService.signedIn = error ? false : true;
         return error ? false : true;
     }
 

@@ -28,7 +28,10 @@
                 </button>
                 <div class="user-wrapper">
                     @if (isMe()) {
-                        <app-profile-picture-edit [user]="this.dialogService.selectedUser()"></app-profile-picture-edit>
+                        <app-profile-picture-edit
+                            [user]="this.dialogService.selectedUser()"
+                            [showToast]="false"
+                        ></app-profile-picture-edit>
                     }
                     <app-ic-contact
                         class="avatar"

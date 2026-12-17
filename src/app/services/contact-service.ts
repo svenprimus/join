@@ -167,6 +167,9 @@ export class ContactService {
         this.toastService.setTypeMatch(ToastType.deleteContact);
         this.taskService.deleteApiUser(id);
         const response = await this.supabase.from('user').delete().eq('id', id);
+        if (id) {
+            this.storageService.deleteProfile(id);
+        }
     }
 
     /**
@@ -179,16 +182,15 @@ export class ContactService {
         if (pendingDeletion == undefined || !pendingDeletion.uid) {
             return false;
         }
-
         this.toastService.setTypeMatch(ToastType.deleteContact);
-
-        // Call your secure Supabase Edge Function
+        this.taskService.deleteApiUser(id);
         const { data, error } = await this.supabase.functions.invoke('delete-auth-user', {
             body: { userId: pendingDeletion.uid },
         });
-
         if (error) {
             return false;
+        } else if (id) {
+            this.storageService.deleteProfile(id);
         }
         return true;
     }
@@ -206,21 +208,41 @@ export class ContactService {
         const { data, error } = await this.supabase.from('user').update([userData]).eq('id', user.id).select();
     }
 
+    /**
+     * Edit the profile picture of given user
+     * @param user User to edit for
+     * @param blob image data
+     * @param showToast show toast message when user update channel responds
+     */
     async editPicture(user: User, blob: Blob, showToast: boolean = false) {
         if (showToast) {
             this.toastService.setTypeMatch(ToastType.updateContact);
         }
         user.pictureUrl = await this.storageService.uploadProfile(user.id, blob);
+        // update locally already, so that updating images will work without reloading
+        const idx = this.users().findIndex((item) => item.id === user.id);
+        if (idx >= 0) {
+            this.users.update((list) =>
+                list.map((item, i) => (i === idx ? { ...item, pictureUrl: user.pictureUrl } : item))
+            );
+        }
         const userData = user.getCleanAddJson();
         const { data, error } = await this.supabase.from('user').update([userData]).eq('id', user.id).select();
     }
 
+    /**
+     * Update local pictures in this.userPictures
+     */
     async getPictures() {
         for (const user of this.users()) {
             this.updateLocalPicture(user);
         }
     }
 
+    /**
+     * Update a single user in this.userPictures
+     * @param user local user to update for from this.userPictures
+     */
     async updateLocalPicture(user: IUser) {
         const blob = user.pictureUrl ? await this.storageService.getProfile(user.id) : null;
         if (blob) {

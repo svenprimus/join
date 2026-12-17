@@ -3,12 +3,14 @@ import { SupabaseService } from './supabase';
 import { IImageAttachment, IImageMetadata } from '../interfaces/iattachement';
 import { CompressService } from './compress-service';
 import { ErrorService } from './error-service';
+import { Signedin } from './signedin';
 
 @Service()
 export class StorageService {
     private readonly supabase = inject(SupabaseService).supabase;
     private readonly errorService = inject(ErrorService);
     private readonly compressService = inject(CompressService);
+    private readonly signedInService = inject(Signedin);
     readonly thumbnails = signal<IImageAttachment[]>([]);
 
     private readonly storageTasks = 'task-attachments';
@@ -75,9 +77,13 @@ export class StorageService {
      * @returns
      */
     async download(storage: string, path: string): Promise<Blob | null> {
+        if (!this.signedInService.signedIn) {
+            return null;
+        }
         const { data, error } = await this.supabase.storage.from(storage).download(path, {
             cacheNonce: crypto.randomUUID(),
         });
+
         if (error || !data) {
             return null;
         }
@@ -129,6 +135,7 @@ export class StorageService {
     async syncAttachments(taskId: number, files: IImageAttachment[]): Promise<void> {
         try {
             const { data, error } = await this.supabase.storage.from('task-attachments').list(`blob/${taskId}`);
+
             if (!data || error) throw error;
             const oldFiles: number[] = data
                 .filter((item) => !files.some((file) => item.name === String(file.id)))
@@ -245,6 +252,22 @@ export class StorageService {
         return `${userId}.webp`;
     }
 
+    /**
+     * Delete picture related to that user id
+     * @param userId 
+     * @returns 
+     */
+    async deleteProfile(userId: number) {
+        const files: string[] = [];
+        files.push(`${userId}.webp`);
+        return this.delete(this.storageProfiles, files);
+    }
+
+    /**
+     * Download profile picture from storage.
+     * @param userId user id to download picture from
+     * @returns Blob | null - null on failure
+     */
     async getProfile(userId: number): Promise<Blob | null> {
         const data = await this.download(this.storageProfiles, `${userId}.webp`);
         if (!data) return null;
