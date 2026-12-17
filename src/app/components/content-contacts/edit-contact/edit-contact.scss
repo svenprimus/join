@@ -191,6 +191,16 @@ section {
     }
 }
 
+.user-wrapper {
+    position: relative;
+    app-profile-picture-edit {
+        position: absolute;
+        right: 0;
+        top: 20%;
+        z-index: 10;
+    }
+}
+
 @media screen and (max-width: 1200px) {
     .sec-forms {
         flex-direction: column;
@@ -206,6 +216,14 @@ section {
 
     .avatar {
         transform: translateY(0);
+    }
+
+    .user-wrapper {
+        app-profile-picture-edit {
+            top: unset;
+            right: 0;
+            bottom: 0;
+        }
     }
 }
 
@@ -263,10 +281,16 @@ section {
         }
     }
 
-    .avatar {
+    .user-wrapper {
         position: absolute;
         top: $height-contact-dialog-title;
         left: 50%;
         transform: translateX(-50%) translateY(-50%);
+
+        app-profile-picture-edit {
+            top: unset;
+            right: 0;
+            bottom: 0;
+        }
     }
 }

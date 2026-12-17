@@ -2,9 +2,19 @@
     class="ic-contact"
     [class.enable-shadow]="enableShadow()"
     [class.is-header]="isHeader()"
+    [class.header-picture]="isHeader() && previewUrl()"
+    [class.border-none]="previewUrl() && !alwaysShowBorder()"
     [style.background-color]="isHeader() ? 'transparent' : isDummy() || initials() === '' ? '#d1d1d1' : colorStr()"
     aria-label="profile image"
 >
-    <p [class.d-none]="isDummy() || initials() === ''" class="ic-contact__p">{{ initials() }}</p>
-    <img [class.d-none]="!isDummy() && initials() !== ''" src="./assets/icons/person-white.svg" alt="person symbol" />
+    <p [class.d-none]="previewUrl() || isDummy() || initials() === ''" class="ic-contact__p">
+        {{ initials() }}
+    </p>
+    <img
+        class="dummy"
+        [class.d-none]="!isDummy() && initials() !== ''"
+        src="./assets/icons/person-white.svg"
+        alt="person symbol"
+    />
+    <img class="profile" [class.d-none]="!isDummy() && !previewUrl()" [src]="previewUrl()" alt="Profile Picture" />
 </div>

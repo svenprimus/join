@@ -1,0 +1,63 @@
+@use '../../../../../public/styles/abstract/variables.scss' as *;
+.overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    background-color: $color-base-hover;
+    transition: 200ms ease;
+    z-index: 10;
+    border-radius: 50%;
+
+    &:hover {
+        opacity: 1;
+    }
+
+    .file-picker-input {
+        display: none;
+    }
+
+    .file-picker-btn {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        width: 100%;
+        height: 100%;
+
+        img {
+            width: 40px;
+            height: 40px;
+        }
+    }
+}
+
+.icon {
+    background-color: white;
+    box-shadow: 0 0 4px 0 #00000066;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+
+    &:hover {
+        background-color: $color-icon;
+    }
+
+    .file-picker-input {
+        display: none;
+    }
+
+    .file-picker-btn {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        width: 100%;
+        height: 100%;
+
+        img {
+            width: 30px;
+            height: 30px;
+        }
+    }
+}

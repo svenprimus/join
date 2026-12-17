@@ -26,12 +26,21 @@
                     <img src="./assets/icons/close.svg" alt="" aria-hidden="true" />
                     <img src="./assets/icons/close-white.svg" alt="" aria-hidden="true" />
                 </button>
-                <app-ic-contact
-                    class="avatar"
-                    [name]="avatarName()"
-                    [enableShadow]="true"
-                    [isDummy]="avatarName() === ''"
-                ></app-ic-contact>
+                <div class="user-wrapper">
+                    @if (isMe()) {
+                        <app-profile-picture-edit
+                            [user]="this.dialogService.selectedUser()"
+                            [showToast]="false"
+                        ></app-profile-picture-edit>
+                    }
+                    <app-ic-contact
+                        class="avatar"
+                        [name]="avatarName()"
+                        [userId]="this.dialogService.selectedUser()?.id ?? null"
+                        [enableShadow]="true"
+                        [isDummy]="avatarName() === ''"
+                    ></app-ic-contact>
+                </div>
                 <div class="forms-wrapper">
                     <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
                         <div class="forms-input">

@@ -1,20 +1,24 @@
-import { Service, signal, inject, computed } from '@angular/core';
+import { Service, signal, inject, computed, WritableSignal, Signal } from '@angular/core';
 import { IUser } from '../interfaces/iuser';
 import { User } from '../components/models/user';
 import { Toast, ToastType } from './toast';
 import { SupabaseService } from './supabase';
 import { TasksService } from './tasks-service';
+import { StorageService } from './storage-service';
 
 @Service()
 export class ContactService {
     private readonly supabase = inject(SupabaseService).supabase;
     private readonly toastService = inject(Toast);
     private readonly taskService = inject(TasksService);
+    private readonly storageService = inject(StorageService);
     userList: IUser[] = [];
 
     readonly users = signal<IUser[]>([]);
     readonly selectedUserID = signal<number | null>(null);
     readonly shouldScrollToSelectedUser = signal<boolean>(false);
+
+    userPictures = signal<Map<number, string>>(new Map());
 
     /**
      * Fetch and sort users.
@@ -30,6 +34,9 @@ export class ContactService {
         this.supabase.removeChannel(this.channelUserInsert);
         this.supabase.removeChannel(this.channelUserUpdate);
         this.supabase.removeChannel(this.channelUserDelete);
+        this.userPictures().forEach((url) => {
+            URL.revokeObjectURL(url);
+        });
     }
 
     /**
@@ -87,7 +94,11 @@ export class ContactService {
         .channel('user-update-channel')
         .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'user' }, (payload) => {
             this.users.update((list) =>
-                list.map((user) => (user.id === payload.new['id'] ? { ...user, ...payload.new } : user))
+                list.map((user) => {
+                    const now = user.id === payload.new['id'] ? { ...user, ...payload.new } : user;
+                    this.updateLocalPicture(user);
+                    return now;
+                })
             );
             this.toastService.showToast('Contact succesfully updated', ToastType.updateContact);
         })
@@ -156,6 +167,9 @@ export class ContactService {
         this.toastService.setTypeMatch(ToastType.deleteContact);
         this.taskService.deleteApiUser(id);
         const response = await this.supabase.from('user').delete().eq('id', id);
+        if (id) {
+            this.storageService.deleteProfile(id);
+        }
     }
 
     /**
@@ -168,16 +182,15 @@ export class ContactService {
         if (pendingDeletion == undefined || !pendingDeletion.uid) {
             return false;
         }
-
         this.toastService.setTypeMatch(ToastType.deleteContact);
-
-        // Call your secure Supabase Edge Function
+        this.taskService.deleteApiUser(id);
         const { data, error } = await this.supabase.functions.invoke('delete-auth-user', {
             body: { userId: pendingDeletion.uid },
         });
-
         if (error) {
             return false;
+        } else if (id) {
+            this.storageService.deleteProfile(id);
         }
         return true;
     }
@@ -193,5 +206,57 @@ export class ContactService {
         }
         const userData = user.getCleanAddJson();
         const { data, error } = await this.supabase.from('user').update([userData]).eq('id', user.id).select();
+    }
+
+    /**
+     * Edit the profile picture of given user
+     * @param user User to edit for
+     * @param blob image data
+     * @param showToast show toast message when user update channel responds
+     */
+    async editPicture(user: User, blob: Blob, showToast: boolean = false) {
+        if (showToast) {
+            this.toastService.setTypeMatch(ToastType.updateContact);
+        }
+        user.pictureUrl = await this.storageService.uploadProfile(user.id, blob);
+        // update locally already, so that updating images will work without reloading
+        const idx = this.users().findIndex((item) => item.id === user.id);
+        if (idx >= 0) {
+            this.users.update((list) =>
+                list.map((item, i) => (i === idx ? { ...item, pictureUrl: user.pictureUrl } : item))
+            );
+        }
+        const userData = user.getCleanAddJson();
+        const { data, error } = await this.supabase.from('user').update([userData]).eq('id', user.id).select();
+    }
+
+    /**
+     * Update local pictures in this.userPictures
+     */
+    async getPictures() {
+        for (const user of this.users()) {
+            this.updateLocalPicture(user);
+        }
+    }
+
+    /**
+     * Update a single user in this.userPictures
+     * @param user local user to update for from this.userPictures
+     */
+    async updateLocalPicture(user: IUser) {
+        const blob = user.pictureUrl ? await this.storageService.getProfile(user.id) : null;
+        if (blob) {
+            const existingUrl = this.userPictures().get(user.id);
+            if (existingUrl) {
+                URL.revokeObjectURL(existingUrl);
+            }
+            const newUrl = URL.createObjectURL(blob);
+
+            this.userPictures.update((map) => {
+                const updated = new Map(map);
+                updated.set(user.id, newUrl);
+                return updated;
+            });
+        }
     }
 }

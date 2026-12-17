@@ -244,7 +244,12 @@ button {
     width: 24px;
     height: 24px;
 }
+
+.user-wrapper {
+    position: relative;
+}
 //#endregion
+
 //#region Mobile Media Queries
 
 @media screen and (max-width: 1258px) {

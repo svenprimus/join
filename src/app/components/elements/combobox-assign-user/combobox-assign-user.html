@@ -49,7 +49,7 @@
                                 [attr.id]="'user-' + user.id"
                                 [style.display]="isUserVisible(user) ? 'flex' : 'none'"
                             >
-                                <app-ic-contact class="user-ic" [name]="user.name"></app-ic-contact>
+                                <app-ic-contact class="user-ic" [name]="user.name" [userId]="user.id"></app-ic-contact>
                                 <p class="username">
                                     {{ user.name | titlecase }}
                                 </p>

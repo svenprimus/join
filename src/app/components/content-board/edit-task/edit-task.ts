@@ -286,7 +286,7 @@ export class EditTask {
      */
     async onChangedAttachment(currentTask: ITask) {
         if (this.attachmentsChanged()) {
-            await this.storageService.syncFiles(currentTask.id, this.storageService.thumbnails());
+            await this.storageService.syncAttachments(currentTask.id, this.storageService.thumbnails());
         }
     }
 

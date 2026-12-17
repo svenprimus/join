@@ -8,6 +8,7 @@ import { PopupConfirm } from '../../elements/popup-confirm/popup-confirm';
 import { Menu, MenuItem } from '@angular/aria/menu';
 import { CdkConnectedOverlay, CdkOverlayOrigin } from '@angular/cdk/overlay';
 import { Authentication } from '../../../services/authentication';
+import { ProfilePictureEdit } from '../../elements/profile-picture-edit/profile-picture-edit';
 
 @Component({
     imports: [
@@ -19,6 +20,7 @@ import { Authentication } from '../../../services/authentication';
         MenuItem,
         CdkConnectedOverlay,
         CdkOverlayOrigin,
+        ProfilePictureEdit,
     ],
     selector: 'app-main-view',
     styleUrl: './main-view.scss',
@@ -30,8 +32,8 @@ export class MainView {
     private readonly authService = inject(Authentication);
     private readonly showMenu = signal<boolean>(false);
     private readonly dbService = inject(ContactService);
-    private readonly dialogService = inject(ContactDialog);
-    private readonly showConfirm = signal<boolean>(false);
+    readonly dialogService = inject(ContactDialog);
+    readonly showConfirm = signal<boolean>(false);
     private readonly overlayListen = signal<boolean>(false);
 
     /**
@@ -41,6 +43,23 @@ export class MainView {
      */
     selectedUser = computed(() => {
         return this.dbService.users().find((u) => u.id === this.dbService.selectedUserID()) ?? null;
+    });
+
+    /**
+     * Determines whether the current user is currently logged in
+     */
+    isMe = computed(() => {
+        const selected = this.selectedUser();
+        const current = this.authService.currentUser();
+        return selected && current ? selected.uid === current.uid : false;
+    });
+
+    /**
+     * Determines whether the selected user is registered
+     */
+    isRegistered = computed(() => {
+        const selected = this.selectedUser();
+        return selected && selected.uid;
     });
 
     /**
@@ -92,18 +111,4 @@ export class MainView {
             }
         });
     }
-
-    /**
-     * Determines whether the delete action should be disabled.
-     * Deletion is disabled if no authentication UID is available
-     * for the selected user or if the selected user is the currently logged-in user.
-     */
-    disableDelete = computed(() => {
-        const selected = this.selectedUser();
-        const current = this.authService.currentUser();
-        if (!selected?.uid) {
-            return true;
-        }
-        return selected.uid === current?.uid;
-    });
 }

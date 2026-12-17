@@ -76,7 +76,7 @@ export class TasksService {
         const taskData = task.getCleanAddJson();
         const { data, error } = await this.supabase.from('tasks').insert([taskData]).select();
         if (data && !error) {
-            await this.storage.uploadFiles(data.at(0).id, attachements);
+            await this.storage.uploadAttachments(data.at(0).id, attachements);
             this.toastService.showIcon.set(true);
             this.toastService.showToast('Task added to board', ToastType.insertTask);
         }
