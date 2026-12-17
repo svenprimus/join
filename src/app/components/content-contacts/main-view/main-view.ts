@@ -8,10 +8,7 @@ import { PopupConfirm } from '../../elements/popup-confirm/popup-confirm';
 import { Menu, MenuItem } from '@angular/aria/menu';
 import { CdkConnectedOverlay, CdkOverlayOrigin } from '@angular/cdk/overlay';
 import { Authentication } from '../../../services/authentication';
-import { CompressService } from '../../../services/compress-service';
-import { ErrorService } from '../../../services/error-service';
-import { StorageService } from '../../../services/storage-service';
-import { User } from '../../models/user';
+import { ProfilePictureEdit } from '../../elements/profile-picture-edit/profile-picture-edit';
 
 @Component({
     imports: [
@@ -23,6 +20,7 @@ import { User } from '../../models/user';
         MenuItem,
         CdkConnectedOverlay,
         CdkOverlayOrigin,
+        ProfilePictureEdit,
     ],
     selector: 'app-main-view',
     styleUrl: './main-view.scss',
@@ -35,8 +33,6 @@ export class MainView {
     private readonly showMenu = signal<boolean>(false);
     private readonly dbService = inject(ContactService);
     readonly dialogService = inject(ContactDialog);
-    readonly compressService = inject(CompressService);
-    readonly errorService = inject(ErrorService);
     readonly showConfirm = signal<boolean>(false);
     private readonly overlayListen = signal<boolean>(false);
 
@@ -47,6 +43,23 @@ export class MainView {
      */
     selectedUser = computed(() => {
         return this.dbService.users().find((u) => u.id === this.dbService.selectedUserID()) ?? null;
+    });
+
+    /**
+     * Determines whether the current user is currently logged in
+     */
+    isMe = computed(() => {
+        const selected = this.selectedUser();
+        const current = this.authService.currentUser();
+        return selected && current ? selected.uid === current.uid : false;
+    });
+
+    /**
+     * Determines whether the selected user is registered
+     */
+    isRegistered = computed(() => {
+        const selected = this.selectedUser();
+        return selected && selected.uid;
     });
 
     /**
@@ -97,80 +110,5 @@ export class MainView {
                 this.authService.signOut();
             }
         });
-    }
-
-    /**
-     * Determines whether the user is currently logged in and their self, or not registered.
-     * Deletion is disabled if no authentication UID is available
-     * for the selected user or if the selected user is the currently logged-in user.
-     */
-    isMeOrUnregistered = computed(() => {
-        const selected = this.selectedUser();
-        const current = this.authService.currentUser();
-        if (!selected?.uid) {
-            return true;
-        }
-        return selected.uid === current?.uid;
-    });
-
-    /**
-     * Event for picking file via filepicker. Take files and process them.
-     * @param event
-     */
-    onFilesSelected(event: Event) {
-        const input = event.target as HTMLInputElement;
-        if (input.files) {
-            this.processFiles(input.files);
-        }
-    }
-
-    /**
-     * Check validity of file and set the new profile picture
-     * @param files FileList from input
-     */
-    private async processFiles(files: FileList): Promise<void> {
-        const user = this.selectedUser();
-        if (user) {
-            let error: 'type' | 'size' | 'none' = this.checkFileErrors(files);
-            if (error === 'none') {
-                for (const file of Array.from(files)) {
-                    const blob = await this.compressService.compressImage(file, 100, 100, 1);
-                    this.dbService.editPicture(new User(user), blob, true);
-                }
-            }
-            this.showFileError(error);
-        }
-    }
-
-    /**
-     * Check validity of all files for their type and their single size.
-     * @param files FileList
-     * @returns 'type' | 'size' | 'totalSize' | 'none'
-     */
-    private checkFileErrors(files: FileList): 'type' | 'size' | 'none' {
-        let error: 'type' | 'size' | 'none' = 'none';
-        for (const file of Array.from(files)) {
-            if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
-                error = 'type';
-                break;
-            }
-            if (file.size > 0.5 * 1024 * 1024) {
-                error = 'size';
-                break;
-            }
-        }
-        return error;
-    }
-
-    /**
-     * By given error, trigger an error toast message with appropriate message.
-     * @param error 'type' | 'size' | 'totalSize' | 'none'
-     */
-    private showFileError(error: 'type' | 'size' | 'none' = 'none') {
-        if (error === 'type') {
-            this.errorService.showError('This file format is not allowed!', 'Allowed files: JPEG, PNG and WebP');
-        } else if (error == 'size') {
-            this.errorService.showError('File is too large!', 'File size must not exceed 500 kB');
-        }
     }
 }

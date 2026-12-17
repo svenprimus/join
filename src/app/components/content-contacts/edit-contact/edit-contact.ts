@@ -8,9 +8,10 @@ import { ContactService } from '../../../services/contact-service';
 import { PopupConfirm } from '../../elements/popup-confirm/popup-confirm';
 import { CustomValidators } from '../../../services/custom-validators';
 import { Authentication } from '../../../services/authentication';
+import { ProfilePictureEdit } from '../../elements/profile-picture-edit/profile-picture-edit';
 
 @Component({
-    imports: [IcContact, ButtonPrimary, ReactiveFormsModule, PopupConfirm],
+    imports: [IcContact, ButtonPrimary, ReactiveFormsModule, PopupConfirm, ProfilePictureEdit],
     selector: 'app-edit-contact',
     styleUrl: './edit-contact.scss',
     templateUrl: './edit-contact.html',
@@ -37,6 +38,37 @@ export class EditContact {
             return true;
         }
         return selected.uid === current?.uid;
+    });
+
+    /**
+     * Determines whether the user is currently logged in and their self, or not registered.
+     * Deletion is disabled if no authentication UID is available
+     * for the selected user or if the selected user is the currently logged-in user.
+     */
+    isMeOrUnregistered = computed(() => {
+        const selected = this.dialogService.selectedUser();
+        const current = this.authService.currentUser();
+        if (!selected?.uid) {
+            return true;
+        }
+        return selected.uid === current?.uid;
+    });
+
+    /**
+     * Determines whether the current user is currently logged in
+     */
+    isMe = computed(() => {
+        const selected = this.dialogService.selectedUser();
+        const current = this.authService.currentUser();
+        return selected && current ? selected.uid === current.uid : false;
+    });
+
+    /**
+     * Determines whether the selected user is registered
+     */
+    isRegistered = computed(() => {
+        const selected = this.dialogService.selectedUser();
+        return selected && selected.uid;
     });
 
     /**

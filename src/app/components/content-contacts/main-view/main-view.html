@@ -21,7 +21,7 @@
             <button
                 (click)="hideMenu(); showConfirm.set(true)"
                 class="button-mobile-text"
-                [disabled]="!isMeOrUnregistered()"
+                [disabled]="!isMe() && isRegistered()"
             >
                 <p>Delete</p>
             </button>
@@ -39,21 +39,9 @@
 <div class="detailed-view" [class.move-in]="selectedUser()" [class.d-none]="!selectedUser()">
     <div class="user-container">
         <div class="user-wrapper">
-            @if (isMeOrUnregistered()) {
-                <div class="file-picker">
-                    <input
-                        #userFileInput
-                        class="file-picker-input"
-                        type="file"
-                        accept="image/jpeg, image/png, image/webp"
-                        (change)="onFilesSelected($event)"
-                    />
-                    <button (click)="userFileInput.click()" aria-label="Edit profile picture" class="file-picker-btn">
-                        <img src="./assets/icons/edit-white.svg" alt="" aria-hidden="true" />
-                    </button>
-                </div>
+            @if (isMe()) {
+                <app-profile-picture-edit [user]="selectedUser()" [overlay]="true"></app-profile-picture-edit>
             }
-
             <app-ic-contact
                 [enableShadow]="true"
                 class="user-ic"
@@ -73,7 +61,7 @@
                 <button (click)="dialogService.open('edit', selectedUser())">
                     <p class="button-text"><img src="./assets/icons/edit.svg" alt="" aria-hidden="true" />Edit</p>
                 </button>
-                <button (click)="showConfirm.set(true)" [disabled]="!isMeOrUnregistered()">
+                <button (click)="showConfirm.set(true)" [disabled]="!isMe() && isRegistered()">
                     <p class="button-text"><img src="./assets/icons/delete.svg" alt="" aria-hidden="true" />Delete</p>
                 </button>
             </div>

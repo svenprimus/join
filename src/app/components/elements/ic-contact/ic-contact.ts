@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { IUser } from '../../../interfaces/iuser';
 import { ContactService } from '../../../services/contact-service';
 const iconColors = [
@@ -33,7 +33,8 @@ export class IcContact {
 
     previewUrl = computed(() => {
         const id = this.userId();
-        return id ? (this.dbService.userPictures().get(id) ?? '') : '';
+        if (id === null) return undefined;
+        return this.dbService.userPictures().get(id);
     });
 
     /**
@@ -57,7 +58,7 @@ export class IcContact {
     /**
      * Calculate a simple hash based on the full name string and quantize to the index of possible colors.
      * @param fullname {string} - Full name string.
-     * @returns {number} -  index of iconColors to be used
+     * @returns index of iconColors to be used
      */
     getColorIndex(fullname: string) {
         let hash = 0;

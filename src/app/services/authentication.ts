@@ -18,8 +18,15 @@ export class Authentication {
     private readonly session = signal<Session | null>(null);
     readonly currentUser = signal<IUser | undefined>(undefined);
 
+    onceAfterSignIn: boolean = true;
+
     readonly isSignedIn = computed<boolean>(() => {
-        return false === (null === this.session());
+        const signedIn = false === (null === this.session());
+        if (signedIn && this.onceAfterSignIn) {
+            this.onceAfterSignIn = false;
+            this.contactService.getPictures();
+        }
+        return signedIn;
     });
 
     /**
@@ -106,6 +113,7 @@ export class Authentication {
         if (error) {
             this.initialized.set(true);
         }
+        this.onceAfterSignIn = true;
         this.navService.goTo('login');
         this.dbService.selectedUserID.set(null);
         await this.isInitializing();

@@ -1,4 +1,4 @@
-import { Service, signal, inject, computed } from '@angular/core';
+import { Service, signal, inject, computed, WritableSignal, Signal } from '@angular/core';
 import { IUser } from '../interfaces/iuser';
 import { User } from '../components/models/user';
 import { Toast, ToastType } from './toast';
@@ -18,7 +18,7 @@ export class ContactService {
     readonly selectedUserID = signal<number | null>(null);
     readonly shouldScrollToSelectedUser = signal<boolean>(false);
 
-    userPictures = signal<Map<number, string>>(new Map<number, string>());
+    userPictures = signal<Map<number, string>>(new Map());
 
     /**
      * Fetch and sort users.
@@ -94,7 +94,11 @@ export class ContactService {
         .channel('user-update-channel')
         .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'user' }, (payload) => {
             this.users.update((list) =>
-                list.map((user) => (user.id === payload.new['id'] ? { ...user, ...payload.new } : user))
+                list.map((user) => {
+                    const now = user.id === payload.new['id'] ? { ...user, ...payload.new } : user;
+                    this.updateLocalPicture(user);
+                    return now;
+                })
             );
             this.toastService.showToast('Contact succesfully updated', ToastType.updateContact);
         })
@@ -138,7 +142,6 @@ export class ContactService {
         this.users.set(user);
         this.userList = this.users();
         this.sortUsers();
-        this.getPictures();
     }
 
     /**
@@ -214,14 +217,24 @@ export class ContactService {
 
     async getPictures() {
         for (const user of this.users()) {
-            const blob = user.pictureUrl ? await this.storageService.getProfile(user.id) : null;
-            if (blob) {
-                const existingUrl = this.userPictures().get(user.id);
-                if (existingUrl) {
-                    URL.revokeObjectURL(existingUrl);
-                }
-                this.userPictures().set(user.id, URL.createObjectURL(blob));
+            this.updateLocalPicture(user);
+        }
+    }
+
+    async updateLocalPicture(user: IUser) {
+        const blob = user.pictureUrl ? await this.storageService.getProfile(user.id) : null;
+        if (blob) {
+            const existingUrl = this.userPictures().get(user.id);
+            if (existingUrl) {
+                URL.revokeObjectURL(existingUrl);
             }
+            const newUrl = URL.createObjectURL(blob);
+
+            this.userPictures.update((map) => {
+                const updated = new Map(map);
+                updated.set(user.id, newUrl);
+                return updated;
+            });
         }
     }
 }

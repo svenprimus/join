@@ -1,0 +1,16 @@
+<div [class.overlay]="overlay()" [class.icon]="!overlay()">
+    <input
+        #userFileInput
+        class="file-picker-input"
+        type="file"
+        accept="image/jpeg, image/png, image/webp"
+        (change)="onFilesSelected($event)"
+    />
+    <button (click)="userFileInput.click()" aria-label="Edit profile picture" class="file-picker-btn">
+        @if (overlay()) {
+            <img src="./assets/icons/edit-white.svg" alt="" aria-hidden="true" />
+        } @else {
+            <img src="./assets/icons/camera.svg" alt="" aria-hidden="true" />
+        }
+    </button>
+</div>

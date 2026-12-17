@@ -43,12 +43,15 @@ export class StorageService {
 
     /**
      * Upload given Blob to desired path in storage.
+     * We must control cache, otherwise pictures will not update unless reload.
      * @param storage supabase storage name
      * @param blob blob file
      * @param paths paths to delete
      */
     async upload(storage: string, blob: Blob, path: string): Promise<void> {
-        const { error } = await this.supabase.storage.from(storage).upload(path, blob, { upsert: true });
+        const { error } = await this.supabase.storage
+            .from(storage)
+            .upload(path, blob, { upsert: true, cacheControl: '0' });
         if (error) {
             throw error;
         }
@@ -66,12 +69,15 @@ export class StorageService {
 
     /**
      * Download a file from given path of storage
+     * We must control cache, otherwise pictures will not update unless reload.
      * @param storage supabase storage name
      * @param paths paths to delete
      * @returns
      */
     async download(storage: string, path: string): Promise<Blob | null> {
-        const { data, error } = await this.supabase.storage.from(storage).download(path);
+        const { data, error } = await this.supabase.storage.from(storage).download(path, {
+            cacheNonce: crypto.randomUUID(),
+        });
         if (error || !data) {
             return null;
         }
