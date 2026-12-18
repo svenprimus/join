@@ -25,6 +25,26 @@
     background-color: $color-nav-high;
     box-shadow: 0 0 $size-task-card-shadow 3px #00000014;
     cursor: pointer;
+
+    &:hover {
+        animation: shake 150ms ease;
+    }
+    cursor: grab;
+}
+
+@keyframes shake {
+    0% {
+        transform: rotate(0g);
+    }
+    25% {
+        transform: rotate(-3deg);
+    }
+    50% {
+        transform: rotate(3deg);
+    }
+    100% {
+        transform: rotate(0);
+    }
 }
 
 .label-wrapper {
