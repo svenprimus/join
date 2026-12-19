@@ -37,11 +37,13 @@
             </header>
             <figure>
                 @if (viewerService.image()) {
-                    <img
-                        [src]="viewerService.image()?.previewUrl"
-                        [alt]="viewerService.image()?.name"
-                        [style.transform]="'scale(' + zoom() + ')'"
-                    />
+                    <div class="zoom-wrapper">
+                        <img
+                            [src]="viewerService.image()?.previewUrl"
+                            [alt]="viewerService.image()?.name"
+                            [style.zoom]="zoom()"
+                        />
+                    </div>
                 } @else if (!viewerService.isTimeout()) {
                     <app-spinner></app-spinner>
                 } @else {

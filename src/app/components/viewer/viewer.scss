@@ -77,11 +77,12 @@ figure {
     min-height: 0;
     z-index: 4;
     overflow: auto;
+    border-radius: 30px;
 
-    img {
-        min-height: 0;
+    .zoom-wrapper {
         max-width: 100%;
         max-height: 100%;
+        min-height: 0;
         object-fit: contain;
     }
 }
