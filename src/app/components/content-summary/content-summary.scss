@@ -10,6 +10,7 @@
     margin-right: 5px;
     position: relative;
     gap: 20px;
+    gap: clamp(5px, calc((100svh - $height-page-min) * 15 / 430 + 5px), 20px);
     display: flex;
     flex-direction: column;
     max-height: $height-content-desktop;
@@ -43,7 +44,7 @@ section {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
     grid-template-rows: repeat(3, 1fr);
-    gap: 15px;
+    gap: clamp(8px, calc((100svh - $height-page-min) * 7 / 430 + 8px), 15px);
     width: 50%;
     height: fit-content;
 }
@@ -53,7 +54,7 @@ section {
     align-items: center;
     justify-content: center;
     gap: clamp-px(10, 20, 1400, $media-m-raw);
-    padding: 10px;
+    padding-block: clamp(4px, calc((100svh - $height-page-min) * 6 / 430 + 4px), 10px);
     max-height: 168px;
     transition: 0.2s ease;
     cursor: pointer;
