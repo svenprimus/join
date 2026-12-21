@@ -10,7 +10,10 @@
     scroll-behavior: smooth;
     text-decoration: none;
     -webkit-tap-highlight-color: transparent;
-    @include mixin.scrollbar-light();
+}
+
+html {
+    @include mixin.scrollbar-light;
 }
 
 body {

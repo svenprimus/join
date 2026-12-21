@@ -12,7 +12,8 @@ dialog {
     border: none;
     background: transparent;
     @include flex-center;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
 }
 
 .animation-wrapper {

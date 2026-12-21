@@ -12,7 +12,8 @@ dialog {
     border: none;
     background: transparent;
     @include flex-center;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
 }
 
 .animation-wrapper {
@@ -25,10 +26,9 @@ dialog {
     background: white;
     border-radius: 30px;
     box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.4);
-        display: flex;
+    display: flex;
     overflow: hidden;
     @include scrollbar-light(4, 10);
-
 }
 
 .dialog_wrapper {
@@ -41,7 +41,7 @@ dialog {
 
 .dialog-header {
     height: 75px;
-        flex: 0 0 auto;
+    flex: 0 0 auto;
     padding: 40px 40px 0 40px;
 }
 
@@ -198,7 +198,7 @@ dialog {
 .buttons {
     width: 100%;
     display: flex;
-        flex: 0 0 auto;
+    flex: 0 0 auto;
     justify-content: end;
     gap: 8px;
     padding: 24px 40px 48px 40px;

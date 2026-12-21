@@ -13,6 +13,7 @@ dialog {
     border: none;
     background: transparent;
     @include flex-center;
+    overflow-x: hidden;
     overflow-y: auto;
 }
 
