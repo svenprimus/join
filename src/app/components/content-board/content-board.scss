@@ -204,6 +204,10 @@ main {
     scroll-behavior: auto;
     display: flex;
     flex-direction: column;
+
+    &:active {
+        cursor: grabbing;
+    }
 }
 
 main,

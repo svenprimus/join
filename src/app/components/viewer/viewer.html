@@ -35,13 +35,20 @@
                     </button>
                 </span>
             </header>
-            <figure>
+            <figure
+                #scrollWrapper
+                (pointerdown)="startDragging($event)"
+                (pointermove)="drag($event)"
+                (pointerup)="stopDragging($event)"
+                (pointerleave)="stopDragging($event)"
+            >
                 @if (viewerService.image()) {
-                    <div class="zoom-wrapper">
+                    <div class="zoom-wrapper" draggable="false">
                         <img
                             [src]="viewerService.image()?.previewUrl"
                             [alt]="viewerService.image()?.name"
                             [style.zoom]="zoom()"
+                            draggable="false"
                         />
                     </div>
                 } @else if (!viewerService.isTimeout()) {
