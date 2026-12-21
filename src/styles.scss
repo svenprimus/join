@@ -12,10 +12,14 @@
     -webkit-tap-highlight-color: transparent;
 }
 
+html {
+    @include mixin.scrollbar-light;
+}
+
 body {
     display: flex;
     flex-direction: column;
-    min-height: 550px;
+    min-height: $height-page-min;
     height: 100svh;
     background-color: $color-bg-content;
 }

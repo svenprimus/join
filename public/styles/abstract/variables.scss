@@ -38,6 +38,7 @@ $size-task-card-shadow: 10px;
 $size-task-card-menu-radius: 20px;
 $size-summary-icon: clamp(56px, calc((100svw - $media-sm) * 14 / (1400 - $media-sm-raw) + 56px), 70px);
 
+$height-page-min: 550px;
 $height-header: 80px;
 $height-footer: 80px;
 $height-content-desktop: calc(100svh - $height-header);

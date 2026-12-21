@@ -15,8 +15,8 @@
     gap: 20px;
     display: flex;
     flex-direction: column;
-    max-height: $height-content-desktop;
     width: 100%;
+    height: 100%;
     overflow-y: auto;
     @include scrollbar-light(4, 8);
 }

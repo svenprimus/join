@@ -23,6 +23,7 @@ export class ContactDialog {
             this.mode.set(mode);
             this.selectedUser.set(user);
             this.isOpen.set(true);
+            document.body.style.overflow = 'hidden';
         }
     }
 
@@ -36,6 +37,7 @@ export class ContactDialog {
         this.mode.set(mode);
         this.selectedTask.set(task);
         this.isOpen.set(true);
+        document.body.style.overflow = 'hidden';
     }
 
     /** Opens the task dialog in edit mode. */
@@ -67,6 +69,7 @@ export class ContactDialog {
                 this.mode.set(null);
                 this.selectedUser.set(null);
                 this.selectedTask.set(null);
+                document.body.style.overflow = '';
             }, 300);
         }
     }

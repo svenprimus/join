@@ -16,5 +16,5 @@
         src="./assets/icons/person-white.svg"
         alt="person symbol"
     />
-    <img class="profile" [class.d-none]="!isDummy() && !previewUrl()" [src]="previewUrl()" alt="Profile Picture" />
+    <img class="profile" [class.d-none]="isDummy() || !previewUrl()" [src]="previewUrl()" alt="Profile Picture" />
 </div>
