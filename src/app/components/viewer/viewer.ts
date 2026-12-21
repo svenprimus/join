@@ -12,6 +12,13 @@ export class Viewer {
     private readonly viewerService = inject(ViewerService);
     private readonly dialog = viewChild<ElementRef<HTMLDialogElement>>('viewer');
     private readonly zoom = signal<number>(1);
+    private readonly scrollWrapper = viewChild.required<ElementRef<HTMLElement>>('scrollWrapper');
+
+    isDragging = false;
+    startX = 0;
+    startY = 0;
+    scrollLeft = 0;
+    scrollTop = 0;
 
     /**
      * Creates an effect that reacts to changes in the dialog state
@@ -68,5 +75,47 @@ export class Viewer {
      */
     zoomOut() {
         this.zoom.set(this.zoom() * 0.8);
+    }
+
+    /**
+     * Start dragging the image within the scrollWrapper. Snapshot current position and pointer id.
+     * @param event PointerEvent
+     */
+    startDragging(event: PointerEvent): void {
+        const wrapper = this.scrollWrapper().nativeElement;
+        wrapper.setPointerCapture(event.pointerId);
+        this.isDragging = true;
+        this.startX = event.pageX;
+        this.startY = event.pageY;
+        this.scrollLeft = wrapper.scrollLeft;
+        this.scrollTop = wrapper.scrollTop;
+    }
+
+    /**
+     * Get relative pointer position and adapt current scroll position.
+     * @param event PointerEvent
+     * @returns void
+     */
+    drag(event: PointerEvent): void {
+        if (!this.isDragging) return;
+        event.preventDefault();
+        const wrapper = this.scrollWrapper().nativeElement;
+        wrapper.scrollTo({
+            left: this.scrollLeft - (event.pageX - this.startX),
+            top: this.scrollTop - (event.pageY - this.startY),
+            behavior: 'instant',
+        });
+    }
+
+    /**
+     * Release current pointer capture.
+     * @param event PointerEvent
+     */
+    stopDragging(event: PointerEvent): void {
+        this.isDragging = false;
+        const wrapper = this.scrollWrapper().nativeElement;
+        if (wrapper.hasPointerCapture(event.pointerId)) {
+            wrapper.releasePointerCapture(event.pointerId);
+        }
     }
 }

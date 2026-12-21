@@ -1,6 +1,6 @@
 import { computed, inject, Service, signal } from '@angular/core';
 import { SupabaseService } from './supabase';
-import { Session, User } from '@supabase/supabase-js';
+import { AuthChangeEvent, Session, User } from '@supabase/supabase-js';
 import { ContactService } from './contact-service';
 import { User as Contact } from '../components/models/user';
 import { Toast, ToastType } from './toast';
@@ -13,20 +13,14 @@ export class Authentication {
     private readonly contactService = inject(ContactService);
     private readonly toastService = inject(Toast);
     private readonly navService = inject(TrackableNavigate);
-    private readonly dbService = inject(ContactService);
     private readonly signedInService = inject(Signedin);
+
     private readonly initialized = signal<boolean>(false);
     private readonly session = signal<Session | null>(null);
     readonly currentUser = signal<IUser | undefined>(undefined);
 
-    onceAfterSignIn: boolean = true;
-
     readonly isSignedIn = computed<boolean>(() => {
         const signedIn = false === (null === this.session());
-        if (signedIn && this.onceAfterSignIn) {
-            this.onceAfterSignIn = false;
-            this.contactService.getPictures();
-        }
         return signedIn;
     });
 
@@ -36,7 +30,7 @@ export class Authentication {
      */
     constructor() {
         this.client.supabase.auth.onAuthStateChange((event, session) => {
-            this.setSession(session);
+            this.setSession(event, session);
         });
     }
 
@@ -87,7 +81,6 @@ export class Authentication {
             return false;
         }
         await this.isInitializing();
-        this.signedInService.signedIn = true;
         return true;
     }
 
@@ -102,7 +95,6 @@ export class Authentication {
             this.initialized.set(true);
         }
         await this.isInitializing();
-        this.signedInService.signedIn = error ? false : true;
         return error ? false : true;
     }
 
@@ -116,11 +108,9 @@ export class Authentication {
         if (error) {
             this.initialized.set(true);
         }
-        this.onceAfterSignIn = true;
         this.navService.goTo('login');
-        this.dbService.selectedUserID.set(null);
+        this.contactService.selectedUserID.set(null);
         await this.isInitializing();
-        this.signedInService.signedIn = error ? false : true;
         return error ? false : true;
     }
 
@@ -148,10 +138,17 @@ export class Authentication {
      * temporarily in other signals
      * @param session {Session | null} - supabase auth session
      */
-    private async setSession(session: Session | null) {
+    private async setSession(event: AuthChangeEvent, session: Session | null) {
         await this.udpateUser(session?.user?.id);
         this.session.set(session);
         this.initialized.set(true);
+
+        if (event === 'SIGNED_IN') {
+            this.signedInService.signedIn = true;
+            this.contactService.getPicturesWhenReady();
+        } else if (event === 'SIGNED_OUT') {
+            this.signedInService.signedIn = false;
+        }
     }
 
     /**

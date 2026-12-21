@@ -30,6 +30,9 @@
         animation: shake 150ms ease;
     }
     cursor: grab;
+    &:active {
+        cursor: grabbing;
+    }
 }
 
 @keyframes shake {
