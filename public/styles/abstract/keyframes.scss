@@ -22,7 +22,7 @@
 
 @keyframes moveInLeftVisible {
     0% {
-        transform: translateX(100svw);
+        transform: translateX(100vw);
     }
     100% {
         opacity: 1;
@@ -36,13 +36,13 @@
         transform: translateX(0);
     }
     100% {
-        transform: translateX(100svw);
+        transform: translateX(100vw);
     }
 }
 
 @keyframes moveInUpVisible {
     0% {
-        transform: translateY(100svh);
+        transform: translateY(100vh);
     }
     100% {
         opacity: 1;
@@ -56,6 +56,6 @@
         transform: translateY(0);
     }
     100% {
-        transform: translateY(100svh);
+        transform: translateY(100vh);
     }
 }
