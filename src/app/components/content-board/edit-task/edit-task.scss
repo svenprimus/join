@@ -25,11 +25,24 @@ dialog {
     background: white;
     border-radius: 30px;
     box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.4);
+    display: flex;
+    overflow: hidden;
 }
 
 .dialog-wrapper {
     width: 100%;
-    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+}
+
+.dialog-wrapper form {
+    width: 100%;
+    min-height: 0;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
 }
 
 .dialog-header {
@@ -38,6 +51,7 @@ dialog {
     display: flex;
     justify-content: end;
     margin-bottom: 24px;
+    flex: 0 0 auto;
 }
 
 .close {
@@ -56,9 +70,10 @@ dialog {
 }
 
 .dialog-content {
-    max-height: 70dvh;
     padding-inline: 40px;
     overflow-y: auto;
+    min-height: 0;
+    flex: 1 1 auto;
 }
 
 .input-container {
@@ -168,6 +183,7 @@ dialog {
     display: flex;
     justify-content: end;
     padding: 24px 40px 48px 40px;
+    flex: 0 0 auto;
 }
 
 .spinn-wrapper {
@@ -186,7 +202,6 @@ dialog {
     }
 
     .dialog-content {
-        max-height: 65dvh;
         padding-inline: 24px;
     }
 

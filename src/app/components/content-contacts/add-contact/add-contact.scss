@@ -13,9 +13,9 @@ dialog {
     border: none;
     background: transparent;
     @include flex-center;
-    overflow: hidden;
+    overflow-y: auto;
 }
-
+// TODO ICON BUG
 .animation-wrapper {
     width: 95%;
     height: clamp(400px, calc((100svh - 400px) + 400px), 600px);

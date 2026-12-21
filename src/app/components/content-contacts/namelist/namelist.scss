@@ -5,7 +5,8 @@
 .wrapper {
     width: clamp-px(295, 395, 1070, 950);
     background-color: white;
-    height: $height-content-desktop;
+    height: 100%;
+
     display: flex;
     flex-direction: column;
     overflow: hidden;
