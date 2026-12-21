@@ -142,6 +142,7 @@ export class ContactService {
         this.users.set(user);
         this.userList = this.users();
         this.sortUsers();
+        this.getPicturesWhenReady();
     }
 
     /**
@@ -231,9 +232,11 @@ export class ContactService {
     }
 
     /**
-     * Update local pictures in this.userPictures
+     * Update local pictures in this.userPictures, as soon as
+     * Authentication AND ContactService (users() !== []) are ready.
+     * MUST be called from both services accordingly.
      */
-    async getPictures() {
+    async getPicturesWhenReady() {
         for (const user of this.users()) {
             this.updateLocalPicture(user);
         }

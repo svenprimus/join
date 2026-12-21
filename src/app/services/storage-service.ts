@@ -83,7 +83,6 @@ export class StorageService {
         const { data, error } = await this.supabase.storage.from(storage).download(path, {
             cacheNonce: crypto.randomUUID(),
         });
-
         if (error || !data) {
             return null;
         }
@@ -254,8 +253,8 @@ export class StorageService {
 
     /**
      * Delete picture related to that user id
-     * @param userId 
-     * @returns 
+     * @param userId
+     * @returns
      */
     async deleteProfile(userId: number) {
         const files: string[] = [];
