@@ -38,7 +38,7 @@ export class FilePreview {
         if (!fullImg) return;
 
         if (task) {
-            const blob = await this.storageService.getFromBlob(fullImg, task.id);
+            const blob = await this.storageService.getFromBase64(fullImg, task);
             fullImg.blob = blob?.blob ?? fullImg.blob;
         }
         this.storageService.invokeLink(fullImg);

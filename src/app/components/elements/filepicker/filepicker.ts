@@ -3,6 +3,7 @@ import { ErrorService } from '../../../services/error-service';
 import { IImageAttachment } from '../../../interfaces/iattachement';
 import { IdGenerator } from '../../../services/id-generator';
 import { CompressService } from '../../../services/compress-service';
+import { ViewerService } from '../../../services/viewer-service';
 
 @Component({
     imports: [],
@@ -16,6 +17,7 @@ export class Filepicker {
     private readonly errorService = inject(ErrorService);
     private readonly compressService = inject(CompressService);
     private readonly idService = inject(IdGenerator);
+    private readonly viewerService = inject(ViewerService);
     private readonly isDragover = signal<'idle' | 'valid' | 'invalid'>('idle');
     private readonly allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
     private readonly maxSizeTotal = 1 * 1024 * 1024;
@@ -35,19 +37,37 @@ export class Filepicker {
      */
     private async processFiles(files: FileList): Promise<void> {
         let error: 'type' | 'size' | 'totalSize' | 'none' = this.checkFileErrors(files);
+        let totalSize = this.images().reduce((sum, image) => sum + image.size, 0);
         if (error === 'none') {
-            let totalSize = this.images().reduce((sum, image) => sum + image.size, 0);
             for (const file of Array.from(files)) {
-                const blob = await this.compressService.compressImage(file, 800, 800, 0.7);
-                if (totalSize + blob.size > this.maxSizeTotal) {
+                const { blob, bSize } = await this.getCompressBlobAndSize(file);
+                if (totalSize + bSize > this.maxSizeTotal) {
                     error = 'totalSize';
+                    totalSize += bSize;
                     break;
                 }
-                totalSize += blob.size;
+                totalSize += bSize;
                 this.updateImages(blob, file.name);
             }
         }
-        this.showFileError(error);
+        this.showFileError(error, totalSize);
+    }
+
+    /**
+     * From given file, return a compressed blob with related Base64 size, that would be needed for backend.
+     * @param file File
+     * @returns Promise<{blob: Blob; bSize: number;}>
+     */
+    private async getCompressBlobAndSize(file: File): Promise<{
+        blob: Blob;
+        bSize: number;
+    }> {
+        const blob = await this.compressService.compressImageToBlob(file, 800, 800, 0.7);
+        const bSize = await this.compressService
+            .blobToBase64(blob)
+            .then((base64) => this.compressService.getByteSize(base64));
+
+        return { blob, bSize };
     }
 
     /**
@@ -57,11 +77,17 @@ export class Filepicker {
      */
     updateImages(blob: Blob, name: string): void {
         const previewUrl = URL.createObjectURL(blob);
+        const extensions: Record<string, string> = {
+            'image/jpeg': 'jpg',
+            'image/png': 'png',
+            'image/webp': 'webp',
+        };
+        const extension = extensions[blob.type];
         this.images.update((current) => [
             ...current,
             {
                 id: this.useIdBaseFromExisting() ? this.idService.getNextFrom(this.images()) : this.idService.get(),
-                name: `${name.split('.').slice(0, -1).join('.')}.webp`,
+                name: `${name.replace(/\.[^.]+$/, '')}.${extension}`,
                 blob,
                 previewUrl,
                 size: blob.size,
@@ -152,7 +178,7 @@ export class Filepicker {
      * By given error, trigger an error toast message with appropriate message.
      * @param error 'type' | 'size' | 'totalSize' | 'none'
      */
-    private showFileError(error: 'type' | 'size' | 'totalSize' | 'none' = 'none') {
+    private showFileError(error: 'type' | 'size' | 'totalSize' | 'none' = 'none', currentSize: number | undefined) {
         if (error === 'type') {
             this.errorService.showError('This file format is not allowed!', 'Allowed files: JPEG, PNG and WebP');
         } else if (error == 'size') {
@@ -160,7 +186,7 @@ export class Filepicker {
         } else if (error == 'totalSize') {
             this.errorService.showError(
                 'Total attachement is too large!',
-                'Total size after compression must not exceed 1 MB'
+                `Total size after processing must not exceed 1 MB (currently ${this.viewerService.getSizeString(currentSize)})`
             );
         }
     }
