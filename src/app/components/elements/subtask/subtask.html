@@ -34,39 +34,43 @@
     <div class="duplicate-warn" role="status" aria-live="polite">
         @if (duplicateExists()) {
             <p>Warning: Subtask already exists, continue?</p>
+        } @else if (subtaskEntry.invalid) {
+            <p>The subtask is empty.</p>
         }
     </div>
 </div>
 <ul>
-    @for (entry of subtaskItems; track $index) {
+    @for (entry of subtaskEntries; track $index) {
         <li class="subtask-item" [attr.id]="'subtask-' + $index">
             <div
                 class="subtask-content-wrapper"
-                (dblclick)="openEdit(btnEditContainer, btnEntryEditContainer, inputRef)"
+                (dblclick)="openEdit(btnEditContainer, btnEntryEditContainer, inputRef, entry.control)"
             >
                 <input
                     name="subtaskInputItem"
                     class="subtask-item-input"
                     type="text"
-                    [value]="entry.title"
-                    [attr.aria-label]="'Subtask: ' + entry.title"
+                    [formControl]="entry.control"
+                    [attr.aria-label]="'Subtask: ' + entry.subtask.title"
                     #inputRef
-                    disabled
-                    (keydown.enter)="
-                        saveEdit($index, inputRef.value, btnEditContainer, btnEntryEditContainer, inputRef)
-                    "
+                    (keydown.enter)="$event.preventDefault(); saveEdit(entry, btnEditContainer, btnEntryEditContainer)"
+                    (blur)="onSubtaskItemBlur(entry, btnEditContainer, btnEntryEditContainer)"
                 />
 
                 <div class="btn-entry-container" #btnEditContainer>
                     <button
                         type="button"
-                        [attr.aria-label]="'Edit subtask: ' + entry.title"
-                        (click)="openEdit(btnEditContainer, btnEntryEditContainer, inputRef)"
+                        [attr.aria-label]="'Edit subtask: ' + entry.subtask.title"
+                        (click)="openEdit(btnEditContainer, btnEntryEditContainer, inputRef, entry.control)"
                     >
                         <img src="./assets/icons/edit.svg" alt="" aria-hidden="true" />
                     </button>
                     <hr />
-                    <button type="button" [attr.aria-label]="'Delete subtask: ' + entry.title" (click)="delete($index)">
+                    <button
+                        type="button"
+                        [attr.aria-label]="'Delete subtask: ' + entry.subtask.title"
+                        (click)="delete($index)"
+                    >
                         <img src="./assets/icons/delete.svg" alt="" aria-hidden="true" />
                     </button>
                 </div>
@@ -74,13 +78,20 @@
                 <div class="btn-entry-edit-container d-none" #btnEntryEditContainer>
                     <button
                         type="button"
-                        [attr.aria-label]="'Save subtask: ' + entry.title"
-                        (click)="saveEdit($index, inputRef.value, btnEditContainer, btnEntryEditContainer, inputRef)"
+                        [attr.aria-label]="'Save subtask: ' + entry.subtask.title"
+                        (pointerdown)="
+                            saveEdit(entry, btnEditContainer, btnEntryEditContainer); $event.preventDefault()
+                        "
+                        [disabled]="entry.control.invalid"
                     >
                         <img src="./assets/icons/check-black.svg" alt="" aria-hidden="true" />
                     </button>
                     <hr />
-                    <button type="button" [attr.aria-label]="'Delete subtask: ' + entry.title" (click)="delete($index)">
+                    <button
+                        type="button"
+                        [attr.aria-label]="'Delete subtask: ' + entry.subtask.title"
+                        (pointerdown)="delete($index); $event.preventDefault()"
+                    >
                         <img src="./assets/icons/delete.svg" alt="" aria-hidden="true" />
                     </button>
                 </div>
