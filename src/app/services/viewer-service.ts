@@ -1,6 +1,7 @@
 import { inject, Service, signal } from '@angular/core';
 import { IImageAttachment } from '../interfaces/iattachement';
 import { StorageService } from './storage-service';
+import { TasksService } from './tasks-service';
 
 @Service()
 export class ViewerService {
@@ -15,6 +16,7 @@ export class ViewerService {
     private timeoutId: number | undefined = undefined;
 
     private readonly storageService = inject(StorageService);
+    private readonly taskService = inject(TasksService);
 
     /**
      * Take an array of images with their task id, download the higher quality version of that image (if not already)
@@ -55,7 +57,7 @@ export class ViewerService {
 
     /**
      * Revoke object URL and unset local image. E.g. while next one is loading this will get us a loading spinner.
-     * @param newInitImage 
+     * @param newInitImage
      */
     private clearImage(newInitImage: IImageAttachment | undefined = undefined) {
         const currentImage = this.image();
@@ -80,7 +82,8 @@ export class ViewerService {
         this.setTimeout();
 
         if (this.taskId) {
-            const image = await this.storageService.getFromBlob(thumbnail, this.taskId);
+            const task = this.taskService.getTaskPerId(this.taskId);
+            const image = await this.storageService.getFromBase64(thumbnail, task);
             this.image.set(image ?? undefined);
         } else {
             this.image.set({
@@ -125,5 +128,17 @@ export class ViewerService {
         if (fullImage) {
             this.storageService.invokeLink(fullImage);
         }
+    }
+
+    /**
+     * Takes current image size and stringify it
+     * @returns string formatted in kB or MB
+     */
+    getSizeString(bytes: number | undefined): string {
+        if (!bytes) return `... kB`;
+        if (bytes >= 1024 * 1024) {
+            return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+        }
+        return `${(bytes / 1024).toFixed(2)} kB`;
     }
 }

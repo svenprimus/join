@@ -3,6 +3,11 @@ import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ISubtask } from '../../../interfaces/isubtask';
 import { CustomValidators } from '../../../services/custom-validators';
 
+interface SubtaskEntry {
+    subtask: ISubtask;
+    control: FormControl<string>;
+}
+
 @Component({
     imports: [ReactiveFormsModule],
     selector: 'app-subtask',
@@ -11,7 +16,7 @@ import { CustomValidators } from '../../../services/custom-validators';
 })
 export class Subtask {
     private readonly customValidator = inject(CustomValidators);
-    private subtaskItems: ISubtask[] = [];
+    private subtaskEntries: SubtaskEntry[] = [];
     readonly subtaskOutput = output<ISubtask[]>();
     readonly initialSubtasks = input<ISubtask[]>([]);
     private readonly duplicateExists = signal<boolean>(false);
@@ -26,7 +31,10 @@ export class Subtask {
      */
     constructor() {
         effect(() => {
-            this.subtaskItems = this.initialSubtasks().map((subtask) => ({ ...subtask }));
+            this.subtaskEntries = this.initialSubtasks().map((subtask) => ({
+                subtask: { ...subtask },
+                control: this.createSubtaskItemEntry(subtask.title),
+            }));
         });
     }
 
@@ -44,7 +52,7 @@ export class Subtask {
      */
     requestReset() {
         this.cancel();
-        this.subtaskItems = [];
+        this.subtaskEntries = [];
         this.subtaskOutput.emit([]);
     }
 
@@ -81,9 +89,9 @@ export class Subtask {
             title: this.subtaskEntry.value!,
             completed: false,
         };
-        this.subtaskItems.push(newSubtask);
+        this.subtaskEntries.push({ subtask: newSubtask, control: this.createSubtaskItemEntry(newSubtask.title) });
         this.subtaskEntry.reset();
-        this.subtaskOutput.emit(this.subtaskItems);
+        this.subtaskOutput.emit(this.subtaskEntries.map((item) => item.subtask));
         this.duplicateExists.set(false);
     }
 
@@ -99,7 +107,7 @@ export class Subtask {
         }
         const normalizedTitle = title.trim().toLowerCase();
         this.duplicateExists.set(
-            this.subtaskItems.some((subtask) => subtask.title.trim().toLowerCase() === normalizedTitle)
+            this.subtaskEntries.some((item) => item.subtask.title.trim().toLowerCase() === normalizedTitle)
         );
     }
 
@@ -110,10 +118,10 @@ export class Subtask {
      * @param saveCont - Container displaying the save button.
      * @param input - Input element containing the subtask title.
      */
-    openEdit(editCont: HTMLElement, saveCont: HTMLElement, input: HTMLInputElement) {
+    openEdit(editCont: HTMLElement, saveCont: HTMLElement, input: HTMLInputElement, entry: FormControl<string>) {
         editCont.classList.add('d-none');
         saveCont.classList.remove('d-none');
-        input.disabled = false;
+        entry.enable();
         input.focus();
         input.closest('li')?.classList.add('editing');
     }
@@ -121,19 +129,21 @@ export class Subtask {
     /**
      * Saves the edited subtask title and switches back to display mode.
      * Emits the updated subtask list to the parent component.
-     * @param index - Index of the subtask to update.
-     * @param newTitle - New title of the subtask.
+     * @param entry - Validated control containing the edited title.
      * @param editCont - Container displaying the edit button.
      * @param saveCont - Container displaying the save button.
-     * @param input - Input element containing the edited title.
      */
-    saveEdit(index: number, newTitle: string, editCont: HTMLElement, saveCont: HTMLElement, input: HTMLInputElement) {
-        this.subtaskItems[index].title = newTitle;
+    saveEdit(entry: SubtaskEntry, editCont: HTMLElement, saveCont: HTMLElement) {
+        if (!entry.control.value || !entry.control.valid) {
+            entry.control.markAsTouched();
+            return;
+        }
+        entry.subtask.title = entry.control.value;
         saveCont.classList.add('d-none');
         editCont.classList.remove('d-none');
-        input.disabled = true;
-        input.closest('li')?.classList.remove('editing');
-        this.subtaskOutput.emit(this.subtaskItems);
+        entry.control.disable();
+        editCont.closest('li')?.classList.remove('editing');
+        this.subtaskOutput.emit(this.subtaskEntries.map((item) => item.subtask));
     }
 
     /**
@@ -142,7 +152,36 @@ export class Subtask {
      * @param index - Index of the subtask to delete.
      */
     delete(index: number) {
-        this.subtaskItems.splice(index, 1);
-        this.subtaskOutput.emit(this.subtaskItems);
+        this.subtaskEntries.splice(index, 1);
+        this.subtaskOutput.emit(this.subtaskEntries.map((item) => item.subtask));
+    }
+
+    /**
+     * Create a new formcontrol for subtasks in the list
+     * @param title subtask title
+     * @returns
+     */
+    private createSubtaskItemEntry(title: string): FormControl<string> {
+        return new FormControl(
+            { value: title, disabled: true },
+            {
+                nonNullable: true,
+                validators: [Validators.minLength(1), this.customValidator.containsOnlyWhitespaceValidator()],
+            }
+        );
+    }
+
+    /**
+     * Restore previous state of subtask.
+     * @param entry SubtaskEntry of given item
+     * @param editCont Container containing the edit buttons
+     * @param saveCont Container containing the save buttons
+     */
+    onSubtaskItemBlur(entry: SubtaskEntry, editCont: HTMLElement, saveCont: HTMLElement) {
+        entry.control.setValue(entry.subtask.title);
+        saveCont.classList.add('d-none');
+        editCont.classList.remove('d-none');
+        entry.control.disable();
+        editCont.closest('li')?.classList.remove('editing');
     }
 }

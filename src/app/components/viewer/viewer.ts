@@ -51,19 +51,6 @@ export class Viewer {
     }
 
     /**
-     * Takes current image size and stringify it
-     * @returns string formatted in kB or MB
-     */
-    getSizeString(): string {
-        const bytes = this.viewerService.image()?.size;
-        if (!bytes) return `... kB`;
-        if (bytes >= 1024 * 1024) {
-            return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
-        }
-        return `${(bytes / 1024).toFixed(2)} kB`;
-    }
-
-    /**
      * Increase zoom factor
      */
     zoomIn() {

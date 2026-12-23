@@ -140,7 +140,9 @@ export class EditTask {
 
     /** Form group containing the editable task title, description and due date with their validators. */
     addTaskForm = new FormGroup({
-        title: new FormControl('', { validators: [Validators.required] }),
+        title: new FormControl('', {
+            validators: [Validators.required, this.customValidator.containsOnlyWhitespaceValidator()],
+        }),
         description: new FormControl(''),
         date: new FormControl('', {
             validators: [
@@ -259,7 +261,7 @@ export class EditTask {
     }
 
     /**
-     * Edit task form data in backend, only if data has changed 
+     * Edit task form data in backend, only if data has changed
      * @param currentTask task that is currently being eddited
      */
     async onChangedTasks(currentTask: ITask) {
@@ -281,7 +283,7 @@ export class EditTask {
     }
 
     /**
-     * Edit task attachments in backend, only if data has changed 
+     * Edit task attachments in backend, only if data has changed
      * @param currentTask task that is currently being eddited
      */
     async onChangedAttachment(currentTask: ITask) {

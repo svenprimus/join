@@ -41,7 +41,7 @@ export class ProfilePictureEdit {
             let error: 'type' | 'size' | 'none' = this.checkFileErrors(files);
             if (error === 'none') {
                 for (const file of Array.from(files)) {
-                    const blob = await this.compressService.compressImage(file, 100, 100, 1);
+                    const blob = await this.compressService.compressImageToWebPBlob(file, 100, 100, 1);
                     this.dbService.editPicture(new User(this.user()), blob, this.showToast());
                 }
             }

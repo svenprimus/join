@@ -16,7 +16,12 @@
             <div class="dialog-wrapper">
                 <form [formGroup]="addTaskForm">
                     <div class="dialog-header">
-                        <button class="close" type="button" aria-label="Close edit task dialog" (click)="dialogService.close()">
+                        <button
+                            class="close"
+                            type="button"
+                            aria-label="Close edit task dialog"
+                            (click)="dialogService.close()"
+                        >
                             <img src="./assets/icons/close.svg" alt="" aria-hidden="true" />
                         </button>
                     </div>
@@ -35,7 +40,8 @@
                             />
                             <div class="check-wrapper" aria-live="polite">
                                 @if (
-                                    addTaskForm.controls.title.hasError('required') &&
+                                    (addTaskForm.controls.title.hasError('required') ||
+                                        addTaskForm.controls.title.hasError('whitespace')) &&
                                     (addTaskForm.controls.title.touched || addTaskForm.controls.title.dirty)
                                 ) {
                                     <p class="form-check">Please enter a title.</p>
@@ -126,9 +132,7 @@
                             </app-combobox-category>
                             <div class="check-wrapper" aria-live="polite">
                                 @if (IncomingCategory() == '' && isCategoryTouched() && !isPopupOpen()) {
-                                    <p id="edit-task-category-error" class="form-check">
-                                        Please select a category.
-                                    </p>
+                                    <p id="edit-task-category-error" class="form-check">Please select a category.</p>
                                 }
                             </div>
                         </div>
@@ -141,7 +145,10 @@
                                     <span class="hint cb">Delete all</span>
                                 </button>
                             </div>
-                            <app-filepicker [(images)]="this.storageService.thumbnails" [useIdBaseFromExisting]="true"></app-filepicker>
+                            <app-filepicker
+                                [(images)]="this.storageService.thumbnails"
+                                [useIdBaseFromExisting]="true"
+                            ></app-filepicker>
                             @if (this.storageService.thumbnails().length > 0) {
                                 <app-filepreview
                                     [(images)]="this.storageService.thumbnails"
@@ -169,7 +176,7 @@
                         <app-button-primary
                             [typeStr]="'createTask'"
                             (click)="saveTask()"
-                            [isDisabled]="isApplying()"
+                            [isDisabled]="isApplying() || addTaskForm.invalid"
                             [spin]="isApplying()"
                         >
                             Ok</app-button-primary

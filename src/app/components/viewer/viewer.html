@@ -16,7 +16,10 @@
         @if (viewerService.render()) {
             <header>
                 <span class="menu-group ellipsis">
-                    <p>{{ viewerService.image()?.name ?? viewerService.initImage()?.name }} / {{ getSizeString() }}</p>
+                    <p>
+                        {{ viewerService.image()?.name ?? viewerService.initImage()?.name }} /
+                        {{ viewerService.getSizeString(this.viewerService.image()?.size) }}
+                    </p>
                 </span>
                 <span class="menu-group center">
                     <button aria-label="Zoom out" (click)="zoomOut()">

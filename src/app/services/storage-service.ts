@@ -4,6 +4,7 @@ import { IImageAttachment, IImageMetadata } from '../interfaces/iattachement';
 import { CompressService } from './compress-service';
 import { ErrorService } from './error-service';
 import { Signedin } from './signedin';
+import { ITask } from '../interfaces/itask';
 
 @Service()
 export class StorageService {
@@ -48,15 +49,37 @@ export class StorageService {
      * We must control cache, otherwise pictures will not update unless reload.
      * @param storage supabase storage name
      * @param blob blob file
-     * @param paths paths to delete
+     * @param path to upload to
      */
-    async upload(storage: string, blob: Blob, path: string): Promise<void> {
+    async uploadBlob(storage: string, blob: Blob, path: string): Promise<void> {
         const { error } = await this.supabase.storage
             .from(storage)
             .upload(path, blob, { upsert: true, cacheControl: '0' });
         if (error) {
             throw error;
         }
+    }
+
+    /**
+     * Upload given base64 as plain text to desired path in storage.
+     * We must control cache, otherwise pictures will not update unless reload.
+     * @param storage supabase storage name
+     * @param path to upload to
+     * @param base64 string representation of image
+     */
+    async uploadBase64(storage: string, base64: string, path: string): Promise<void> {
+        const { error } = await this.supabase.storage.from(storage).upload(
+            path,
+            new Blob([base64], {
+                type: 'text/plain',
+            }),
+            {
+                contentType: 'text/plain',
+                upsert: true,
+                cacheControl: '0',
+            }
+        );
+        if (error) throw error;
     }
 
     /**
@@ -73,7 +96,7 @@ export class StorageService {
      * Download a file from given path of storage
      * We must control cache, otherwise pictures will not update unless reload.
      * @param storage supabase storage name
-     * @param paths paths to delete
+     * @param path to download from
      * @returns
      */
     async download(storage: string, path: string): Promise<Blob | null> {
@@ -90,6 +113,7 @@ export class StorageService {
     }
 
     // #region Attachments
+
     /**
      * Upload all given files, in storage at given task ID
      * @param taskId {number} Task ID of attachments
@@ -104,17 +128,18 @@ export class StorageService {
     }
 
     /**
-     * Upload a given file to storage 1) as it is at '/blob/' and 2) compressed WebP-Blob thumbnail at '/thmb/'
+     * Upload a given file to storage 1) as full quality base64 string '/base64/' and 2) compressed WebP-Blob
+     * thumbnail at '/thmb/'
      * @param taskId
      * @param file
      */
     async uploadAttachment(taskId: number, file: IImageAttachment): Promise<void> {
         try {
-            const blobPath = `blob/${taskId}/${file.id}/${file.name}`;
-            const thumbfile = await this.compressService.compressImage(file.blob, 150, 150, 0.7);
+            const base64 = await this.compressService.blobToBase64(file.blob);
+            const thumbfile = await this.compressService.compressImageToWebPBlob(file.blob, 150, 150, 0.7);
             await Promise.all([
-                this.upload(this.storageTasks, file.blob, blobPath),
-                this.upload(this.storageTasks, thumbfile, `thmb/${taskId}/${file.id}/${file.name}`),
+                this.uploadBase64(this.storageTasks, base64, `base64/${taskId}/${file.id}/${file.name}`),
+                this.uploadBlob(this.storageTasks, thumbfile, `thmb/${taskId}/${file.id}/${file.name}`),
             ]);
         } catch (error) {
             const message = error instanceof Error ? error.message : String(error);
@@ -133,7 +158,7 @@ export class StorageService {
      */
     async syncAttachments(taskId: number, files: IImageAttachment[]): Promise<void> {
         try {
-            const { data, error } = await this.supabase.storage.from('task-attachments').list(`blob/${taskId}`);
+            const { data, error } = await this.supabase.storage.from('task-attachments').list(`base64/${taskId}`);
 
             if (!data || error) throw error;
             const oldFiles: number[] = data
@@ -153,7 +178,7 @@ export class StorageService {
      */
     async deleteAttachments(taskId: number): Promise<{ error: Error | null }> {
         const results = await Promise.all([
-            this.deleteFolder(this.storageTasks, `blob/${taskId}`),
+            this.deleteFolder(this.storageTasks, `base64/${taskId}`),
             this.deleteFolder(this.storageTasks, `thmb/${taskId}`),
         ]);
         return results.find(({ error }) => error !== null) ?? { error: null };
@@ -165,7 +190,7 @@ export class StorageService {
      */
     async deleteAttachment(taskId: number, attachmentId: number): Promise<{ error: Error | null }> {
         const results = await Promise.all([
-            this.deleteFolder(this.storageTasks, `blob/${taskId}/${attachmentId}`),
+            this.deleteFolder(this.storageTasks, `base64/${taskId}/${attachmentId}`),
             this.deleteFolder(this.storageTasks, `thmb/${taskId}/${attachmentId}`),
         ]);
         return results.find(({ error }) => error !== null) ?? { error: null };
@@ -197,18 +222,25 @@ export class StorageService {
     }
 
     /**
-     * Fom giben attachment, download the higher quality version.
+     * From given attachment, download the higher quality version and return blob inside IImageAttachment.
      * @param thumbnail IImageAttachment - containing the image data
      * @param taskId taskId - task to look for
      * @returns Promise<IImageAttachment | null> - full quality image, or null if failed
      */
-    async getFromBlob(thumbnail: IImageAttachment, taskId: number): Promise<IImageAttachment | null> {
-        const data = await this.download(this.storageTasks, `blob/${taskId}/${thumbnail.id}/${thumbnail.name}`);
+    async getFromBase64(thumbnail: IImageAttachment, task: ITask | undefined): Promise<IImageAttachment | null> {
+        const meta = task?.attachments.find((meta) => meta.id === thumbnail.id);
+        if (!meta || !task) return null;
+        const data = await this.download(this.storageTasks, `base64/${task.id}/${thumbnail.id}/${meta.name}`);
         if (!data) return null;
+        const dataUrl = await data.text();
+        const imageBlob = await (await fetch(dataUrl)).blob();
         return {
             ...thumbnail,
-            blob: data,
-            previewUrl: URL.createObjectURL(data),
+            name: meta.name,
+            size: imageBlob.size,
+            type: imageBlob.type,
+            blob: imageBlob,
+            previewUrl: URL.createObjectURL(imageBlob),
         };
     }
 
@@ -243,7 +275,7 @@ export class StorageService {
      */
     async uploadProfile(userId: number, blob: Blob): Promise<string> {
         try {
-            await this.upload(this.storageProfiles, blob, `${userId}.webp`);
+            await this.uploadBlob(this.storageProfiles, blob, `${userId}.webp`);
         } catch (error) {
             const message = error instanceof Error ? error.message : String(error);
             throw new Error(`Failed to upload attachment "${message}`);
