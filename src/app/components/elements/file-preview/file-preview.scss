@@ -44,6 +44,11 @@ figcaption {
     }
 }
 
+.filename,
+.on-hover {
+    font-family: 'Inter';
+}
+
 .on-hover {
     display: none;
     opacity: 0;
