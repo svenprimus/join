@@ -6,7 +6,7 @@
         placeholder="Add new subtask"
         aria-label="New subtask"
         [formControl]="subtaskEntry"
-        (keydown.enter)="confirm(true)"
+        (keydown.enter)="$event.preventDefault(); confirm(true)"
         (keyup)="subtaskExists(subtaskEntry.value!)"
     />
     @if (subtaskEntry.value && !duplicateExists()) {
