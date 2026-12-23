@@ -82,7 +82,7 @@
                         (pointerdown)="
                             saveEdit(entry, btnEditContainer, btnEntryEditContainer); $event.preventDefault()
                         "
-                        [disabled]="entry.control.invalid"
+                        [disabled]="entry.control.invalid || !entry.control.value"
                     >
                         <img src="./assets/icons/check-black.svg" alt="" aria-hidden="true" />
                     </button>
